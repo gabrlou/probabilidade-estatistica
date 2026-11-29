@@ -69,7 +69,7 @@ Para conferir a estrutura da tabela, usamos a função `str()`:
 str(dados)
 ```
 
-Dá para ver que as três variáveis qualitativas (`Estado_Civil`, `Grau_Instrucao` e `Regiao`) entraram inicialmente como texto comum (`chr`). Para o R tratar direito essas categorias nas tabelas e nos gráficos, precisamos converter todas elas para fatores (`factor`). No caso de `Grau_Instrucao`, também usamos `ordered = TRUE` para manter a ordem da escolaridade (1o Grau < 2o Grau < Superior):
+Dá para ver que as três variáveis qualitativas (`Estado_Civil`, `Grau_Instrucao` e `Regiao`) entraram como texto comum (`chr`), porque o R importa textos como *character*. Converter para `factor` diz ao R que elas são variáveis qualitativas, e assim ele trata direito essas categorias nas tabelas e nos gráficos. No caso de `Grau_Instrucao`, também usamos `ordered = TRUE` porque ela é qualitativa ordinal, ou seja, tem uma ordem (1o Grau < 2o Grau < Superior):
 
 ```{r}
 dados$Estado_Civil <- factor(
@@ -105,6 +105,8 @@ As duas colunas de idade dividem a idade de cada empregado em duas partes:
 Como 1 ano tem 12 meses, para juntar tudo em uma só variável em anos, com parte decimal, é só somar os anos com os meses divididos por 12:
 
 $$\text{Idade em anos} = \text{Anos} + \frac{\text{Meses}}{12}$$
+
+*Obs: as fórmulas matemáticas do relatório são escritas em LaTeX, que o R Markdown aceita. Usamos uma ferramenta de IA só para escrever a formatação dessa fórmula e das outras, que aparecem nas próximas questões, para deixar mais organizado e fácil de compreender, mas o conteúdo e as contas são do grupo.*
 
 Para conferir, mostramos com o `head()` só o identificador e as colunas de idade:
 
