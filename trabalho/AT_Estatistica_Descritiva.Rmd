@@ -74,7 +74,7 @@ dados$Funcionario <- as.character(dados$Funcionario)
 head(dados)
 ```
 
-Sobre a natureza estatística de cada variável:
+Sobre a classificação estatística de cada variável:
 
 - `Funcionario`: identificador, pois serve só para numerar cada empregado de `1` até `36`, não é uma variável de medida.
 - `Estado_Civil`: qualitativa nominal, porque são categorias (`solteiro` ou `casado`) sem ordem entre elas.
