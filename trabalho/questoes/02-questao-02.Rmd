@@ -1,33 +1,40 @@
 # Questão 2
 
-## a) e b) Para Estado civil, Grau de instrução e Região de procedência, construa tabelas de frequências absolutas e relativas. Apresente as frequências relativas em porcentagem.
+## a) Para Estado civil, Grau de instrução e Região de procedência, construa tabelas de frequências absolutas e relativas.
 
-Para cada variável usamos `table()` para a frequência absoluta e `prop.table()` para a relativa. Multiplicando por 100 temos a porcentagem.
+Para cada variável usamos `table()` para a frequência absoluta e `prop.table()` para a relativa.
 
 **Estado civil**
 
-```{r q2ab_estciv}
+```{r q2a_estciv}
 freq_estciv <- table(dados$Estado_Civil)
-freq_estciv                              # absoluta
-round(prop.table(freq_estciv), 4)        # relativa
-round(100 * prop.table(freq_estciv), 2)  # em %
+freq_estciv                        # absoluta
+round(prop.table(freq_estciv), 4)  # relativa
 ```
 
 **Grau de instrução**
 
-```{r q2ab_instrucao}
+```{r q2a_instrucao}
 freq_inst <- table(dados$Grau_Instrucao)
 freq_inst
 round(prop.table(freq_inst), 4)
-round(100 * prop.table(freq_inst), 2)
 ```
 
 **Região de procedência**
 
-```{r q2ab_regiao}
+```{r q2a_regiao}
 freq_reg <- table(dados$Regiao)
 freq_reg
 round(prop.table(freq_reg), 4)
+```
+
+## b) Apresente as frequências relativas em porcentagem.
+
+Basta multiplicar a frequência relativa por 100:
+
+```{r q2b}
+round(100 * prop.table(freq_estciv), 2)
+round(100 * prop.table(freq_inst), 2)
 round(100 * prop.table(freq_reg), 2)
 ```
 
