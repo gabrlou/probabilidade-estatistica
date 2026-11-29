@@ -6,7 +6,7 @@ O arquivo `dados-bussab.txt` não possui linha de cabeçalho (`header = FALSE`) 
 
 ```{r q1a}
 # Importando a base de dados
-dados <- read.table("dados-bussab.txt", header = FALSE)
+dados <- read.table("../docs/diretrizes/dados-bussab.txt", header = FALSE)
 
 # Exibindo as seis primeiras observacoes
 head(dados)

@@ -17,12 +17,18 @@ Concatena todos os módulos individuais em R Markdown (`trabalho/questoes/[0-9][
 
 ---
 
-## 2. Montagem e Compilação Oficial em PDF (`compilar.sh`)
+## 2. Montagem e Compilação Oficial em PDF (`compilar.sh` / `compilar_pdf.py`)
 
-Executa a montagem do `.Rmd` consolidado e chama `scripts/compilar_pdf.py` (que compila via motor oficial do RStudio: `rmarkdown::render` + `knitr` + `pandoc` + TinyTeX):
+Executa a montagem do `.Rmd` consolidado e chama `scripts/compilar_pdf.py` (compatível com **Windows, macOS e Linux**):
 
 ```bash
 ./scripts/compilar.sh
 ```
 
-- **Destino gerado:** `trabalho/AT_Estatistica_Descritiva.pdf`
+No Windows (PowerShell/CMD), caso não use Git Bash, você também pode rodar diretamente:
+
+```powershell
+python scripts/compilar_pdf.py
+```
+
+O `compilar_pdf.py` verifica automaticamente se `Rscript`, `pandoc`, os pacotes R (`rmarkdown`, `knitr`, `tinytex`) e o motor LaTeX (`pdflatex`/`TinyTeX`) estão instalados, instalando o que faltar antes de gerar `trabalho/AT_Estatistica_Descritiva.pdf`.
