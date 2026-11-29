@@ -1,6 +1,6 @@
 # Questão 1
 
-## a) Importação do arquivo e exibição das seis primeiras observações
+## a) Importe o arquivo, apresente o comando utilizado e exiba as seis primeiras observações.
 
 O arquivo `dados-bussab.txt` não possui linha de cabeçalho (`header = FALSE`) e utiliza tabulações para separação das colunas. Por isso, utilizamos a função `read.table()` para importar os dados em um `data.frame` e `head()` para visualizar as seis primeiras observações:
 
@@ -14,7 +14,7 @@ head(dados)
 
 *(Observação sobre o arquivo original: na Tabela 2.1 impressa no livro de Bussab e Morettin, o número de filhos dos funcionários solteiros aparece sem registro; no arquivo `dados-bussab.txt` disponibilizado para a atividade, esses casos estão preenchidos com o valor `0`, totalizando 36 valores numéricos preenchidos nessa coluna.)*
 
-## b) Número de observações e de variáveis
+## b) Identifique o número de observações e de variáveis.
 
 Utilizando os comandos `dim()`, `nrow()` e `ncol()` trabalhados em aula:
 
@@ -29,7 +29,7 @@ cat("Numero de variaveis (colunas):", n_variaveis, "\n")
 
 O banco de dados possui **36 observações** (correspondentes aos 36 funcionários analisados) e **8 colunas** (sendo 1 identificador individual e 7 colunas com variáveis levantadas sobre os empregados).
 
-## c) Nomes adequados e classificação estatística das variáveis
+## c) Atribua nomes adequados às variáveis e classifique cada uma quanto à natureza estatística. Trate o número do funcionário como identificador.
 
 Atribuímos nomes descritivos às colunas com `colnames()` e convertemos a coluna do número do funcionário para texto (`character`), tratando-a estritamente como identificador (de modo que não seja submetida a cálculos numéricos de média ou soma):
 
@@ -61,7 +61,7 @@ Quanto à **natureza estatística**, cada coluna é classificada da seguinte man
 - **`Idade_Anos` e `Idade_Meses`**: Representam conjuntamente a **idade** do funcionário, que por natureza é uma **variável quantitativa contínua** (tempo de vida), mas que foi registrada de forma truncada em duas partes inteiras: anos completos e meses completos adicionais.
 - **`Regiao`**: **Variável qualitativa nominal**, pois indica o local de procedência (`capital`, `interior`, `outro`) sem ordenação intrínseca.
 
-## d) Estrutura do banco e conversões para fatores
+## d) Verifique a estrutura do banco e indique eventuais conversões necessárias para fatores.
 
 Verificando a estrutura do `data.frame` com o comando `str()`:
 
@@ -95,7 +95,7 @@ dados$Regiao <- factor(
 str(dados)
 ```
 
-## e) Explicação das colunas de idade e criação da idade fracionária em anos
+## e) Explique as colunas de anos e meses de idade e crie uma variável que represente a idade em anos, com parte fracionária.
 
 As duas colunas originais de idade registram o tempo de vida de cada funcionário dividido em duas unidades complementares:
 

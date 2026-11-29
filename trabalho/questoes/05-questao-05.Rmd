@@ -1,6 +1,6 @@
 # Questão 5
 
-## a) Média aritmética, mediana e moda
+## a) Para Salário, calcule média aritmética, mediana e moda, caso exista.
 
 ```{r q5a}
 media_sal <- mean(dados$Salario)
@@ -19,7 +19,7 @@ cat("Maior frequencia observada para um mesmo salario:", maior_freq, "\n")
 - **Mediana:** **10,165 SM** (média dos dois valores centrais ordenados, posições 18 e 19: `9,80` e `10,53` SM).  
 - **Moda:** como a maior frequência na tabela de valores individuais é igual a `1` (todos os 36 salários são distintos entre si), o conjunto de dados de Salário é **amodal** (não possui moda nos dados não agrupados).
 
-## b) Quartis ($Q_1, Q_3$) e percentis ($P_{10}, P_{90}$)
+## b) Determine $Q_1$, $Q_3$, $P_{10}$ e $P_{90}$; informe o método utilizado para calcular os quantis.
 
 ```{r q5b}
 quantis_sal <- quantile(
@@ -39,7 +39,7 @@ Os valores encontrados foram:
 
 **Método utilizado:** foi empregado o método padrão da função `quantile()` do R (`type = 7`, padrão de Hyndman & Fan), que ordena os $n$ dados e aplica interpolação linear contínua na posição virtual $h = 1 + (n - 1)p$.
 
-## c) Ponto médio entre o menor e o maior salário
+## c) Calcule o ponto médio entre o menor e o maior salário.
 
 ```{r q5c}
 ponto_medio_extremos <- (min(dados$Salario) + max(dados$Salario)) / 2
@@ -48,7 +48,7 @@ ponto_medio_extremos
 
 O ponto médio entre o menor (`4,00` SM) e o maior salário (`23,30` SM) é **13,65 SM**.
 
-## d) Média ponderada a partir da tabela agrupada da Questão 3
+## d) Usando a tabela da Questão 3, calcule a média ponderada com pontos médios das classes e frequências absolutas como pesos.
 
 Utilizando a função `weighted.mean()` vista em aula, onde os valores são os pontos médios das classes (`6, 10, 14, 18, 22`) e os pesos são as frequências absolutas (`10, 12, 8, 5, 1`):
 
@@ -59,7 +59,7 @@ media_ponderada_classes
 
 A média ponderada calculada para os dados agrupados é **11,2222 SM** ($\frac{404}{36} \approx 11,22\text{ SM}$).
 
-## e) Comparação entre a média agrupada e a média original
+## e) Compare a média ponderada agrupada à média dos dados originais e explique possíveis diferenças.
 
 ```{r q5e}
 diferenca_medias <- media_ponderada_classes - media_sal
@@ -70,7 +70,7 @@ cat("Diferenca (agrupada - original):", round(diferenca_medias, 4), "SM\n")
 
 As duas médias são muito próximas (`11,2222` SM contra `11,1222` SM), apresentando uma diferença de apenas **+0,10 SM** (cerca de 0,9%). Essa pequena divergência ocorre porque o cálculo agrupado substitui cada salário real pelo ponto médio de sua classe, assumindo que as observações estão simetricamente distribuídas no interior de cada intervalo. Como em algumas classes os salários reais ficaram levemente abaixo do respectivo ponto médio (por exemplo, na classe `8 |- 12` o ponto médio é `10,00`, enquanto vários valores ficam entre `8,12` e `9,80`), a aproximação pelos pontos médios gerou uma leve superestimação de 0,10 SM.
 
-## f) Discussão: a média representa adequadamente o salário típico?
+## f) Discuta se a média representa adequadamente o salário típico, considerando também a mediana.
 
 ```{r q5f}
 abaixo_media <- sum(dados$Salario < media_sal)

@@ -1,6 +1,6 @@
 # Questão 8
 
-## a) e b) Cálculo de média, mediana e desvio-padrão por grupo e tabela comparativa
+## a) e b) Calcule média, mediana e desvio-padrão amostral dos salários por grau de instrução. Organize os resultados em tabela comparativa.
 
 Separando os salários de acordo com cada nível da variável `Grau_Instrucao`:
 
@@ -20,12 +20,12 @@ tabela_comparativa <- data.frame(
 tabela_comparativa
 ```
 
-## c) Grupo com maior média e grupo com maior dispersão absoluta
+## c) Identifique o grupo com maior média e aquele com maior dispersão absoluta.
 
 - **Grupo com maior média salarial:** **Superior**, com média de **16,48 SM** (mais que o dobro da média do 1º Grau, de `7,84` SM, e 42,9% acima do 2º Grau, de `11,53` SM).
 - **Grupo com maior dispersão absoluta:** **Superior**, apresentando o maior desvio-padrão amostral (**4,50 SM**), seguido pelo 2º Grau (**3,72 SM**) e pelo 1º Grau (**2,96 SM**). *(Nota: embora a dispersão absoluta cresça com a escolaridade, em termos relativos ao nível salarial o coeficiente de variação cai de 37,8% no 1º Grau para 27,3% no Superior.)*
 
-## d) Comparação entre as medidas numéricas e os boxplots da Questão 4
+## d) Compare as medidas e os boxplots da Questão 4.
 
 As medidas da tabela confirmam integralmente o comportamento visual observado nos **boxplots comparativos da Questão 4e**:
 
@@ -33,6 +33,6 @@ As medidas da tabela confirmam integralmente o comportamento visual observado no
 2. **Assimetria interna de cada grupo:** no 1º Grau e no 2º Grau, a média supera a mediana (`7,84 > 7,12` e `11,53 > 10,91`), em consonância com as hastes superiores mais alongadas nos respectivos boxplots. Já no Ensino Superior ($n = 6$), a mediana (`16,74` SM) é ligeiramente superior à média (`16,48` SM), refletindo uma posição um pouco mais alta da linha central na caixa.
 3. **Variabilidade crescente:** o aumento gradual do desvio-padrão (`2,96` $\rightarrow$ `3,72` $\rightarrow$ `4,50` SM) corresponde à ampliação da extensão vertical total (caixas e hastes) do 1º Grau até o Ensino Superior, sem presença de *outliers* individuais dentro de cada estrato.
 
-## e) Conclusão e implicações para a gestão de pessoas
+## e) Escreva conclusão de 10 a 15 linhas sobre resultados e implicações possíveis para a gestão de pessoas, sem inferir causalidade a partir das comparações descritivas.
 
 A análise descritiva dos 36 funcionários da seção de orçamento da Companhia MB evidencia uma estrutura salarial com assimetria positiva global (média de 11,12 SM frente à mediana de 10,17 SM) e considerável heterogeneidade ($CV = 41,25\%$). Ao estratificar os salários por escolaridade, observa-se que parte expressiva dessa dispersão acompanha o grau de instrução, com médias subindo de 7,84 SM no 1º Grau para 11,53 SM no 2º Grau e 16,48 SM no Superior. Para a gestão de pessoas, esse panorama sugere que a empresa valoriza a qualificação formal em suas faixas remuneratórias, abrindo espaço para políticas de incentivo à capacitação dos 30 colaboradores que ainda não possuem ensino superior. Ao mesmo tempo, a maior dispersão absoluta no grupo Superior ($s = 4,50$ SM) e no 2º Grau ($s = 3,72$ SM) aponta a importância de estruturar critérios claros de progressão na carreira para preservar a equidade interna em cada nível formativo. Ressalta-se, contudo, que esses resultados retratam associações descritivas nesta seção e não permitem inferir causalidade direta da escolaridade sobre o salário, pois fatores como cargo, tempo de empresa, idade e experiência podem atuar conjuntamente nas diferenças observadas.

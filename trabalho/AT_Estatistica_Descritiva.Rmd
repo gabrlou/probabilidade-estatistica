@@ -42,9 +42,9 @@ Este relatório apresenta a análise estatística descritiva dos 36 empregados d
 
 ---
 
-# Questão 1: Preparação e Exploração dos Dados
+# Questão 1
 
-## a) Importação do arquivo e exibição das seis primeiras observações
+## a) Importe o arquivo, apresente o comando utilizado e exiba as seis primeiras observações.
 
 O arquivo `dados-bussab.txt` não possui linha de cabeçalho (`header = FALSE`) e utiliza tabulações para separação das colunas. Por isso, utilizamos a função `read.table()` para importar os dados em um `data.frame` e `head()` para visualizar as seis primeiras observações:
 
@@ -58,7 +58,7 @@ head(dados)
 
 *(Observação sobre o arquivo original: na Tabela 2.1 impressa no livro de Bussab e Morettin, o número de filhos dos funcionários solteiros aparece sem registro; no arquivo `dados-bussab.txt` disponibilizado para a atividade, esses casos estão preenchidos com o valor `0`, totalizando 36 valores numéricos preenchidos nessa coluna.)*
 
-## b) Número de observações e de variáveis
+## b) Identifique o número de observações e de variáveis.
 
 Utilizando os comandos `dim()`, `nrow()` e `ncol()` trabalhados em aula:
 
@@ -73,7 +73,7 @@ cat("Numero de variaveis (colunas):", n_variaveis, "\n")
 
 O banco de dados possui **36 observações** (correspondentes aos 36 funcionários analisados) e **8 colunas** (sendo 1 identificador individual e 7 colunas com variáveis levantadas sobre os empregados).
 
-## c) Nomes adequados e classificação estatística das variáveis
+## c) Atribua nomes adequados às variáveis e classifique cada uma quanto à natureza estatística. Trate o número do funcionário como identificador.
 
 Atribuímos nomes descritivos às colunas com `colnames()` e convertemos a coluna do número do funcionário para texto (`character`), tratando-a estritamente como identificador (de modo que não seja submetida a cálculos numéricos de média ou soma):
 
@@ -105,7 +105,7 @@ Quanto à **natureza estatística**, cada coluna é classificada da seguinte man
 - **`Idade_Anos` e `Idade_Meses`**: Representam conjuntamente a **idade** do funcionário, que por natureza é uma **variável quantitativa contínua** (tempo de vida), mas que foi registrada de forma truncada em duas partes inteiras: anos completos e meses completos adicionais.
 - **`Regiao`**: **Variável qualitativa nominal**, pois indica o local de procedência (`capital`, `interior`, `outro`) sem ordenação intrínseca.
 
-## d) Estrutura do banco e conversões para fatores
+## d) Verifique a estrutura do banco e indique eventuais conversões necessárias para fatores.
 
 Verificando a estrutura do `data.frame` com o comando `str()`:
 
@@ -139,7 +139,7 @@ dados$Regiao <- factor(
 str(dados)
 ```
 
-## e) Explicação das colunas de idade e criação da idade fracionária em anos
+## e) Explique as colunas de anos e meses de idade e crie uma variável que represente a idade em anos, com parte fracionária.
 
 As duas colunas originais de idade registram o tempo de vida de cada funcionário dividido em duas unidades complementares:
 
@@ -164,9 +164,9 @@ Com a transformação, o funcionário 1 (26 anos e 3 meses) passa a ter `26.25` 
 
 ---
 
-# Questão 2: Tabelas de Frequências para Variáveis Qualitativas e Discretas
+# Questão 2
 
-## a) e b) Tabelas de frequências absolutas, relativas e em porcentagem
+## a) e b) Para Estado civil, Grau de instrução e Região de procedência, construa tabelas de frequências absolutas e relativas. Apresente as frequências relativas em porcentagem.
 
 Utilizando as funções `table()`, `prop.table()` e `data.frame()` vistas em aula para **Estado civil**, **Grau de instrução** e **Região de procedência**:
 
@@ -215,7 +215,7 @@ tabela_regiao <- data.frame(
 tabela_regiao
 ```
 
-## c) Identificação da categoria modal de cada variável
+## c) Identifique a categoria modal de cada variável.
 
 A categoria modal corresponde à classe de maior frequência absoluta em cada distribuição:
 
@@ -229,7 +229,7 @@ cat("Categoria modal - Grau de Instrucao:", moda_inst, "(18 funcionarios - 50,00
 cat("Categoria modal - Regiao de Procedencia:", moda_reg, "(13 funcionarios - 36,11%)\n")
 ```
 
-## d) Tabela de frequências para Número de filhos e análise sobre frequências acumuladas
+## d) Para número de filhos, construa tabela com frequências absolutas, relativas e acumuladas. Comente se frequências acumuladas fazem sentido para todas as variáveis desta questão.
 
 Construímos a tabela completa para `Filhos` utilizando `cumsum()` para obter as frequências acumuladas (absoluta e relativa percentual):
 
@@ -260,15 +260,15 @@ tabela_filhos
 - **Fazem sentido para `Grau_Instrucao`** (qualitativa ordinal): como existe hierarquia educacional, acumular permite afirmar que 30 funcionários (83,33%) possuem escolaridade *até o 2º Grau* (isto é, não têm ensino superior).
 - **Não fazem sentido para `Estado_Civil` nem para `Regiao`** (qualitativas nominais): como não existe ordem natural entre *Capital*, *Interior* e *Outra* (ou entre *Solteiro* e *Casado*), qualquer soma acumulada mudaria arbitrariamente se trocássemos a ordem das linhas da tabela, não tendo interpretação prática de "menor ou igual a".
 
-## e) Interpretação da composição dos funcionários
+## e) Interprete brevemente a composição dos funcionários.
 
 A seção de orçamento da Companhia MB apresenta leve predominância de funcionários **casados (55,56%)** em relação aos solteiros (44,44%). Quanto à escolaridade, exatamente metade do quadro possui **2º Grau (50,00%)**, um terço possui **1º Grau (33,33%)** e apenas uma minoria tem **Ensino Superior (16,67%)**, evidenciando um perfil predominantemente técnico/médio. Em relação à procedência, a distribuição é bastante equilibrada entre as três origens: **Outra região (36,11%)**, **Interior (33,33%)** e **Capital (30,56%)**. Por fim, considerando os registros de `dados-bussab.txt`, **55,56% dos empregados não possuem filhos** (grupo composto pelos 16 solteiros registrados com zero no arquivo e por 4 casados sem filhos), 33,33% têm 1 ou 2 filhos e apenas 11,11% têm 3 ou mais filhos (chegando ao máximo de 5 filhos em um único caso).
 
 ---
 
-# Questão 3: Distribuição de Frequências em Classes para Salário
+# Questão 3
 
-## a) Mínimo, máximo e amplitude total de Salário
+## a) Para Salário (em salários mínimos), determine mínimo, máximo e amplitude total.
 
 ```{r q3a}
 sal_min <- min(dados$Salario)
@@ -282,7 +282,7 @@ cat("Amplitude total:", amplitude_total, "salarios minimos\n")
 
 Os salários variam de **4,00** a **23,30 salários mínimos (SM)**, resultando em uma amplitude total de **19,30 SM**.
 
-## b) e c) Construção e justificativa da distribuição agrupada em classes
+## b) e c) Construa distribuição agrupada em classes e justifique o número de classes e a amplitude escolhidos. Apresente limites, pontos médios, frequências absolutas, relativas e acumuladas.
 
 **Justificativa do número de classes e da amplitude:**  
 Para $n = 36$ observações, referências usuais como a Regra de Sturges ($k = 1 + 3,322 \log_{10}(36) \approx 6,17$) ou $\sqrt{n} = 6$ indicam em torno de **5 a 6 classes**. Adotando **$k = 5$ classes**, a amplitude teórica mínima seria $h = \frac{19,30}{5} = 3,86\text{ SM}$. Arredondando para o inteiro imediatamente superior, escolhemos **amplitude constante $h = 4,00\text{ SM}$**, iniciando no valor mínimo exato ($4,00$) até $24,00\text{ SM}$ com intervalos fechados à esquerda e abertos à direita (`[a, b)`, notação `a |- b` de Bussab e Morettin). Essa escolha cobre integralmente todos os dados ($23,30 < 24,00$), evita a criação de uma sexta classe vazia acima de 24 SM e gera limites e pontos médios inteiros que facilitam a leitura estatística.
@@ -327,7 +327,7 @@ tabela_classes_salario <- data.frame(
 tabela_classes_salario
 ```
 
-## d) Proporção de funcionários nas duas primeiras classes
+## d) Determine a proporção de funcionários nas duas primeiras classes.
 
 As duas primeiras classes compreendem os funcionários que recebem de $4,00$ até menos de $12,00$ salários mínimos (`4 |- 8` e `8 |- 12`):
 
@@ -342,16 +342,16 @@ cat("Proporcao:", round(prop_duas_primeiras, 4),
 
 A proporção de funcionários nas duas primeiras classes é de **0,6111 (ou 61,11%)**, correspondendo a 22 dos 36 empregados.
 
-## e) Informações preservadas e perdidas pelo agrupamento
+## e) Explique as informações preservadas e perdidas pelo agrupamento.
 
 - **Informações preservadas:** o agrupamento preserva (e torna mais visível) a estrutura global da distribuição salarial — como a faixa de maior concentração (`8 |- 12` SM, com 33,33% dos funcionários), a predominância de salários abaixo de 12 SM (61,11%) e o formato assimétrico à direita, com frequências decrescentes conforme as faixas salariais aumentam (8, 5 e apenas 1 funcionário nas três últimas classes).
 - **Informações perdidas:** perdem-se os valores individuais exatos de cada observação dentro das faixas. Caso dispuséssemos apenas da tabela agrupada, não saberíamos, por exemplo, que o único valor da classe `20 |- 24` é `23,30` SM (ele passa a ser aproximado pelo ponto médio `22,00` SM), nem os valores exatos do mínimo, do máximo, da mediana exata ou a posição individual de cada trabalhador dentro do intervalo.
 
 ---
 
-# Questão 4: Representações Gráficas
+# Questão 4
 
-## a) Gráfico de barras para Grau de instrução
+## a) Gráfico de barras para Grau de instrução.
 
 ```{r q4a}
 barplot(
@@ -364,7 +364,7 @@ barplot(
 )
 ```
 
-## b) Gráfico de setores para Estado civil
+## b) Gráfico de setores para Estado civil.
 
 ```{r q4b}
 rotulos_pizza <- paste0(
@@ -381,7 +381,7 @@ pie(
 )
 ```
 
-## c) Histograma de Salário com as classes da Questão 3
+## c) Histograma de Salário com as classes da Questão 3.
 
 ```{r q4c}
 hist(
@@ -398,7 +398,7 @@ hist(
 axis(1, at = limites)
 ```
 
-## d) Boxplot de Salário
+## d) Boxplot de Salário.
 
 ```{r q4d}
 boxplot(
@@ -409,7 +409,7 @@ boxplot(
 )
 ```
 
-## e) Boxplots comparativos de Salário por Grau de instrução
+## e) Boxplots comparativos de Salário por Grau de instrução.
 
 ```{r q4e}
 boxplot(
@@ -434,9 +434,9 @@ O **gráfico de barras** é destinado a variáveis **qualitativas** (ou quantita
 
 ---
 
-# Questão 5: Medidas de Tendência Central e Posição para Salário
+# Questão 5
 
-## a) Média aritmética, mediana e moda
+## a) Para Salário, calcule média aritmética, mediana e moda, caso exista.
 
 ```{r q5a}
 media_sal <- mean(dados$Salario)
@@ -455,7 +455,7 @@ cat("Maior frequencia observada para um mesmo salario:", maior_freq, "\n")
 - **Mediana:** **10,165 SM** (média dos dois valores centrais ordenados, posições 18 e 19: `9,80` e `10,53` SM).  
 - **Moda:** como a maior frequência na tabela de valores individuais é igual a `1` (todos os 36 salários são distintos entre si), o conjunto de dados de Salário é **amodal** (não possui moda nos dados não agrupados).
 
-## b) Quartis ($Q_1, Q_3$) e percentis ($P_{10}, P_{90}$)
+## b) Determine $Q_1$, $Q_3$, $P_{10}$ e $P_{90}$; informe o método utilizado para calcular os quantis.
 
 ```{r q5b}
 quantis_sal <- quantile(
@@ -475,7 +475,7 @@ Os valores encontrados foram:
 
 **Método utilizado:** foi empregado o método padrão da função `quantile()` do R (`type = 7`, padrão de Hyndman & Fan), que ordena os $n$ dados e aplica interpolação linear contínua na posição virtual $h = 1 + (n - 1)p$.
 
-## c) Ponto médio entre o menor e o maior salário
+## c) Calcule o ponto médio entre o menor e o maior salário.
 
 ```{r q5c}
 ponto_medio_extremos <- (min(dados$Salario) + max(dados$Salario)) / 2
@@ -484,7 +484,7 @@ ponto_medio_extremos
 
 O ponto médio entre o menor (`4,00` SM) e o maior salário (`23,30` SM) é **13,65 SM**.
 
-## d) Média ponderada a partir da tabela agrupada da Questão 3
+## d) Usando a tabela da Questão 3, calcule a média ponderada com pontos médios das classes e frequências absolutas como pesos.
 
 Utilizando a função `weighted.mean()` vista em aula, onde os valores são os pontos médios das classes (`6, 10, 14, 18, 22`) e os pesos são as frequências absolutas (`10, 12, 8, 5, 1`):
 
@@ -495,7 +495,7 @@ media_ponderada_classes
 
 A média ponderada calculada para os dados agrupados é **11,2222 SM** ($\frac{404}{36} \approx 11,22\text{ SM}$).
 
-## e) Comparação entre a média agrupada e a média original
+## e) Compare a média ponderada agrupada à média dos dados originais e explique possíveis diferenças.
 
 ```{r q5e}
 diferenca_medias <- media_ponderada_classes - media_sal
@@ -506,7 +506,7 @@ cat("Diferenca (agrupada - original):", round(diferenca_medias, 4), "SM\n")
 
 As duas médias são muito próximas (`11,2222` SM contra `11,1222` SM), apresentando uma diferença de apenas **+0,10 SM** (cerca de 0,9%). Essa pequena divergência ocorre porque o cálculo agrupado substitui cada salário real pelo ponto médio de sua classe, assumindo que as observações estão simetricamente distribuídas no interior de cada intervalo. Como em algumas classes os salários reais ficaram levemente abaixo do respectivo ponto médio (por exemplo, na classe `8 |- 12` o ponto médio é `10,00`, enquanto vários valores ficam entre `8,12` e `9,80`), a aproximação pelos pontos médios gerou uma leve superestimação de 0,10 SM.
 
-## f) Discussão: a média representa adequadamente o salário típico?
+## f) Discuta se a média representa adequadamente o salário típico, considerando também a mediana.
 
 ```{r q5f}
 abaixo_media <- sum(dados$Salario < media_sal)
@@ -518,9 +518,9 @@ A média aritmética (`11,12` SM) sofre influência dos valores mais elevados na
 
 ---
 
-# Questão 6: Medidas de Dispersão e Identificação de Outliers
+# Questão 6
 
-## a) Amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação
+## a) Para Salário, calcule amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação.
 
 ```{r q6a}
 amp_sal <- max(dados$Salario) - min(dados$Salario)
@@ -534,7 +534,7 @@ cat("Desvio-padrao amostral:", round(dp_sal, 4), "SM\n")
 cat("Coeficiente de variacao (CV):", round(cv_sal, 2), "%\n")
 ```
 
-## b) Intervalo interquartílico ($IQR$)
+## b) Calcule o intervalo interquartílico ($IQR$).
 
 $$IQR = Q_3 - Q_1$$
 
@@ -548,7 +548,7 @@ cat("Q1:", q1_sal, "SM | Q3:", q3_sal, "SM | IQR:", iqr_sal, "SM\n")
 
 O intervalo interquartílico é de **6,5075 SM**, indicando a amplitude dos 50% centrais dos salários.
 
-## c) Identificação de possíveis *outliers* pelo critério de $1,5 \times IQR$
+## c) Identifique possíveis *outliers* pelo critério de $1,5 \times IQR$.
 
 Pelo critério de Tukey, são candidatos a *outliers* valores menores que $Q_1 - 1,5 \times IQR$ ou maiores que $Q_3 + 1,5 \times IQR$:
 
@@ -565,19 +565,19 @@ nrow(outliers_sal)
 
 Como todos os salários observados estão entre `4,00` SM e `23,30` SM — inteiramente contidos dentro da faixa $[-2,2088;\; 23,8213]$ —, **não há nenhum *outlier* estatístico** pelo critério de $1,5 \times IQR$ (embora o funcionário 36, com `23,30` SM, esteja próximo da fronteira superior de `23,82` SM).
 
-## d) Comparação com o boxplot da Questão 4
+## d) Compare com o boxplot da Questão 4.
 
 O resultado numérico confirma exatamente o **boxplot da Questão 4d**: no R, as hastes (*whiskers*) do `boxplot()` estendem-se até os valores observados mais extremos que não ultrapassem $Q_1 - 1,5 \cdot IQR$ e $Q_3 + 1,5 \cdot IQR$, plotando pontos isolados apenas quando existem valores fora dessas cercas. Como não houve nenhum ponto além de `23,82` SM nem abaixo de `-2,21` SM, o gráfico da Questão 4d levou as hastes até `4,00` e `23,30` SM sem exibir círculos discrepantes.
 
-## e) Interpretação da variabilidade salarial
+## e) Interprete a variabilidade salarial.
 
 A remuneração na seção apresenta **alta dispersão relativa**, evidenciada por um **coeficiente de variação de 41,25%** (valores acima de 30% indicam elevada heterogeneidade em relação à média). Em termos absolutos, os salários desviam-se, em média, cerca de **4,59 SM** em torno da média de `11,12` SM, e o maior salário (`23,30` SM) é quase seis vezes superior ao menor (`4,00` SM). Essa expressiva variabilidade sugere que o conjunto reúne perfis funcionais distintos (diferentes níveis de formação e tempo de carreira), e não um grupo salarialmente homogêneo.
 
 ---
 
-# Questão 7: Escore Padronizado (Z-score)
+# Questão 7
 
-## a) e b) Cálculo do escore $Z$ e inclusão no `data.frame`
+## a) e b) Calcule o escore $Z$ de cada salário, usando média e desvio-padrão amostral. Acrescente uma coluna com os escores ao `data.frame`.
 
 O escore padronizado mede quantos desvios-padrão cada observação se afasta da média amostral:
 
@@ -590,7 +590,7 @@ dados$Z_Salario <- (dados$Salario - mean(dados$Salario)) / sd(dados$Salario)
 head(dados[, c("Funcionario", "Grau_Instrucao", "Salario", "Z_Salario")])
 ```
 
-## c) Funcionários com maior e menor escore $Z$
+## c) Identifique os funcionários com maior e menor $Z$.
 
 ```{r q7c}
 maior_z <- dados[dados$Z_Salario == max(dados$Z_Salario),
@@ -605,7 +605,7 @@ menor_z
 - **Maior escore $Z$:** Funcionário **36** (casado, ensino superior, salário de `23,30` SM), com **$Z = +2,6546$** (isto é, 2,65 desvios-padrão acima da média).
 - **Menor escore $Z$:** Funcionário **1** (solteiro, 1º grau, salário de `4,00` SM), com **$Z = -1,5525$** (isto é, 1,55 desvio-padrão abaixo da média).
 
-## d) Contagem de funcionários com $Z > 1$ e $Z < -1$
+## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
 ```{r q7d}
 qtd_z_maior_1 <- nrow(dados[dados$Z_Salario > 1, ])
@@ -620,7 +620,7 @@ cat("Funcionarios com Z exatamente igual a 0:", qtd_z_nulo, "\n")
 
 Há **7 funcionários com $Z > 1$** (salários acima de `15,71` SM) e **5 funcionários com $Z < -1$** (salários abaixo de `6,53` SM), enquanto os outros 24 empregados (66,67%) situam-se a menos de 1 desvio-padrão de distância da média.
 
-## e) Interpretação dos valores positivos, negativos e nulos
+## e) Interprete os valores positivos, negativos e nulos.
 
 - **Valores positivos ($Z > 0$):** indicam funcionários cujo salário é **superior à média da seção** (`11,12` SM); quanto maior o valor positivo de $Z$, mais distante acima da média está sua remuneração em unidades de desvio-padrão (são 15 funcionários nessa condição).
 - **Valores negativos ($Z < 0$):** indicam funcionários com salário **inferior à média do grupo** (21 funcionários na base).
@@ -628,9 +628,9 @@ Há **7 funcionários com $Z > 1$** (salários acima de `15,71` SM) e **5 funcio
 
 ---
 
-# Questão 8: Análise de Salário por Grau de Instrução
+# Questão 8
 
-## a) e b) Cálculo de média, mediana e desvio-padrão por grupo e tabela comparativa
+## a) e b) Calcule média, mediana e desvio-padrão amostral dos salários por grau de instrução. Organize os resultados em tabela comparativa.
 
 Separando os salários de acordo com cada nível da variável `Grau_Instrucao`:
 
@@ -650,12 +650,12 @@ tabela_comparativa <- data.frame(
 tabela_comparativa
 ```
 
-## c) Grupo com maior média e grupo com maior dispersão absoluta
+## c) Identifique o grupo com maior média e aquele com maior dispersão absoluta.
 
 - **Grupo com maior média salarial:** **Superior**, com média de **16,48 SM** (mais que o dobro da média do 1º Grau, de `7,84` SM, e 42,9% acima do 2º Grau, de `11,53` SM).
 - **Grupo com maior dispersão absoluta:** **Superior**, apresentando o maior desvio-padrão amostral (**4,50 SM**), seguido pelo 2º Grau (**3,72 SM**) e pelo 1º Grau (**2,96 SM**). *(Nota: embora a dispersão absoluta cresça com a escolaridade, em termos relativos ao nível salarial o coeficiente de variação cai de 37,8% no 1º Grau para 27,3% no Superior.)*
 
-## d) Comparação entre as medidas numéricas e os boxplots da Questão 4
+## d) Compare as medidas e os boxplots da Questão 4.
 
 As medidas da tabela confirmam integralmente o comportamento visual observado nos **boxplots comparativos da Questão 4e**:
 
@@ -663,6 +663,6 @@ As medidas da tabela confirmam integralmente o comportamento visual observado no
 2. **Assimetria interna de cada grupo:** no 1º Grau e no 2º Grau, a média supera a mediana (`7,84 > 7,12` e `11,53 > 10,91`), em consonância com as hastes superiores mais alongadas nos respectivos boxplots. Já no Ensino Superior ($n = 6$), a mediana (`16,74` SM) é ligeiramente superior à média (`16,48` SM), refletindo uma posição um pouco mais alta da linha central na caixa.
 3. **Variabilidade crescente:** o aumento gradual do desvio-padrão (`2,96` $\rightarrow$ `3,72` $\rightarrow$ `4,50` SM) corresponde à ampliação da extensão vertical total (caixas e hastes) do 1º Grau até o Ensino Superior, sem presença de *outliers* individuais dentro de cada estrato.
 
-## e) Conclusão e implicações para a gestão de pessoas
+## e) Escreva conclusão de 10 a 15 linhas sobre resultados e implicações possíveis para a gestão de pessoas, sem inferir causalidade a partir das comparações descritivas.
 
 A análise descritiva dos 36 funcionários da seção de orçamento da Companhia MB evidencia uma estrutura salarial com assimetria positiva global (média de 11,12 SM frente à mediana de 10,17 SM) e considerável heterogeneidade ($CV = 41,25\%$). Ao estratificar os salários por escolaridade, observa-se que parte expressiva dessa dispersão acompanha o grau de instrução, com médias subindo de 7,84 SM no 1º Grau para 11,53 SM no 2º Grau e 16,48 SM no Superior. Para a gestão de pessoas, esse panorama sugere que a empresa valoriza a qualificação formal em suas faixas remuneratórias, abrindo espaço para políticas de incentivo à capacitação dos 30 colaboradores que ainda não possuem ensino superior. Ao mesmo tempo, a maior dispersão absoluta no grupo Superior ($s = 4,50$ SM) e no 2º Grau ($s = 3,72$ SM) aponta a importância de estruturar critérios claros de progressão na carreira para preservar a equidade interna em cada nível formativo. Ressalta-se, contudo, que esses resultados retratam associações descritivas nesta seção e não permitem inferir causalidade direta da escolaridade sobre o salário, pois fatores como cargo, tempo de empresa, idade e experiência podem atuar conjuntamente nas diferenças observadas.

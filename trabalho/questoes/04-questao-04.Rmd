@@ -1,6 +1,6 @@
 # Questão 4
 
-## a) Gráfico de barras para Grau de instrução
+## a) Gráfico de barras para Grau de instrução.
 
 ```{r q4a}
 barplot(
@@ -13,7 +13,7 @@ barplot(
 )
 ```
 
-## b) Gráfico de setores para Estado civil
+## b) Gráfico de setores para Estado civil.
 
 ```{r q4b}
 rotulos_pizza <- paste0(
@@ -30,7 +30,7 @@ pie(
 )
 ```
 
-## c) Histograma de Salário com as classes da Questão 3
+## c) Histograma de Salário com as classes da Questão 3.
 
 ```{r q4c}
 hist(
@@ -47,7 +47,7 @@ hist(
 axis(1, at = limites)
 ```
 
-## d) Boxplot de Salário
+## d) Boxplot de Salário.
 
 ```{r q4d}
 boxplot(
@@ -58,7 +58,7 @@ boxplot(
 )
 ```
 
-## e) Boxplots comparativos de Salário por Grau de instrução
+## e) Boxplots comparativos de Salário por Grau de instrução.
 
 ```{r q4e}
 boxplot(

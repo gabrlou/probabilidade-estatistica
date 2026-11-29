@@ -1,6 +1,6 @@
 # Questão 3
 
-## a) Mínimo, máximo e amplitude total de Salário
+## a) Para Salário (em salários mínimos), determine mínimo, máximo e amplitude total.
 
 ```{r q3a}
 sal_min <- min(dados$Salario)
@@ -14,7 +14,7 @@ cat("Amplitude total:", amplitude_total, "salarios minimos\n")
 
 Os salários variam de **4,00** a **23,30 salários mínimos (SM)**, resultando em uma amplitude total de **19,30 SM**.
 
-## b) e c) Construção e justificativa da distribuição agrupada em classes
+## b) e c) Construa distribuição agrupada em classes e justifique o número de classes e a amplitude escolhidos. Apresente limites, pontos médios, frequências absolutas, relativas e acumuladas.
 
 **Justificativa do número de classes e da amplitude:**  
 Para $n = 36$ observações, referências usuais como a Regra de Sturges ($k = 1 + 3,322 \log_{10}(36) \approx 6,17$) ou $\sqrt{n} = 6$ indicam em torno de **5 a 6 classes**. Adotando **$k = 5$ classes**, a amplitude teórica mínima seria $h = \frac{19,30}{5} = 3,86\text{ SM}$. Arredondando para o inteiro imediatamente superior, escolhemos **amplitude constante $h = 4,00\text{ SM}$**, iniciando no valor mínimo exato ($4,00$) até $24,00\text{ SM}$ com intervalos fechados à esquerda e abertos à direita (`[a, b)`, notação `a |- b` de Bussab e Morettin). Essa escolha cobre integralmente todos os dados ($23,30 < 24,00$), evita a criação de uma sexta classe vazia acima de 24 SM e gera limites e pontos médios inteiros que facilitam a leitura estatística.
@@ -59,7 +59,7 @@ tabela_classes_salario <- data.frame(
 tabela_classes_salario
 ```
 
-## d) Proporção de funcionários nas duas primeiras classes
+## d) Determine a proporção de funcionários nas duas primeiras classes.
 
 As duas primeiras classes compreendem os funcionários que recebem de $4,00$ até menos de $12,00$ salários mínimos (`4 |- 8` e `8 |- 12`):
 
@@ -74,7 +74,7 @@ cat("Proporcao:", round(prop_duas_primeiras, 4),
 
 A proporção de funcionários nas duas primeiras classes é de **0,6111 (ou 61,11%)**, correspondendo a 22 dos 36 empregados.
 
-## e) Informações preservadas e perdidas pelo agrupamento
+## e) Explique as informações preservadas e perdidas pelo agrupamento.
 
 - **Informações preservadas:** o agrupamento preserva (e torna mais visível) a estrutura global da distribuição salarial — como a faixa de maior concentração (`8 |- 12` SM, com 33,33% dos funcionários), a predominância de salários abaixo de 12 SM (61,11%) e o formato assimétrico à direita, com frequências decrescentes conforme as faixas salariais aumentam (8, 5 e apenas 1 funcionário nas três últimas classes).
 - **Informações perdidas:** perdem-se os valores individuais exatos de cada observação dentro das faixas. Caso dispuséssemos apenas da tabela agrupada, não saberíamos, por exemplo, que o único valor da classe `20 |- 24` é `23,30` SM (ele passa a ser aproximado pelo ponto médio `22,00` SM), nem os valores exatos do mínimo, do máximo, da mediana exata ou a posição individual de cada trabalhador dentro do intervalo.

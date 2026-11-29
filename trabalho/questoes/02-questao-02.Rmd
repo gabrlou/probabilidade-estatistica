@@ -1,6 +1,6 @@
 # Questão 2
 
-## a) e b) Tabelas de frequências absolutas, relativas e em porcentagem
+## a) e b) Para Estado civil, Grau de instrução e Região de procedência, construa tabelas de frequências absolutas e relativas. Apresente as frequências relativas em porcentagem.
 
 Utilizando as funções `table()`, `prop.table()` e `data.frame()` vistas em aula para **Estado civil**, **Grau de instrução** e **Região de procedência**:
 
@@ -49,7 +49,7 @@ tabela_regiao <- data.frame(
 tabela_regiao
 ```
 
-## c) Identificação da categoria modal de cada variável
+## c) Identifique a categoria modal de cada variável.
 
 A categoria modal corresponde à classe de maior frequência absoluta em cada distribuição:
 
@@ -63,7 +63,7 @@ cat("Categoria modal - Grau de Instrucao:", moda_inst, "(18 funcionarios - 50,00
 cat("Categoria modal - Regiao de Procedencia:", moda_reg, "(13 funcionarios - 36,11%)\n")
 ```
 
-## d) Tabela de frequências para Número de filhos e análise sobre frequências acumuladas
+## d) Para número de filhos, construa tabela com frequências absolutas, relativas e acumuladas. Comente se frequências acumuladas fazem sentido para todas as variáveis desta questão.
 
 Construímos a tabela completa para `Filhos` utilizando `cumsum()` para obter as frequências acumuladas (absoluta e relativa percentual):
 
@@ -94,7 +94,7 @@ tabela_filhos
 - **Fazem sentido para `Grau_Instrucao`** (qualitativa ordinal): como existe hierarquia educacional, acumular permite afirmar que 30 funcionários (83,33%) possuem escolaridade *até o 2º Grau* (isto é, não têm ensino superior).
 - **Não fazem sentido para `Estado_Civil` nem para `Regiao`** (qualitativas nominais): como não existe ordem natural entre *Capital*, *Interior* e *Outra* (ou entre *Solteiro* e *Casado*), qualquer soma acumulada mudaria arbitrariamente se trocássemos a ordem das linhas da tabela, não tendo interpretação prática de "menor ou igual a".
 
-## e) Interpretação da composição dos funcionários
+## e) Interprete brevemente a composição dos funcionários.
 
 A seção de orçamento da Companhia MB apresenta leve predominância de funcionários **casados (55,56%)** em relação aos solteiros (44,44%). Quanto à escolaridade, exatamente metade do quadro possui **2º Grau (50,00%)**, um terço possui **1º Grau (33,33%)** e apenas uma minoria tem **Ensino Superior (16,67%)**, evidenciando um perfil predominantemente técnico/médio. Em relação à procedência, a distribuição é bastante equilibrada entre as três origens: **Outra região (36,11%)**, **Interior (33,33%)** e **Capital (30,56%)**. Por fim, considerando os registros de `dados-bussab.txt`, **55,56% dos empregados não possuem filhos** (grupo composto pelos 16 solteiros registrados com zero no arquivo e por 4 casados sem filhos), 33,33% têm 1 ou 2 filhos e apenas 11,11% têm 3 ou mais filhos (chegando ao máximo de 5 filhos em um único caso).
 
