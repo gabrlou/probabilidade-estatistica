@@ -17,12 +17,12 @@ barplot(
 
 ```{r}
 rotulos_pizza <- paste0(
-  names(freq_estciv), " (",
-  round(100 * prop.table(freq_estciv), 2), "%)"
+  names(tab_estado_civil), " (",
+  round(100 * prop.table(tab_estado_civil), 2), "%)"
 )
 
 pie(
-  freq_estciv,
+  tab_estado_civil,
   labels = rotulos_pizza,
   radius = 0.78,
   col = c("bisque", "darkseagreen"),
