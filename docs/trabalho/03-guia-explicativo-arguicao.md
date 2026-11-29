@@ -9,9 +9,9 @@ Este documento explica **de forma direta** o raciocínio e os comandos utilizado
 1. Abra `trabalho/AT_Estatistica_Descritiva.Rmd` e edite o bloco `author:` no topo (linhas 4–6) colocando os nomes completos dos integrantes e o curso (*Engenharia de Software* ou *Sistemas de Informação*).
 2. Para regerar o PDF pelo terminal (sem precisar abrir o RStudio), rode na raiz do repositório:
    ```bash
-   python3 docs/compilar_pdf.py
+   ./scripts/compilar.sh
    ```
-   *(Esse script executa todos os chunks no R 4.6.1 real da máquina e compila o PDF via Pandoc + Tectonic. Se preferir abrir no RStudio, também pode clicar normalmente em **Knit**).*
+   *(Ou `python3 scripts/compilar_pdf.py` diretamente. Esse script executa todos os chunks no R real da máquina e compila o PDF via `rmarkdown::render`. Se preferir abrir no RStudio, também pode clicar normalmente em **Knit**).*
 3. **Arquivos para enviar no SIGAA:**
    - `trabalho/AT_Estatistica_Descritiva.pdf` (relatório final);
    - Arquivos auxiliares para reprodução: `trabalho/AT_Estatistica_Descritiva.Rmd` e `trabalho/dados-bussab.txt`.

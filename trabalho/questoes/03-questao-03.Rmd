@@ -1,0 +1,82 @@
+# Questão 3: Distribuição de Frequências em Classes para Salário
+
+## a) Mínimo, máximo e amplitude total de Salário
+
+```{r q3a}
+sal_min <- min(dados$Salario)
+sal_max <- max(dados$Salario)
+amplitude_total <- sal_max - sal_min
+
+cat("Salario minimo:", sal_min, "salarios minimos\n")
+cat("Salario maximo:", sal_max, "salarios minimos\n")
+cat("Amplitude total:", amplitude_total, "salarios minimos\n")
+```
+
+Os salários variam de **4,00** a **23,30 salários mínimos (SM)**, resultando em uma amplitude total de **19,30 SM**.
+
+## b) e c) Construção e justificativa da distribuição agrupada em classes
+
+**Justificativa do número de classes e da amplitude:**  
+Para $n = 36$ observações, referências usuais como a Regra de Sturges ($k = 1 + 3,322 \log_{10}(36) \approx 6,17$) ou $\sqrt{n} = 6$ indicam em torno de **5 a 6 classes**. Adotando **$k = 5$ classes**, a amplitude teórica mínima seria $h = \frac{19,30}{5} = 3,86\text{ SM}$. Arredondando para o inteiro imediatamente superior, escolhemos **amplitude constante $h = 4,00\text{ SM}$**, iniciando no valor mínimo exato ($4,00$) até $24,00\text{ SM}$ com intervalos fechados à esquerda e abertos à direita (`[a, b)`, notação `a |- b` de Bussab e Morettin). Essa escolha cobre integralmente todos os dados ($23,30 < 24,00$), evita a criação de uma sexta classe vazia acima de 24 SM e gera limites e pontos médios inteiros que facilitam a leitura estatística.
+
+```{r q3bc}
+# Definindo os limites das 5 classes de amplitude 4
+limites <- c(4, 8, 12, 16, 20, 24)
+rotulos_classes <- c("4 |- 8", "8 |- 12", "12 |- 16", "16 |- 20", "20 |- 24")
+
+# Agrupando os salarios (fechado a esquerda e aberto a direita: right = FALSE)
+classes_salario <- cut(
+  dados$Salario,
+  breaks = limites,
+  labels = rotulos_classes,
+  right = FALSE
+)
+
+# Calculando pontos medios e frequencias
+lim_inf <- limites[1:5]
+lim_sup <- limites[2:6]
+pontos_medios <- (lim_inf + lim_sup) / 2
+
+f_sal <- as.vector(table(classes_salario))
+fr_sal <- f_sal / sum(f_sal)
+fr_sal_perc <- fr_sal * 100
+fa_sal <- cumsum(f_sal)
+fra_sal <- cumsum(fr_sal)
+fra_sal_perc <- cumsum(fr_sal_perc)
+
+tabela_classes_salario <- data.frame(
+  Classe = rotulos_classes,
+  Lim_Inf = lim_inf,
+  Lim_Sup = lim_sup,
+  Ponto_Medio = pontos_medios,
+  F = f_sal,
+  FR = round(fr_sal, 4),
+  `FR_perc` = round(fr_sal_perc, 2),
+  FA = fa_sal,
+  `FRA_perc` = round(fra_sal_perc, 2)
+)
+
+tabela_classes_salario
+```
+
+## d) Proporção de funcionários nas duas primeiras classes
+
+As duas primeiras classes compreendem os funcionários que recebem de $4,00$ até menos de $12,00$ salários mínimos (`4 |- 8` e `8 |- 12`):
+
+```{r q3d}
+n_duas_primeiras <- sum(f_sal[1:2])
+prop_duas_primeiras <- n_duas_primeiras / sum(f_sal)
+
+cat("Funcionarios nas duas primeiras classes:", n_duas_primeiras, "de", sum(f_sal), "\n")
+cat("Proporcao:", round(prop_duas_primeiras, 4),
+    "(", round(prop_duas_primeiras * 100, 2), "% )\n")
+```
+
+A proporção de funcionários nas duas primeiras classes é de **0,6111 (ou 61,11%)**, correspondendo a 22 dos 36 empregados.
+
+## e) Informações preservadas e perdidas pelo agrupamento
+
+- **Informações preservadas:** o agrupamento preserva (e torna mais visível) a estrutura global da distribuição salarial — como a faixa de maior concentração (`8 |- 12` SM, com 33,33% dos funcionários), a predominância de salários abaixo de 12 SM (61,11%) e o formato assimétrico à direita, com frequências decrescentes conforme as faixas salariais aumentam (8, 5 e apenas 1 funcionário nas três últimas classes).
+- **Informações perdidas:** perdem-se os valores individuais exatos de cada observação dentro das faixas. Caso dispuséssemos apenas da tabela agrupada, não saberíamos, por exemplo, que o único valor da classe `20 |- 24` é `23,30` SM (ele passa a ser aproximado pelo ponto médio `22,00` SM), nem os valores exatos do mínimo, do máximo, da mediana exata ou a posição individual de cada trabalhador dentro do intervalo.
+
+---

@@ -1,0 +1,43 @@
+---
+output:
+  pdf_document:
+    toc: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 6.4,
+  fig.height = 4.1
+)
+```
+
+\begin{center}
+\textbf{Universidade Federal de Goiás — UFG}\\
+Instituto de Informática — INF\\
+Bacharelado em Engenharia de Software\\
+Probabilidade e Estatística | Profa. Dra. Renata Mendonça Rodrigues Vasconcelos
+
+\vspace{0.7cm}
+
+{\LARGE \textbf{Atividade Avaliativa (AT) — Estatística Descritiva no R}}
+\end{center}
+
+\vspace{0.3cm}
+
+**Data de Entrega:** 01 de dezembro de 2026.
+
+**Integrantes do Grupo:**
+
+- Carlos Eduardo Freire da Silva
+- Gabriel Henrique Lourenço Dias
+- Kayque Vicente Silva
+- Luiz Pedro Pereira Mendes Saraiva
+- Yury Nogueira de Oliveira Silva
+
+Este relatório apresenta a análise estatística descritiva dos 36 empregados da Companhia MB, com base na Tabela 2.1 do Capítulo 2 do livro *Estatística Básica*, de Bussab e Morettin.
+
+---

@@ -1,0 +1,56 @@
+# Questão 6: Medidas de Dispersão e Identificação de Outliers
+
+## a) Amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação
+
+```{r q6a}
+amp_sal <- max(dados$Salario) - min(dados$Salario)
+var_sal <- var(dados$Salario)
+dp_sal  <- sd(dados$Salario)
+cv_sal  <- (dp_sal / mean(dados$Salario)) * 100
+
+cat("Amplitude total:", round(amp_sal, 4), "SM\n")
+cat("Variancia amostral:", round(var_sal, 4), "SM^2\n")
+cat("Desvio-padrao amostral:", round(dp_sal, 4), "SM\n")
+cat("Coeficiente de variacao (CV):", round(cv_sal, 2), "%\n")
+```
+
+## b) Intervalo interquartílico ($IQR$)
+
+$$IQR = Q_3 - Q_1$$
+
+```{r q6b}
+q1_sal <- as.numeric(quantile(dados$Salario, 0.25))
+q3_sal <- as.numeric(quantile(dados$Salario, 0.75))
+iqr_sal <- q3_sal - q1_sal
+
+cat("Q1:", q1_sal, "SM | Q3:", q3_sal, "SM | IQR:", iqr_sal, "SM\n")
+```
+
+O intervalo interquartílico é de **6,5075 SM**, indicando a amplitude dos 50% centrais dos salários.
+
+## c) Identificação de possíveis *outliers* pelo critério de $1,5 \times IQR$
+
+Pelo critério de Tukey, são candidatos a *outliers* valores menores que $Q_1 - 1,5 \times IQR$ ou maiores que $Q_3 + 1,5 \times IQR$:
+
+```{r q6c}
+lim_inf_out <- q1_sal - 1.5 * iqr_sal
+lim_sup_out <- q3_sal + 1.5 * iqr_sal
+
+cat("Limite inferior para outliers:", lim_inf_out, "SM\n")
+cat("Limite superior para outliers:", lim_sup_out, "SM\n")
+
+outliers_sal <- dados[dados$Salario < lim_inf_out | dados$Salario > lim_sup_out, ]
+nrow(outliers_sal)
+```
+
+Como todos os salários observados estão entre `4,00` SM e `23,30` SM — inteiramente contidos dentro da faixa $[-2,2088;\; 23,8213]$ —, **não há nenhum *outlier* estatístico** pelo critério de $1,5 \times IQR$ (embora o funcionário 36, com `23,30` SM, esteja próximo da fronteira superior de `23,82` SM).
+
+## d) Comparação com o boxplot da Questão 4
+
+O resultado numérico confirma exatamente o **boxplot da Questão 4d**: no R, as hastes (*whiskers*) do `boxplot()` estendem-se até os valores observados mais extremos que não ultrapassem $Q_1 - 1,5 \cdot IQR$ e $Q_3 + 1,5 \cdot IQR$, plotando pontos isolados apenas quando existem valores fora dessas cercas. Como não houve nenhum ponto além de `23,82` SM nem abaixo de `-2,21` SM, o gráfico da Questão 4d levou as hastes até `4,00` e `23,30` SM sem exibir círculos discrepantes.
+
+## e) Interpretação da variabilidade salarial
+
+A remuneração na seção apresenta **alta dispersão relativa**, evidenciada por um **coeficiente de variação de 41,25%** (valores acima de 30% indicam elevada heterogeneidade em relação à média). Em termos absolutos, os salários desviam-se, em média, cerca de **4,59 SM** em torno da média de `11,12` SM, e o maior salário (`23,30` SM) é quase seis vezes superior ao menor (`4,00` SM). Essa expressiva variabilidade sugere que o conjunto reúne perfis funcionais distintos (diferentes níveis de formação e tempo de carreira), e não um grupo salarialmente homogêneo.
+
+---

@@ -6,41 +6,57 @@ Repositório de estudos e desenvolvimento da **Atividade Avaliativa (AT) — Est
 
 ## Organização do Repositório
 
-Os arquivos originais fornecidos pela professora foram preservados intactos em `conteudo-aulas/` e `trabalho/`, enquanto toda a documentação convertida para **Markdown (`.md`)** — pronta para leitura rápida e consulta por IAs — foi centralizada em `docs/`:
+Os arquivos originais de aula e suas versões convertidas para **Markdown (`.md`)** — prontas para leitura rápida e consulta por IAs — ficam centralizados em `docs/`:
 
 ```text
 probabilidade-estatistica/
 ├── README.md                                           # Visão geral, entendimento do repositório e guia de estudos
-├── docs/                                               # Base de conhecimento em Markdown (consulta humana e IAs)
+├── docs/                                               # Base de conhecimento e materiais de apoio
 │   ├── README.md                                       # Índice rápido da documentação e diretrizes para IAs
 │   ├── aulas/
-│   │   ├── 01-introducao-r-e-probabilidade.md          # Aula 01 convertida (.Rmd -> .md)
-│   │   ├── 02-estatistica-descritiva-no-r.md           # Aula 02 convertida (.Rmd -> .md)
-│   │   └── 03-apostila-itano-estatistica-r.md          # Apostila IME-USP convertida (.pdf -> .md)
+│   │   ├── markdown/                                   # Aulas convertidas para Markdown (.md)
+│   │   │   ├── 01-introducao-r-e-probabilidade.md      # Aula 01 convertida (.Rmd -> .md)
+│   │   │   ├── 02-estatistica-descritiva-no-r.md       # Aula 02 convertida (.Rmd -> .md)
+│   │   │   └── 03-apostila-itano-estatistica-r.md      # Apostila IME-USP convertida (.pdf -> .md)
+│   │   ├── Introduo_ao_R_e_Probabilidade_no_R_05-10-2026.Rmd
+│   │   ├── Estatstica_Descritiva_no_R_SIEngSoft_07-10-2026.Rmd
+│   │   └── Itano-descriptive-stats.pdf
 │   └── trabalho/
 │       ├── 01-enunciado-atividade-avaliativa.md        # Enunciado completo da AT (.pdf -> .md) + mapa de comandos
 │       ├── 02-base-dados-bussab-morettin.md            # Dicionário, alertas de leitura e tabela completa dos 36 dados
 │       └── 03-guia-explicativo-arguicao.md             # Guia de estudo do relatório e preparação p/ arguição oral
-├── conteudo-aulas/                                     # [ORIGINAIS] Materiais de aula fornecidos
-│   ├── Introduo_ao_R_e_Probabilidade_no_R_05-10-2026.Rmd
-│   ├── Estatstica_Descritiva_no_R_SIEngSoft_07-10-2026.Rmd
-│   └── Itano-descriptive-stats.pdf
-└── trabalho/                                           # [ORIGINAIS + ENTREGA] Enunciado, dados e relatório final
-    ├── AT_Estatistica_Descritiva.Rmd                   # Código-fonte R Markdown da resolução completa (Q1 a Q8)
+├── scripts/                                            # Automação de montagem e compilação do relatório
+│   ├── README.md                                       # Documentação dos scripts utilitários
+│   ├── compilar.sh                                     # Monta o .Rmd e gera o PDF via scripts/compilar_pdf.py
+│   ├── compilar_pdf.py                                 # Renderiza .Rmd -> .pdf via rmarkdown::render (motor RStudio)
+│   └── montar-relatorio.sh                             # Concatena trabalho/questoes/*.Rmd -> trabalho/AT_Estatistica_Descritiva.Rmd
+└── trabalho/                                           # [ENTREGA + SSOT MODULAR] Enunciado, dados e relatório final
+    ├── questoes/                                       # Fonte Canônica da Verdade (SSOT) modularizada por questão
+    │   ├── README.md                                   # Diretrizes de edição modular e reconstrução
+    │   ├── 00-identificacao.Rmd                        # YAML, chunk setup, capa/identificação e introdução
+    │   ├── 01-questao-01.Rmd                           # Questão 1
+    │   ├── 02-questao-02.Rmd                           # Questão 2
+    │   ├── 03-questao-03.Rmd                           # Questão 3
+    │   ├── 04-questao-04.Rmd                           # Questão 4
+    │   ├── 05-questao-05.Rmd                           # Questão 5
+    │   ├── 06-questao-06.Rmd                           # Questão 6
+    │   ├── 07-questao-07.Rmd                           # Questão 7
+    │   └── 08-questao-08.Rmd                           # Questão 8
+    ├── AT_Estatistica_Descritiva.Rmd                   # Produto final montado automaticamente (pronto p/ Knit no RStudio)
     ├── AT_Estatistica_Descritiva.pdf                   # Relatório final compilado em PDF pronto para entrega
-    ├── AT_Estatistica_Descritiva_RStudio_1.pdf
     ├── dados-bussab.txt
-    └── TabelaBussabMorettin.xlsx
+    └── diretrizes/
+        └── AT_Estatistica_Descritiva_RStudio_1.pdf
 ```
 
 ---
 
 ## Entendimento Geral do Conteúdo
 
-### 1. O que cobrem os materiais de aula (`docs/aulas/`)
-- **[Aula 01 — Introdução ao R e Probabilidade](./docs/aulas/01-introducao-r-e-probabilidade.md):** Sintaxe básica do R, vetores (`c`, `sum`, `mean`, `length`), matrizes (`matrix`, `dim`), tabelas de dados (`data.frame`, `nrow`, `str`, filtros `dados[condicao, ]`), média ponderada (`weighted.mean`), condicional (`ifelse`), combinatória (`factorial`) e cálculo de probabilidades ($P(A)$, $P(B)$, $P(A \cap B)$ e $P(A \cup B)$).
-- **[Aula 02 — Estatística Descritiva no R](./docs/aulas/02-estatistica-descritiva-no-r.md):** Fases do método estatístico, classificação de variáveis (qualitativas e quantitativas discretas/contínuas), amostragem (`sample`), séries estatísticas, distribuição de frequências simples, relativas e acumuladas (`table`, `prop.table`, `cumsum`), medidas de tendência central (`mean`, `median`, função `moda`), medidas de dispersão (`var`, `sd`, amplitude, coeficiente de variação $CV$), quartis (`quantile`, $IQR$) e gráficos no R base (`barplot`, `pie`, `hist`, `boxplot`, `plot`).
-- **[Apostila IME-USP — Tópicos de Estatística utilizando R](./docs/aulas/03-apostila-itano-estatistica-r.md):** Guia prático de funções estatísticas e gráficas do R. **Ponto-chave:** vários exemplos desta apostila (`table`, `summary`, `tapply`, `cut`, `barplot`, `boxplot`, `pie`) utilizam **exatamente a mesma Tabela 2.1 de Bussab & Morettin** cobrada no trabalho final!
+### 1. O que cobrem os materiais de aula (`docs/aulas/markdown/`)
+- **[Aula 01 — Introdução ao R e Probabilidade](./docs/aulas/markdown/01-introducao-r-e-probabilidade.md):** Sintaxe básica do R, vetores (`c`, `sum`, `mean`, `length`), matrizes (`matrix`, `dim`), tabelas de dados (`data.frame`, `nrow`, `str`, filtros `dados[condicao, ]`), média ponderada (`weighted.mean`), condicional (`ifelse`), combinatória (`factorial`) e cálculo de probabilidades ($P(A)$, $P(B)$, $P(A \cap B)$ e $P(A \cup B)$).
+- **[Aula 02 — Estatística Descritiva no R](./docs/aulas/markdown/02-estatistica-descritiva-no-r.md):** Fases do método estatístico, classificação de variáveis (qualitativas e quantitativas discretas/contínuas), amostragem (`sample`), séries estatísticas, distribuição de frequências simples, relativas e acumuladas (`table`, `prop.table`, `cumsum`), medidas de tendência central (`mean`, `median`, função `moda`), medidas de dispersão (`var`, `sd`, amplitude, coeficiente de variação $CV$), quartis (`quantile`, $IQR$) e gráficos no R base (`barplot`, `pie`, `hist`, `boxplot`, `plot`).
+- **[Apostila IME-USP — Tópicos de Estatística utilizando R](./docs/aulas/markdown/03-apostila-itano-estatistica-r.md):** Guia prático de funções estatísticas e gráficas do R. **Ponto-chave:** vários exemplos desta apostila (`table`, `summary`, `tapply`, `cut`, `barplot`, `boxplot`, `pie`) utilizam **exatamente a mesma Tabela 2.1 de Bussab & Morettin** cobrada no trabalho final!
 
 ### 2. O que pede o Trabalho Final (`docs/trabalho/`)
 - **Documento:** [Enunciado Completo da AT](./docs/trabalho/01-enunciado-atividade-avaliativa.md)

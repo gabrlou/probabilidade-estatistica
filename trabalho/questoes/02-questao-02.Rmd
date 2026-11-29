@@ -1,0 +1,101 @@
+# Questão 2: Tabelas de Frequências para Variáveis Qualitativas e Discretas
+
+## a) e b) Tabelas de frequências absolutas, relativas e em porcentagem
+
+Utilizando as funções `table()`, `prop.table()` e `data.frame()` vistas em aula para **Estado civil**, **Grau de instrução** e **Região de procedência**:
+
+```{r q2ab_estciv}
+# 1. Estado Civil
+freq_estciv <- table(dados$Estado_Civil)
+prop_estciv <- prop.table(freq_estciv)
+perc_estciv <- round(100 * prop_estciv, 2)
+
+tabela_estciv <- data.frame(
+  Estado_Civil = names(freq_estciv),
+  Freq_Absoluta = as.vector(freq_estciv),
+  Freq_Relativa = round(as.vector(prop_estciv), 4),
+  Porcentagem = as.vector(perc_estciv)
+)
+tabela_estciv
+```
+
+```{r q2ab_instrucao}
+# 2. Grau de Instrucao
+freq_inst <- table(dados$Grau_Instrucao)
+prop_inst <- prop.table(freq_inst)
+perc_inst <- round(100 * prop_inst, 2)
+
+tabela_instrucao <- data.frame(
+  Grau_Instrucao = names(freq_inst),
+  Freq_Absoluta = as.vector(freq_inst),
+  Freq_Relativa = round(as.vector(prop_inst), 4),
+  Porcentagem = as.vector(perc_inst)
+)
+tabela_instrucao
+```
+
+```{r q2ab_regiao}
+# 3. Regiao de Procedencia
+freq_reg <- table(dados$Regiao)
+prop_reg <- prop.table(freq_reg)
+perc_reg <- round(100 * prop_reg, 2)
+
+tabela_regiao <- data.frame(
+  Regiao = names(freq_reg),
+  Freq_Absoluta = as.vector(freq_reg),
+  Freq_Relativa = round(as.vector(prop_reg), 4),
+  Porcentagem = as.vector(perc_reg)
+)
+tabela_regiao
+```
+
+## c) Identificação da categoria modal de cada variável
+
+A categoria modal corresponde à classe de maior frequência absoluta em cada distribuição:
+
+```{r q2c}
+moda_estciv <- names(freq_estciv)[which.max(freq_estciv)]
+moda_inst   <- names(freq_inst)[which.max(freq_inst)]
+moda_reg    <- names(freq_reg)[which.max(freq_reg)]
+
+cat("Categoria modal - Estado Civil:", moda_estciv, "(20 funcionarios - 55,56%)\n")
+cat("Categoria modal - Grau de Instrucao:", moda_inst, "(18 funcionarios - 50,00%)\n")
+cat("Categoria modal - Regiao de Procedencia:", moda_reg, "(13 funcionarios - 36,11%)\n")
+```
+
+## d) Tabela de frequências para Número de filhos e análise sobre frequências acumuladas
+
+Construímos a tabela completa para `Filhos` utilizando `cumsum()` para obter as frequências acumuladas (absoluta e relativa percentual):
+
+```{r q2d}
+freq_filhos <- as.vector(table(dados$Filhos))
+valores_filhos <- names(table(dados$Filhos))
+prop_filhos <- freq_filhos / sum(freq_filhos)
+perc_filhos <- prop_filhos * 100
+
+freq_acum_filhos <- cumsum(freq_filhos)
+perc_acum_filhos <- cumsum(perc_filhos)
+
+tabela_filhos <- data.frame(
+  N_Filhos = valores_filhos,
+  F = freq_filhos,
+  FR = round(prop_filhos, 4),
+  `FR_perc` = round(perc_filhos, 2),
+  FA = freq_acum_filhos,
+  `FRA_perc` = round(perc_acum_filhos, 2)
+)
+tabela_filhos
+```
+
+**Comentário — As frequências acumuladas fazem sentido para todas as variáveis desta questão?**  
+**Não.** As frequências acumuladas só possuem significado estatístico quando os valores ou categorias da variável apresentam uma **ordem natural definida**:
+
+- **Fazem sentido para `Filhos`** (quantitativa discreta): permite interpretar diretamente que 32 funcionários (88,89%) possuem *até 2 filhos*.
+- **Fazem sentido para `Grau_Instrucao`** (qualitativa ordinal): como existe hierarquia educacional, acumular permite afirmar que 30 funcionários (83,33%) possuem escolaridade *até o 2º Grau* (isto é, não têm ensino superior).
+- **Não fazem sentido para `Estado_Civil` nem para `Regiao`** (qualitativas nominais): como não existe ordem natural entre *Capital*, *Interior* e *Outra* (ou entre *Solteiro* e *Casado*), qualquer soma acumulada mudaria arbitrariamente se trocássemos a ordem das linhas da tabela, não tendo interpretação prática de "menor ou igual a".
+
+## e) Interpretação da composição dos funcionários
+
+A seção de orçamento da Companhia MB apresenta leve predominância de funcionários **casados (55,56%)** em relação aos solteiros (44,44%). Quanto à escolaridade, exatamente metade do quadro possui **2º Grau (50,00%)**, um terço possui **1º Grau (33,33%)** e apenas uma minoria tem **Ensino Superior (16,67%)**, evidenciando um perfil predominantemente técnico/médio. Em relação à procedência, a distribuição é bastante equilibrada entre as três origens: **Outra região (36,11%)**, **Interior (33,33%)** e **Capital (30,56%)**. Por fim, considerando os registros de `dados-bussab.txt`, **55,56% dos empregados não possuem filhos** (grupo composto pelos 16 solteiros registrados com zero no arquivo e por 4 casados sem filhos), 33,33% têm 1 ou 2 filhos e apenas 11,11% têm 3 ou mais filhos (chegando ao máximo de 5 filhos em um único caso).
+
+---

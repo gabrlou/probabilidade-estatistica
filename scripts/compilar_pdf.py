@@ -4,8 +4,8 @@ Compila qualquer arquivo .Rmd diretamente para .pdf usando o motor oficial
 do RStudio (rmarkdown::render + knitr + pandoc + TinyTeX/pdflatex).
 
 Uso (a partir da raiz do repositório):
-    python3 docs/compilar_pdf.py                                  # compila o trabalho final
-    python3 docs/compilar_pdf.py caminho/para/arquivo.Rmd         # compila qualquer .Rmd
+    python3 scripts/compilar_pdf.py                               # compila o trabalho final
+    python3 scripts/compilar_pdf.py caminho/para/arquivo.Rmd      # compila qualquer .Rmd
 """
 import os
 import subprocess
