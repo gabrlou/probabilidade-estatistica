@@ -206,7 +206,7 @@ Olhando as tabelas, a maior frequência de Estado civil é 20, que é da categor
 
 ## d) Para número de filhos, construa tabela com frequências absolutas, relativas e acumuladas. Comente se frequências acumuladas fazem sentido para todas as variáveis desta questão.
 
-Para `Filhos` usamos `table()` para a frequência absoluta, `prop.table()` para a relativa e `cumsum()` para as acumuladas. As frequências relativas estão em porcentagem (multiplicadas por 100) e usamos o `round()` para arredondar em 2 casas decimais:
+Para `Filhos` usamos `table()` para a frequência absoluta, `prop.table()` para a relativa e `cumsum()` para as acumuladas. As frequências relativas estão em porcentagem (multiplicadas por 100) e usamos o `round()` para arredondar em 2 casas decimais. Para juntar tudo em uma tabela, usamos o `data.frame()` com as colunas `F`, `FR`, `FA` e `FRA`. O `c()` dentro do `data.frame()` serve só para as frequências entrarem como uma coluna da tabela (o número de filhos aparece como nome de cada linha):
 
 ```{r}
 # Frequência absoluta (F)
@@ -219,22 +219,25 @@ frequencia_relativa <- prop.table(frequencia) * 100
 frequencia_acumulada <- cumsum(frequencia)
 frequencia_relativa_acumulada <- cumsum(frequencia_relativa)
 
-# Resultados
-frequencia                                # frequência absoluta (F)
-round(frequencia_relativa, 2)             # frequência relativa (FR, em %)
-frequencia_acumulada                      # frequência acumulada (FA)
-round(frequencia_relativa_acumulada, 2)   # frequência relativa acumulada (FRA, em %)
+# Tabela de frequências de Filhos
+tabela_filhos <- data.frame(
+  F = c(frequencia),
+  FR = round(c(frequencia_relativa), 2),
+  FA = c(frequencia_acumulada),
+  FRA = round(c(frequencia_relativa_acumulada), 2)
+)
+tabela_filhos
 ```
 
 **As frequências acumuladas fazem sentido para todas as variáveis desta questão?**
 
-Não. Ela só faz sentido quando os valores ou categorias têm uma ordem natural:
+Não, a frequência acumulada só faz sentido quando os valores ou as categorias têm uma ordem.
 
-Em `Filhos` (quantitativa discreta) faz sentido. Por exemplo, dá para ver que 32 funcionários (88,89%) têm até 2 filhos.
+Em `Filhos` (quantitativa discreta) faz sentido, já que 0, 1, 2 e 3 filhos têm uma ordem. Por exemplo, 32 funcionários (88,89%) têm **ATÉ** 2 filhos.
 
-Em `Grau_Instrucao` (qualitativa ordinal) também faz sentido, visto que existe uma ordem do 1o Grau até o Superior. Assim, ao acumular, vemos que 30 funcionários (83,33%) têm até o 2o Grau, ou seja, não chegaram ao ensino superior.
+Em `Grau_Instrucao` (qualitativa ordinal) também faz sentido, pois o 1o Grau vem antes do 2o Grau, que vem antes do Superior. Somando o 1o Grau (12) com o 2o Grau (18), temos 30 funcionários (83,33%) com **ATÉ** o 2o Grau, ou seja, sem ensino superior.
 
-Em `Estado_Civil` e `Regiao` (qualitativas nominais) não faz sentido, porque não existe ordem entre as categorias. Se somarmos Capital com Interior na segunda linha, esse valor não diria nada.
+Já em `Estado_Civil` e `Regiao` (qualitativas nominais) não faz sentido, porque as categorias não têm ordem. Somar Capital com Interior, por exemplo, não quer dizer nada.
 
 ## e) Interprete brevemente a composição dos funcionários.
 
@@ -276,7 +279,7 @@ frequencia_salario
 
 ## c) Apresente limites, pontos médios, frequências absolutas, relativas e acumuladas.
 
-O ponto médio de cada classe é a média entre o limite inferior e o superior. As frequências relativas (`FR`) e relativas acumuladas (`FRA`) estão em porcentagem. O `c()` dentro do `data.frame()` serve só para as frequências entrarem como uma coluna da tabela:
+O ponto médio de cada classe é a média entre o limite inferior e o superior. As frequências relativas (`FR`) e relativas acumuladas (`FRA`) estão em porcentagem. Usamos o `c()` dentro do `data.frame()` como na Questão 2d, só para as frequências entrarem como uma coluna da tabela:
 
 ```{r}
 # Frequência relativa (FR) em porcentagem
@@ -310,7 +313,7 @@ A proporção é de 0,6111, ou 61,11%, o que dá 22 dos 36 funcionários.
 
 ## e) Explique as informações preservadas e perdidas pelo agrupamento.
 
-- **O que se preserva:** o agrupamento resume os dados e deixa fácil ver o padrão geral. Dá para ver, por exemplo, que a classe $8 \vdash 12$ é a mais frequente (12 funcionários, 33,33%), que mais de 60% ganha menos de 12 salários mínimos e que, conforme o salário sobe, o número de pessoas cai (8, 5 e só 1 na última classe), ou seja, a distribuição é assimétrica à direita.
+- **O que se preserva:** o agrupamento resume os dados e deixa fácil ver o padrão geral. Por exemplo, a classe $8 \vdash 12$ é a mais frequente (12 funcionários, 33,33%), mais de 60% ganha menos de 12 salários mínimos e, conforme o salário sobe, o número de pessoas cai (8, 5 e só 1 na última classe), ou seja, a distribuição é assimétrica à direita.
 - **O que se perde:** os valores exatos dos 36 salários. Olhando só a tabela, não dá para saber, por exemplo, que o único funcionário da classe $20 \vdash 24$ ganha exatamente 23,30 salários mínimos (nas contas com a tabela ele passa a valer o ponto médio, 22,00), nem qual é o menor e o maior salário, nem quanto cada pessoa da classe $4 \vdash 8$ recebe de fato.
 
 ---

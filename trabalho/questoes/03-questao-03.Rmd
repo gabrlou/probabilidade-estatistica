@@ -32,7 +32,7 @@ frequencia_salario
 
 ## c) Apresente limites, pontos médios, frequências absolutas, relativas e acumuladas.
 
-O ponto médio de cada classe é a média entre o limite inferior e o superior. As frequências relativas (`FR`) e relativas acumuladas (`FRA`) estão em porcentagem. O `c()` dentro do `data.frame()` serve só para as frequências entrarem como uma coluna da tabela:
+O ponto médio de cada classe é a média entre o limite inferior e o superior. As frequências relativas (`FR`) e relativas acumuladas (`FRA`) estão em porcentagem. Usamos o `c()` dentro do `data.frame()` como na Questão 2d, só para as frequências entrarem como uma coluna da tabela:
 
 ```{r}
 # Frequência relativa (FR) em porcentagem
@@ -66,7 +66,7 @@ A proporção é de 0,6111, ou 61,11%, o que dá 22 dos 36 funcionários.
 
 ## e) Explique as informações preservadas e perdidas pelo agrupamento.
 
-- **O que se preserva:** o agrupamento resume os dados e deixa fácil ver o padrão geral. Dá para ver, por exemplo, que a classe $8 \vdash 12$ é a mais frequente (12 funcionários, 33,33%), que mais de 60% ganha menos de 12 salários mínimos e que, conforme o salário sobe, o número de pessoas cai (8, 5 e só 1 na última classe), ou seja, a distribuição é assimétrica à direita.
+- **O que se preserva:** o agrupamento resume os dados e deixa fácil ver o padrão geral. Por exemplo, a classe $8 \vdash 12$ é a mais frequente (12 funcionários, 33,33%), mais de 60% ganha menos de 12 salários mínimos e, conforme o salário sobe, o número de pessoas cai (8, 5 e só 1 na última classe), ou seja, a distribuição é assimétrica à direita.
 - **O que se perde:** os valores exatos dos 36 salários. Olhando só a tabela, não dá para saber, por exemplo, que o único funcionário da classe $20 \vdash 24$ ganha exatamente 23,30 salários mínimos (nas contas com a tabela ele passa a valer o ponto médio, 22,00), nem qual é o menor e o maior salário, nem quanto cada pessoa da classe $4 \vdash 8$ recebe de fato.
 
 ---
