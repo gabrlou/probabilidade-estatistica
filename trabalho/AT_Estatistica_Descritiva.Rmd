@@ -46,17 +46,17 @@ Este relatório traz a análise de estatística descritiva feita no R com os dad
 
 ## a) Importe o arquivo, apresente o comando utilizado e exiba as seis primeiras observações.
 
-O arquivo `dados-bussab.txt` não tem cabeçalho na primeira linha (`header = FALSE`) e as colunas são separadas por espaços/tabulações. Por isso, usamos a função `read.table()` para carregar os dados em um `data.frame` e depois o `head()` para mostrar as seis primeiras linhas:
+O arquivo de texto disponibilizado (`dados-bussab.txt`) não possui cabeçalho na primeira linha, assim o header recebe FALSE (`header = FALSE`). As colunas são separadas por tabulações, o que deixou já preparado para a importação. Por isso, usamos a função `read.table()` para carregar os dados em um `data.frame` e depois o `head()` para mostrar as seis primeiras linhas:
 
 ```{r q1a}
 # Importando a base de dados
 dados <- read.table("../docs/diretrizes/dados-bussab.txt", header = FALSE)
 
-# Exibindo as seis primeiras observacoes
+# Exibindo as seis primeiras observações
 head(dados)
 ```
 
-*(Obs: na tabela original do livro de Bussab e Morettin, o número de filhos dos funcionários solteiros aparece em branco, sem valor. Já no arquivo `dados-bussab.txt` passado para essa atividade, esses casos vieram preenchidos como `0`, ficando os 36 valores preenchidos na coluna).*
+*(Obs: Na tabela do Excel, os 16 funcionários solteiros estão sem resposta na coluna de número de filhos, enquanto no `dados-bussab.txt` todos esses casos já vieram preenchidos como `0` filhos. Como estava no enunciado, usamos o `dados-bussab.txt` como referência para todas as análises, considerando esses casos sem resposta do Excel como `0` filhos e ficando com um total de 36 observações).*
 
 ## b) Identifique o número de observações e de variáveis.
 
