@@ -2,7 +2,7 @@
 
 ## a) Para Salário, calcule média aritmética, mediana e moda, caso exista.
 
-```{r q5a}
+```{r}
 media_sal <- mean(dados$Salario)
 mediana_sal <- median(dados$Salario)
 
@@ -21,7 +21,7 @@ cat("Maior frequencia observada para um mesmo salario:", maior_freq, "\n")
 
 ## b) Determine $Q_1$, $Q_3$, $P_{10}$ e $P_{90}$; informe o método utilizado para calcular os quantis.
 
-```{r q5b}
+```{r}
 quantis_sal <- quantile(
   dados$Salario,
   probs = c(0.25, 0.75, 0.10, 0.90),
@@ -41,7 +41,7 @@ Os resultados encontrados foram:
 
 ## c) Calcule o ponto médio entre o menor e o maior salário.
 
-```{r q5c}
+```{r}
 ponto_medio_extremos <- (min(dados$Salario) + max(dados$Salario)) / 2
 ponto_medio_extremos
 ```
@@ -52,7 +52,7 @@ O ponto médio entre o menor (`4,00` SM) e o maior salário (`23,30` SM) dá **1
 
 Usando `weighted.mean()` vista em sala, passando os pontos médios das classes (`6, 10, 14, 18, 22`) como valores e as frequências absolutas (`10, 12, 8, 5, 1`) como pesos:
 
-```{r q5d}
+```{r}
 media_ponderada_classes <- weighted.mean(pontos_medios, f_sal)
 media_ponderada_classes
 ```
@@ -61,7 +61,7 @@ A média ponderada calculada pela tabela agrupada é **11,2222 SM** ($\frac{404}
 
 ## e) Compare a média ponderada agrupada à média dos dados originais e explique possíveis diferenças.
 
-```{r q5e}
+```{r}
 diferenca_medias <- media_ponderada_classes - media_sal
 cat("Media dados originais:", round(media_sal, 4), "SM\n")
 cat("Media ponderada agrupada:", round(media_ponderada_classes, 4), "SM\n")
@@ -72,7 +72,7 @@ As duas médias ficaram bem parecidas (`11,2222` SM contra `11,1222` SM), dando 
 
 ## f) Discuta se a média representa adequadamente o salário típico, considerando também a mediana.
 
-```{r q5f}
+```{r}
 abaixo_media <- sum(dados$Salario < media_sal)
 cat("Funcionarios com salario abaixo da media:", abaixo_media, "de 36 (",
     round(100 * abaixo_media / 36, 2), "%)\n")

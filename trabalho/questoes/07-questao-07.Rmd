@@ -6,7 +6,7 @@ O escore $Z$ mostra quantos desvios-padrão cada salário está acima ou abaixo 
 
 $$Z_i = \frac{x_i - \bar{x}}{s}$$
 
-```{r q7ab}
+```{r}
 dados$Z_Salario <- (dados$Salario - mean(dados$Salario)) / sd(dados$Salario)
 
 # Exibindo as seis primeiras linhas com a nova coluna acrescentada
@@ -15,7 +15,7 @@ head(dados[, c("Funcionario", "Grau_Instrucao", "Salario", "Z_Salario")])
 
 ## c) Identifique os funcionários com maior e menor $Z$.
 
-```{r q7c}
+```{r}
 maior_z <- dados[dados$Z_Salario == max(dados$Z_Salario),
                  c("Funcionario", "Estado_Civil", "Grau_Instrucao", "Salario", "Z_Salario")]
 menor_z <- dados[dados$Z_Salario == min(dados$Z_Salario),
@@ -30,7 +30,7 @@ menor_z
 
 ## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
-```{r q7d}
+```{r}
 qtd_z_maior_1 <- nrow(dados[dados$Z_Salario > 1, ])
 qtd_z_menor_menos1 <- nrow(dados[dados$Z_Salario < -1, ])
 qtd_z_nulo <- nrow(dados[dados$Z_Salario == 0, ])

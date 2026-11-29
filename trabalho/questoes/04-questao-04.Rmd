@@ -2,7 +2,7 @@
 
 ## a) Gráfico de barras para Grau de instrução.
 
-```{r q4a}
+```{r}
 barplot(
   table(dados$Grau_Instrucao),
   main = "Distribuição dos Funcionários por Grau de Instrução",
@@ -15,7 +15,7 @@ barplot(
 
 ## b) Gráfico de setores para Estado civil.
 
-```{r q4b}
+```{r}
 rotulos_pizza <- paste0(
   names(freq_estciv), " (",
   round(100 * prop.table(freq_estciv), 2), "%)"
@@ -32,7 +32,7 @@ pie(
 
 ## c) Histograma de Salário com as classes da Questão 3.
 
-```{r q4c}
+```{r}
 hist(
   dados$Salario,
   breaks = limites,
@@ -49,7 +49,7 @@ axis(1, at = limites)
 
 ## d) Boxplot de Salário.
 
-```{r q4d}
+```{r}
 boxplot(
   dados$Salario,
   main = "Boxplot da Variável Salário",
@@ -60,7 +60,7 @@ boxplot(
 
 ## e) Boxplots comparativos de Salário por Grau de instrução.
 
-```{r q4e}
+```{r}
 boxplot(
   dados$Salario ~ dados$Grau_Instrucao,
   main = "Boxplots Comparativos de Salário por Grau de Instrução",

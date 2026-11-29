@@ -2,7 +2,7 @@
 
 ## a) Para Salário, calcule amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação.
 
-```{r q6a}
+```{r}
 amp_sal <- max(dados$Salario) - min(dados$Salario)
 var_sal <- var(dados$Salario)
 dp_sal  <- sd(dados$Salario)
@@ -18,7 +18,7 @@ cat("Coeficiente de variacao (CV):", round(cv_sal, 2), "%\n")
 
 $$IQR = Q_3 - Q_1$$
 
-```{r q6b}
+```{r}
 q1_sal <- as.numeric(quantile(dados$Salario, 0.25))
 q3_sal <- as.numeric(quantile(dados$Salario, 0.75))
 iqr_sal <- q3_sal - q1_sal
@@ -32,7 +32,7 @@ O intervalo interquartílico deu **6,5075 SM**, que mostra a diferença dentro d
 
 Pela regra de $1,5 \times IQR$, um salário seria considerado *outlier* se ficasse abaixo de $Q_1 - 1,5 \times IQR$ ou acima de $Q_3 + 1,5 \times IQR$:
 
-```{r q6c}
+```{r}
 lim_inf_out <- q1_sal - 1.5 * iqr_sal
 lim_sup_out <- q3_sal + 1.5 * iqr_sal
 

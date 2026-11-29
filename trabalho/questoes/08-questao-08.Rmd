@@ -4,7 +4,7 @@
 
 Separando os salários para cada nível da variável `Grau_Instrucao`:
 
-```{r q8ab}
+```{r}
 sal_1grau <- dados$Salario[dados$Grau_Instrucao == "1o Grau"]
 sal_2grau <- dados$Salario[dados$Grau_Instrucao == "2o Grau"]
 sal_sup   <- dados$Salario[dados$Grau_Instrucao == "Superior"]

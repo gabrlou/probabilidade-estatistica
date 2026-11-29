@@ -1,34 +1,13 @@
 ---
-output:
-  pdf_document:
-    toc: false
+title: "Atividade Avaliativa (AT) — Estatística Descritiva no R"
+date: "01 de dezembro de 2026"
+output: pdf_document
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(
-  echo = TRUE,
-  warning = FALSE,
-  message = FALSE,
-  fig.align = "center",
-  fig.width = 6.4,
-  fig.height = 4.1
-)
-```
-
-\begin{center}
-\textbf{Universidade Federal de Goiás — UFG}\\
-Instituto de Informática — INF\\
-Bacharelado em Engenharia de Software\\
+**Universidade Federal de Goiás — UFG**  
+Instituto de Informática — INF  
+Bacharelado em Engenharia de Software  
 Probabilidade e Estatística | Profa. Dra. Renata Mendonça Rodrigues Vasconcelos
-
-\vspace{0.7cm}
-
-{\LARGE \textbf{Atividade Avaliativa (AT) — Estatística Descritiva no R}}
-\end{center}
-
-\vspace{0.3cm}
-
-**Data de Entrega:** 01 de dezembro de 2026.
 
 **Integrantes do Grupo:**
 

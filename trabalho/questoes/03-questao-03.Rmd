@@ -2,7 +2,7 @@
 
 ## a) Para Salário (em salários mínimos), determine mínimo, máximo e amplitude total.
 
-```{r q3a}
+```{r}
 sal_min <- min(dados$Salario)
 sal_max <- max(dados$Salario)
 amplitude_total <- sal_max - sal_min
@@ -19,7 +19,7 @@ Analisando os dados de salário, obtém-se o menor valor de **4,00** e o maior d
 **Justificativa do número de classes e da amplitude:**  
 Como temos $n = 36$ observações, usando a Regra da Raiz ($k = \sqrt{36} = 6$) ou a Regra de Sturges ($k = 1 + 3,322 \log_{10}(36) \approx 6,17$), o número de classes ficaria em torno de 5 ou 6. Testando a amplitude com $h = \frac{19,30}{6} = 3,22$ (ou $\frac{19,30}{5} = 3,86$) e arredondando para cima para ficar um número inteiro fácil de ler, chegamos em **amplitude $h = 4$**. Partindo do menor salário (`4,00`) e somando de 4 em 4, **5 classes** já são suficientes para pegar todos os valores (vai de 4 até 24, e o maior salário é 23,30), sem precisar criar uma sexta classe vazia. Adotamos intervalos fechados na esquerda e abertos na direita (`[a, b)`, ou `a |- b`), que inclui o primeiro valor e exclui o último de cada faixa, deixando os limites e os pontos médios todos inteiros.
 
-```{r q3bc}
+```{r}
 # Definindo os limites das 5 classes de amplitude 4
 limites <- c(4, 8, 12, 16, 20, 24)
 rotulos_classes <- c("4 |- 8", "8 |- 12", "12 |- 16", "16 |- 20", "20 |- 24")
@@ -63,7 +63,7 @@ tabela_classes_salario
 
 As duas primeiras classes pegam quem ganha de $4,00$ até menos de $12,00$ salários mínimos (`4 |- 8` e `8 |- 12`):
 
-```{r q3d}
+```{r}
 n_duas_primeiras <- sum(f_sal[1:2])
 prop_duas_primeiras <- n_duas_primeiras / sum(f_sal)
 

@@ -4,7 +4,7 @@
 
 O arquivo de texto disponibilizado (`dados-bussab.txt`) não possui cabeçalho na primeira linha, assim o header recebe FALSE (`header = FALSE`). As colunas são separadas por espaços, o que deixou já preparado para a importação. Por isso, usamos a função `read.table()` para carregar os dados em um `data.frame` e depois o `head()` para mostrar as seis primeiras linhas:
 
-```{r q1a}
+```{r}
 # Importando a base de dados
 dados <- read.table("dados-bussab.txt", header = FALSE)
 
@@ -18,7 +18,7 @@ head(dados)
 
 Usando os comandos `dim()`, `nrow()` e `ncol()` vistos nas aulas:
 
-```{r q1b}
+```{r}
 dim(dados)
 n_observacoes <- nrow(dados)
 n_variaveis <- ncol(dados)
@@ -33,7 +33,7 @@ A tabela tem 36 observações (os 36 funcionários da empresa) e 8 colunas, send
 
 Colocamos nomes mais claros nas colunas com `colnames()`. A coluna `Funcionario` passou para texto (`character`) para funcionar só como identificador e não entrar em contas de média ou soma por engano:
 
-```{r q1c}
+```{r}
 colnames(dados) <- c(
   "Funcionario",
   "Estado_Civil",
@@ -65,13 +65,13 @@ Sobre a natureza estatística de cada variável:
 
 Para conferir a estrutura da tabela, usamos a função `str()`:
 
-```{r q1d_antes}
+```{r}
 str(dados)
 ```
 
 Dá para ver que as três variáveis qualitativas (`Estado_Civil`, `Grau_Instrucao` e `Regiao`) entraram inicialmente como texto comum (`chr`). Para o R tratar direito essas categorias nas tabelas e nos gráficos, precisamos converter todas elas para fatores (`factor`). No caso de `Grau_Instrucao`, também usamos `ordered = TRUE` para manter a ordem da escolaridade (1o Grau < 2o Grau < Superior):
 
-```{r q1d_depois}
+```{r}
 dados$Estado_Civil <- factor(
   dados$Estado_Civil,
   levels = c("solteiro", "casado"),
@@ -108,7 +108,7 @@ $$\text{Idade em anos} = \text{Anos} + \frac{\text{Meses}}{12}$$
 
 Para conferir, mostramos com o `head()` só o identificador e as colunas de idade:
 
-```{r q1e}
+```{r}
 dados$Idade_Completa <- dados$Idade_Anos + (dados$Idade_Meses / 12)
 
 # Visualizando as seis primeiras observacoes das colunas de idade

@@ -6,7 +6,7 @@ Para cada variável usamos `table()` para a frequência absoluta e `prop.table()
 
 **Estado civil**
 
-```{r q2a_estciv}
+```{r}
 freq_estciv <- table(dados$Estado_Civil)
 freq_estciv                        # absoluta
 round(prop.table(freq_estciv), 4)  # relativa
@@ -14,7 +14,7 @@ round(prop.table(freq_estciv), 4)  # relativa
 
 **Grau de instrução**
 
-```{r q2a_instrucao}
+```{r}
 freq_inst <- table(dados$Grau_Instrucao)
 freq_inst
 round(prop.table(freq_inst), 4)
@@ -22,7 +22,7 @@ round(prop.table(freq_inst), 4)
 
 **Região de procedência**
 
-```{r q2a_regiao}
+```{r}
 freq_reg <- table(dados$Regiao)
 freq_reg
 round(prop.table(freq_reg), 4)
@@ -32,7 +32,7 @@ round(prop.table(freq_reg), 4)
 
 Basta multiplicar a frequência relativa por 100:
 
-```{r q2b}
+```{r}
 round(100 * prop.table(freq_estciv), 2)
 round(100 * prop.table(freq_inst), 2)
 round(100 * prop.table(freq_reg), 2)
@@ -42,7 +42,7 @@ round(100 * prop.table(freq_reg), 2)
 
 A categoria modal é a que aparece mais vezes em cada tabela:
 
-```{r q2c}
+```{r}
 names(freq_estciv)[freq_estciv == max(freq_estciv)]
 names(freq_inst)[freq_inst == max(freq_inst)]
 names(freq_reg)[freq_reg == max(freq_reg)]
@@ -54,7 +54,7 @@ Sendo assim, a moda de Estado civil é **casado** (20 funcionários, 55,56%), a 
 
 Para `Filhos` usamos `cumsum()` para as frequências acumuladas, tanto em quantidade quanto em porcentagem:
 
-```{r q2d}
+```{r}
 F_filhos   <- table(dados$Filhos)
 FR_filhos  <- prop.table(F_filhos) * 100
 tabela_filhos <- data.frame(
