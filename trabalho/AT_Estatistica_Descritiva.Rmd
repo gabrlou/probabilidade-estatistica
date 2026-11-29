@@ -46,7 +46,7 @@ Este relatório traz a análise de estatística descritiva feita no R com os dad
 
 ## a) Importe o arquivo, apresente o comando utilizado e exiba as seis primeiras observações.
 
-O arquivo `dados-bussab.txt` não tem cabeçalho na primeira linha, por isso usamos `header = FALSE`. Para importar, usamos o `read.table()`, que carrega os dados em um `data.frame`, e depois o `head()` para mostrar as seis primeiras linhas:
+O arquivo de texto disponibilizado (`dados-bussab.txt`) não possui cabeçalho na primeira linha, assim o header recebe FALSE (`header = FALSE`). As colunas são separadas por espaços, o que deixou já preparado para a importação. Por isso, usamos a função `read.table()` para carregar os dados em um `data.frame` e depois o `head()` para mostrar as seis primeiras linhas:
 
 ```{r q1a}
 # Importando a base de dados
@@ -56,7 +56,7 @@ dados <- read.table("dados-bussab.txt", header = FALSE)
 head(dados)
 ```
 
-*Obs.: na planilha original do livro (Excel), os 16 funcionários solteiros estão sem resposta na coluna de número de filhos, enquanto no `dados-bussab.txt` esses casos já vêm preenchidos com `0`. Como o enunciado pede o `.txt`, usamos ele em todas as análises.*
+*Obs: na planilha do Excel, os 16 funcionários solteiros estão sem resposta na coluna de número de filhos, enquanto no `dados-bussab.txt` esses casos já vêm preenchidos com `0`. Como o enunciado pede o `.txt`, usamos ele em todas as análises.*
 
 ## b) Identifique o número de observações e de variáveis.
 
