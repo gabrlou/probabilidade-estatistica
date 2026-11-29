@@ -1,0 +1,1179 @@
+---
+title: "Aula: Estatística Descritiva com R"
+author: "Renata Mendonça - IME/UFG"
+date: "`r Sys.Date()`"
+output: pdf_document
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+# Estatística Descritiva
+
+## Introdução
+
+### Método científico
+
+**Método** é um conjunto de meios dispostos convenientemente para se
+chegar a um fim que se deseja. Dos métodos científicos vamos destacar o
+método **experimental** e o **estatístico**.
+
+#### Método experimental
+
+O **método experimental:** consiste em manter constanttes todas as
+causas (fatores), exceto uma, e variar esta causa de modo que o
+pesquisador possa descobrir seus efeitos, caso existam. Aplica-se
+principalmente nas áreas de Física, Química, Saúde, etc.
+
+#### Método etatístico
+
+O **método estatítistico:**, diante da impossibilidade de se manter as
+causas constantes, admite todas essas causas presentes variando-as,
+registrando essas variações e procurando determinar, no resultado final,
+que influências cabem a cada uma delas.
+
+## A Estatística
+
+A **Estatística** é uma parte da matemática que fornece métodos para
+coleta, organização, descrição, análise e interpretação de dados para a
+utilização na tomada de decisões.
+
+### Fases do método estatístico
+
+#### Coleta de dados
+
+Ao observar um fenômeno que se quer pesquisar, damos início a **coleta
+dos dados** numéricos necessários à sua descrição. A coleta pode ser
+direta ou indireta.
+
+A coleta é **direta** quando é feita sobre elementos informativos de
+registro obrigatório (nascimentos, casamentos, óbtos, importação ou
+exportação de mercadorias, etc) ou quando os dados são coletados pelo
+próprio pesquisador através de um inquérito e/ou questionário.
+
+- tipos de coleta direta:
+  - **contínua:** é quando a coleta de dados é feita continuamente, tal
+    como a de nascimentose óbitos;
+  - **periodica:** é quando a coleta é realizada em intervalos
+    constantes de tempo, como os censos;
+  - **ocasional:** é quando a coleta é realizada extemporaneamente, a
+    fim de atender a uma conjuntura ou a uma emergência, como no caso de
+    epidêmias.
+
+A coleta se diz **indireta** quando é inferida de elementos conhecidos
+e/ou do conhecimento de outros fenômenos relacionados com o fenômeno
+estudado. Por exemplo, quando coletamos dados relativos a mortalidade
+infantil, que é feita a meio de dados colhidos por uma coleta direta.
+
+### Crítica dos dados
+
+Após a coleta dos dados é necessário uma crítica cuidadosa à procura de
+possíveis falhas e imperfeições, para evitar erros grosseiros que possam
+influir sensivelmente nos resultados.
+
+- A crítica é **externa** quando visa às causas dos erros por parte do
+  informante, por distração ou má interpretação das perguntas; e
+  **interna** quando visa observar os elementos originais dos dados da
+  coleta.
+
+### Apuração dos dados
+
+É o processamento dos dados obtidos e a organização a partir de
+critérios de classificação.
+
+### Apresentação dos dados
+
+A forma de apresentação dos dados é um fator extremamente significante
+nas análises de dados estatísticos. Muitas vezes a forma de apresentação
+dos dados condiciona sua análise, a forma mais indicada para
+apresentação dos dados é por meio de **tabelas** ou **gráficos**.
+
+### Análise dos resultados
+
+O objetivo da Estatística é tirar conclusões sobre o todo a partir de
+informações fornecidas por partes representativas. A análise dos
+resultados consiste em trê categorias: **Estatística descritiva**,
+**Estatística indutiva** ou **inferencial** que tem o objetivo,
+respectivamente, de induzir a um resutado ou de permitir que façamos
+inferencias sobre os resultados, permitindo que possamos tirar
+conclusões e previsões.
+
+## População e Amostra
+
+### Variáveis
+
+**Variável** é, convencionalmente, o conjunto de resultados possíveis de
+um fenômeno.
+
+A cada fenômeno corresponde um número de resultados possíveis. Por
+exemplo:
+
+- para o fenômeno sexo os resultados possíveis são: masculino e
+  feminino;
+- para o fenômeno quantidade de filhos os resultados possíveis são: 1,
+  2, ..., n.
+
+#### Tipos de variáveis
+
+Em relação aos tipos, as variáveis podem ser:
+
+- **Qualitativas:** quando seus valores são expressos por atributos:
+  sexo, cor da pele, etc.
+
+- **Quantitativas:** quando seus valores são expressos em números:
+  sálarios, idade, etc.
+
+  - Uma variável quantitativa cujos valore são tomados num intervalo de
+    números reais recebe o nome de **variavel contínua**.
+  - Uma variável quantitativa cujos valores são tomados em um conjunto
+    enumerável (1,2,...n,...) recebe o nome de variável discreta.
+
+### População e Amostra
+
+- Ao conjunto de entes portadores de, pelo menos, uma característica
+  comum denominamos **população estatística** ou **universo
+  estatístico**.
+
+- Uma **amostra** é um subconjunto finito de uma população.
+
+> A estatística indutiva tem por objetivo tirar conclusão sobre
+> populações com base em resultados verificados em amostras. Contudo,
+> para que as conclusões sejam corretas é necessãrio garantir que a
+> amostra seja representativa, isto é, a aamostra deve reproduzir as
+> mesmas características básicas da população. Para isso existem
+> técnicas para obtenção dessas amostras.
+
+### Amostragem
+
+**Amostragem** é o processo de seleção de uma parte da população para
+constituir uma amostra. As técnicas de amostragem podem ser
+probabilísticas, quando os elementos são selecionados por mecanismos
+aleatórios com probabilidades de seleção conhecidas, ou não
+probabilísticas, quando a seleção não se baseia nesse mecanismo.
+
+#### Técnicas de amostrage,
+
+- **Amostragem aleatória ou casual:** Esse tipo de amostragem é
+  equivalente a um sorteio lotérico. Na prática pode ser realizada
+  numerando-se a população de 1 a n e realizando-se um sorteio aleatório
+  de **k** desses números, os quais corresponderão aos elementos da
+  amostra.
+
+> **Exemplo:** Obter uma amostra representativa (com 10% da população)
+> de uma escola com 90 alunos em relação a estatura dos estudantes.
+
+```{r}
+# Gerar 90 alturas aleatórias entre 155 e 199 centímetros
+#set.seed(123)  # Definir a semente para reprodutibilidade
+#alturas_cm <- runif(90, min = 155, max = 199)
+
+# Converter para metros e arredondar para 2 casas decimais
+#alturas_metros <- round(alturas_cm / 100, 2)
+
+# Armazenar as alturas em metros em um data frame
+#tabela_alturas_metros <- data.frame(ID = 1:90, Altura_m = alturas_metros)
+
+# Exibir as primeiras linhas da tabela
+#head(tabela_alturas_metros)
+```
+
+```{r}
+# Solução:
+alturas <- c(1.90, 1.87, 1.56, 1.94, 1.59, 1.59, 1.95, 1.91, 1.78, 1.85, 
+1.81, 1.83, 1.67, 1.90, 1.51, 1.58, 1.95, 1.90, 1.92, 1.85, 
+1.74, 1.94, 1.83, 1.75, 1.80, 1.70, 1.78, 1.81, 1.69, 1.79, 
+1.51, 1.53, 1.95, 1.55, 1.81, 1.87, 1.62, 1.67, 1.56, 1.61, 
+1.56, 1.64, 1.92, 1.83, 1.85, 1.71, 1.85, 1.86, 1.79, 1.85, 
+1.67, 1.87, 1.52, 1.78, 1.97, 1.78, 1.93, 1.55, 1.82, 1.74, 
+1.89, 1.60, 1.78, 1.52, 1.90, 1.56, 1.72, 1.63, 1.56, 1.71, 
+1.75, 1.61, 1.80, 1.62, 1.53, 1.88, 1.61, 1.91, 1.91, 1.86, 
+1.70, 1.92, 1.77, 1.99, 1.98, 1.68, 1.58, 1.71, 1.97, 1.96)
+print(alturas)
+```
+
+```{r}
+# Sorteando 9 alturas aleatórias
+alturas_sorteadas <- sample(alturas, 9)
+alturas_sorteadas
+```
+
+```{r}
+length(alturas_sorteadas)
+```
+
+- **Amostragem proporcional estratificada:** Muitas vezes as populações
+  se dividem em sub-populações, **estratos**. É possível que uma
+  determinada população apresente para cada estrato um conjunto
+  específico de características. Nesse sentido o sorteio dos elementos
+  da amostra deve levar em consideração tais estratos.
+
+A **amostragem proporcional estratificada** leva em consideração os
+estratos e obtem os elementos da amostra proporcionalmente ao número de
+elementos do estratos.
+
+**Exemplo:** Se no exemplo anterior queremos que a amostra preserve a
+proporção entre homens e mulheres. Então devemos primeiro descobrir essa
+proporção.
+
+```{r}
+# Criando um data frame 
+dados <- data.frame( Altura = c(1.90, 1.87, 1.56, 1.94, 1.59, 
+                                1.59, 1.95, 1.91, 1.78, 1.85, 
+                                1.81, 1.83, 1.67, 1.90, 1.51, 1.58, 
+                                1.95, 1.90, 1.92, 1.85, 
+                                1.74, 1.94, 1.83, 1.75, 1.80, 1.70, 
+                                1.78, 1.81, 1.69, 1.79, 1.51, 1.53, 
+                                1.95, 1.55, 1.81, 1.87, 1.62, 1.67, 
+                                1.56, 1.61, 1.56, 1.64, 1.92, 1.83, 
+                                1.85, 1.71, 1.85, 1.86, 1.79, 1.85, 
+                                1.67, 1.87, 1.52, 1.78, 1.97, 1.78, 
+                                1.93, 1.55, 1.82, 1.74, 1.89, 1.60, 
+                                1.78, 1.52, 1.90, 1.56, 1.72, 1.63, 
+                                1.56, 1.71, 1.75, 1.61, 1.80, 1.62, 
+                                1.53, 1.88, 1.61, 1.91, 1.91, 1.86, 
+                                1.70, 1.92, 1.77, 1.99, 1.98, 1.68, 
+                                1.58, 1.71, 1.97, 1.56),
+                    sexo = c("M", "F", "F", "M", "F", "F", "F", "F", 
+                             "M", "F", "M", "F", "F", "F", "F", "M", 
+                             "M", "F", "M", "F", "M", "M", "F", "F", 
+                             "M", "F", "F", "M", "F", "M", "F", "F", 
+                             "M", "F", "F", "F", "M", "F", "F", "M", 
+                             "M", "F", "M", "M", "F", "F", "M", "F", 
+                             "M", "F", "F", "F", "M", "M", "F", "F", 
+                             "M", "F", "M", "F", "M", "M", "F", "F", 
+                             "M", "F", "M", "M", "F", "M", "F", "M", 
+                             "F", "M", "F", "F", "M", "M", "F", "M", 
+                             "M", "F", "M", "F", "M", "F", "F","M","M","F"))
+
+dados
+```
+
+```{r}
+# Contando a quantidade de homens
+dadosM <- dados[dados$sexo == "M", ]
+dadosM
+
+```
+
+```{r}
+M <- nrow(dadosM)
+M
+propM <-M/nrow(dados) # nrow(dados) = 90
+propM
+percM = round(propM,2)*100
+percM
+```
+
+```{r}
+# Contando a quantidade de mulheres
+dadosF <- dados[dados$sexo == "F", ]
+F <- nrow(dadosF)
+F
+propF <-F/nrow(dados)  
+propF
+```
+
+```{r}
+# Proporção na amostra
+
+TA_M <- propM * 9
+round(TA_M,2)
+TA_F <- propF * 9
+round(TA_F,2)
+```
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|l|c|}
+\hline
+SEXO                    & POPULAÇÃO & 10\%                                                         & \multicolumn{1}{l|}{AMOSTRA} \\ \hline
+\multicolumn{1}{|c|}{M} & 40                             & $\dfrac{10\times 40}{100}$ & 4                            \\ \hline
+\multicolumn{1}{|c|}{F} & 50                             & $\dfrac{10\times 50}{100}$ & 5                            \\ \hline
+Total                   & 90                             &                                                              & 9                            \\ \hline
+\end{tabular}
+\end{table}
+
+![](images/clipboard-3381265056.png)
+
+Fizemos primeiro passo a passo para entender o raciocínio. Agora vamor
+ver como construir uma tabela de frequência simples:
+
+**table():** constrói uma distribuição de frequências **prop.table():**
+fornece frequências relativas.
+
+```{r}
+table(dados$sexo)
+```
+
+```{r}
+100 * prop.table(table(dados$sexo))
+```
+
+Analogamente, aplicamos a técnica de amostragem sistemática para
+'altura':
+
+```{r}
+# Sorteando as 5 mulheres
+alturasF <- dadosF$Altura
+sample(alturasF,5)
+```
+
+```{r}
+# Sorteando os 4 homens
+alturasH <- dadosM$Altura
+sample(alturasH,4)
+```
+
+**Exercício:** Em uma escola, existem 250 alunos, sendo 35 na 1ª série,
+32 na 2ª série, 30 na 3 série, 28 na 4ª série, 35 na 5ª série, 32 na 6ª
+série, 31 na 7ª série, e 27 na 8ª série. Construa uma tabela com esses
+dados, e encontre uma amostra d 40 alunos mantendo as proporões de
+alunos em cada série.
+
+- **Amostragem sistemática:** É quando a seleção dos elementos da
+  amostra se dá por um critério estabelecido pelo pesquisador. Se aplica
+  a casos em que a população já se encontra ordenada. Por exemplo, os
+  prontuários médicos de um hospital, os prédios de uma rua, uma linha
+  de produção de uma indústria.
+
+> **Exemplo 1:** No caso em que se quer amostra da linha de produção de
+> uma indústria o pesquisador pode por exemplo definir que um item será
+> observado a cada 10 itens produzidos, ou a cada intervalo de 10
+> minutos.
+
+> **Exemplo 2:** Suponhamos uma rua contendo 900 prédios, dos quais
+> desejamos obter uma amostra formada por 50 prédios. Podemos, neste
+> caso, usar o seguinte procedimento: como $\dfrac{900}{50}=18$,
+> escolhemos ao acaso um número entre 1 e 18, o qual indicaria o
+> primeiro prédio selecionado. Os demais seriam selecionados
+> periodicamente a cada 18.
+
+===========================================================================
+
+# Séries Estatísticas
+
+## Tabela
+
+- **Tabela** é um quadro que resume um conjunto de observações. Uma
+  tabela é composta por:
+  - **a) corpo.** Conjunto de linnhas e colunas que contém informações
+    sobre a variável em estudo;
+  - **b) cabeçalho.** Parte superior da tabela que discrimina o conteúdo
+    das colunas;
+  - **c) coluna indicadora.** Parte da tabela que especifica o conteúdo
+    das linhas;
+  - **d) linhas.** Retas imaginárrias que facilitam a leitura, no
+    sentido horizontal, de dados que se inscrevem, nos seus cruzamnetos
+    com as colunas;
+  - **a) título.** Conjunto de informações, as mais completas possíveis,
+    respondendo as perguntas: o quê? quando? onde? localizado no corpo
+    da tabela.
+
+> Existem outros elementos que devem ser considerados, como **fonte**,
+> **nota** e **chamado**, em geral colocados no rodapé da tabela.
+
+```{r}
+# Criando um uma matriz de dados
+
+#Série Temporal
+
+tabela <- data.frame( ANOS = c(1991, 1992, 1993, 1994, 1995),
+                    PRODUÇÃO = c(2.535, 2.666, 2.122, 3.750, 2.007))
+
+tabela
+```
+
+\begin{table}[ht]
+    \centering
+    \caption{PRODUÇÃO DE CAFÉ -- BRASIL 1991-1995}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{ANOS} & \textbf{PRODUÇÃO} (1.000 t) \\
+        \hline
+        1991 & 2.535 \\
+        1992 & 2.666 \\
+        1993 & 2.122 \\
+        1994 & 3.750 \\
+        1995 & 2.007 \\ \hline
+  \multicolumn{2}{l}{\footnotesize Fonte: IBGE.}
+    \end{tabular}
+
+\end{table}
+
+![](images/clipboard-2432293139.png)
+
+## Séries estatística
+
+- Denominamos série etatística toda tabela que apresenta a distribuição
+  de um conjunto de dados estatísticos em função da época, do local ou
+  da espécie.
+
+- Os elementos presentes em uma série estatística são: **tempo**,
+  **espaço** e **espécie**.
+
+- A vairação de um dos elementos da série pode ser classificada como:
+  **histórica**, **geográfica** ou **específica**.
+
+### Séries temporais:
+
+- Também chamadas de séries cronológicas, históricas ou marchas. Essas
+  séries apresentam a variação de um fenômeno ao longo do tempo.
+
+> Exemplo: População de uma cidade a cada ano, temperaturas diárias,
+> crescimento econômico trimestral.
+
+```{r}
+serie_temporal <- data.frame(
+  Ano = c(2010, 2011, 2012, 2013),
+  Populacao_milhoes = c(1.000, 1.050, 1.100, 1.150)
+)
+serie_temporal
+```
+
+### Séries Geográficas, Espaciais, Territoriais ou de Localização
+
+- Essas séries organizam os dados conforme a distribuição geográfica ou
+  espacial do fenômeno.
+
+> **Exemplo:** Taxa de alfabetização por estado, número de veículos por
+> região, distribuição de doenças por município.
+
+```{r}
+serie_geografica <- data.frame(
+  Estado = c("São Paulo", "Rio de Janeiro", "Minas Gerais", "Rio Grande do Norte"),
+  Populacao_milhoes = c(44.000, 17.000, 21,3.300)
+)
+serie_geografica
+```
+
+### Séries específicas ou categóricas
+
+- Nessa classificação, os dados são organizados por categorias, ou seja,
+  por diferentes valores de uma variável qualitativa.
+
+> **Exemplo:** Distribuição de alunos por cursos, proporção de pessoas
+> por faixa etária, classificação de empresas por setor de atuação.
+
+```{r}
+serie_especifica <- data.frame(
+  Curso = c("Engenharia", "Medicina", "Direito"),
+  Numero_de_Alunos = c(120, 80, 150)
+)
+serie_especifica
+```
+
+## Série de frequências
+
+- Utilizadas para agrupar dados quantitativos ou qualitativos em
+  intervalos ou classes, apresentando a frequência (número de
+  ocorrências) de cada intervalo.
+
+> **Exemplo:** Número de alunos com notas em diferentes faixas.
+
+```{r}
+serie_frequencia <- data.frame(
+  Intervalo_de_Notas = c("0 - 2", "3 - 5", "6 - 8"),
+  Frequencia = c(3, 10, 12)
+)
+serie_frequencia
+```
+
+## Séries conjugadas: tabela de dupla entrada
+
+- Muitas vezes temos necessidade de apresentar, em uma única tabela, a
+  variação de valores, isto é, fazer a **conjugação** de duas ou mais
+  séries. Conjugando duas séries em uma única tabela, obtemos uma
+  **tabela de dupla entrada**. Em uma tabela desse tipo ficam criadas
+  duas ordens de classificação: uma **horizontal** (linha) e outra
+  **vertical** (coluna).
+
+```{r}
+# Criando um data frame 
+duplaentrada <- data.frame(REGIÕES = c('Norte', 'Nordeste', 'Sudeste', 'Sul', 'Centro-Oeste'),
+                    `1991` = c(342938, 1287813, 6234501,1497315,713357),
+                   `1992` = c(375658, 1379101, 6729467,1608989,778925),
+                   `1993` = c(403494, 1486649, 7231634, 1746232, 884822))
+duplaentrada
+
+#knitr::kable(duplaentrada, caption = "1991 - 1993/Fonte: IBGE")
+```
+
+- A conjugação, no exemplo acima, foi **série gegráfica/série
+  histórica**, que dá origem à série **geográfico - temporal**.
+  
+  
+  =====================================================================
+  
+# Séries Estatísticas
+
+
+# Estatística Descritiva no R
+
+Nosso objetivo aqui será organizar, resumir, representar e interpretar as informações 
+contidas nesse conjunto de dados.
+
+Primeira exploração:
+
+```{r}
+dim(dados)
+```
+
+```{r}
+head(dados) # Visualiza as primeiras observações
+```
+
+```{r}
+str(dados) # Verificando a estrutura do conjunto de dados
+```
+
+```{r}
+# Determinando suas dimensões
+dim(dados)
+```
+
+
+```{r}
+summary(dados) #alguns dados descritivos
+```
+
+
+**Perguntas:**
+Quantos indivíduos existem? Quantas variáveis? Qual variável é qualitativa? Qual é quantitativa? O que o comando *summary()* está nos dizendo sobre a variável Altura?
+
+IMPORTANTE: para obtermos as informações do 'summary()', precisamos organizar os dados
+conforme uma distribuição de frequências.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+## Dados Absolutos e Relativos
+
+### **Dados Absolutos**
+
+- Referem-se aos valores numéricos exatos obtidos diretamente de uma
+  medição ou contagem. Eles representam quantidades concretas sem
+  qualquer ajuste ou transformação. Um exemplo típico seria o número de
+  habitantes de uma cidade, a quantidade de produtos vendidos ou o total
+  de alunos em uma turma.
+
+### **Dados Relativos**
+
+- São valores expressos em relação a um total ou a outro valor. Eles
+  geralmente são representados em porcentagens, taxas ou proporções. Ao
+  contrário dos dados absolutos, os dados relativos mostram a
+  participação ou o peso de um valor em comparação com um todo,
+  facilitando comparações.
+
+**Exemplo de Dados Absolutos:** Suponha que temos o número de alunos
+em três cursos diferentes:
+
+```{r}
+dadosAbs <- data.frame(
+  Curso = c("Engenharia", "Medicina", "Direito"),
+  Numero_de_Alunos = c(120, 80, 150)
+)
+dadosAbs
+```
+
+```{r}
+# Dados Absolutos
+dadosAbs <- data.frame(
+  Curso = c("Engenharia", "Medicina", "Direito"),
+  Numero_de_Alunos = c(120, 80, 150)
+)
+dadosAbs
+```
+
+> **Exemplo de Dados Relativos:** Para entender melhor a participação de
+> cada curso no total de alunos, podemos calcular a porcentagem de
+> alunos em cada curso, transformando os dados absolutos em dados
+> relativos.
+
+```{r}
+# Calculo de Dados Relativos
+dadosR <- dadosAbs
+dadosR$Porcentagem <- round((dadosAbs$Numero_de_Alunos / sum(dadosAbs$Numero_de_Alunos)) * 100, 2)
+dadosR
+```
+
+### Comparação entre Dados Absolutos e Relativos
+
+- Os dados absolutos são úteis para saber os números exatos em uma
+  população ou conjunto de dados. No entanto, os dados relativos são
+  mais adequados para comparações entre diferentes grupos, especialmente
+  quando os grupos são de tamanhos diferentes.
+
+- Por exemplo, se em outro contexto tivermos uma universidade maior, com
+  mais alunos, poderíamos usar os dados relativos para comparar a
+  participação dos cursos entre diferentes instituições de forma mais
+  equitativa.
+
+```{r}
+# comparação
+dadosAbs2 <- data.frame(
+  Curso = c("Engenharia", "Medicina", "Direito"),
+  Numero_de_Alunos = c(200, 140, 260)
+)
+dadosAbs2
+dadosR2 <- dadosAbs2
+dadosR2$Porcentagem <- round((dadosAbs2$Numero_de_Alunos / sum(dadosAbs2$Numero_de_Alunos)) * 100, 2)
+dadosR2
+```
+
+## Distribuição das frequências
+
+- A Distribuição de Frequências é uma forma de organizar dados em
+  categorias ou intervalos, apresentando a frequência de ocorrência de
+  cada categoria ou intervalo. Trata-se de um conceito fundamental em
+  estatística descritiva, sendo amplamente utilizado para resumir
+  grandes conjuntos de dados e facilitar a análise visual e matemática.
+
+### Tipos de Distribuição de Frequências:
+
+> **Distribuição de Frequência Simples (ou Absoluta)** - Mostra o número
+> de vezes (frequência absoluta) que cada valor ou intervalo aparece no
+> conjunto de dados. - Exemplo:
+
+```{r}
+# Exemplo de frequência simples
+   notas <- c(5, 6, 7, 8)
+   frequencia <- c(2, 4, 6, 3)
+   tabela_frequencia <- data.frame(Notas = notas, Frequência = frequencia)
+   tabela_frequencia
+```
+
+> **Distribuição de Frequência Relativa:** - Expressa a frequência de
+> cada valor em termos percentuais ou proporcionais em relação ao total
+> de observações.
+
+```{r}
+# Exemplo de frequência relativa
+total <- sum(frequencia)
+frequencia_relativa <- frequencia / total * 100
+tabela_frequencia_relativa <- data.frame(Notas = notas, 
+                                         Frequência = frequencia, 
+                                         `Frequência Relativa (%)` = frequencia_relativa)
+tabela_frequencia_relativa
+
+```
+
+> **Distribuição de Frequência Acumulada:** - Soma as frequências de
+> cada classe com as das classes anteriores, mostrando a quantidade
+> acumulada até determinado valor.
+
+```{r}
+# Exemplo de frequência acumulada
+frequencia_acumulada <- cumsum(frequencia)
+tabela_frequencia_acumulada <- data.frame(Notas = notas, 
+                                          Frequência = frequencia, 
+                                          `Frequência Acumulada` = frequencia_acumulada)
+tabela_frequencia_acumulada
+
+```
+
+> **Distribuição de Frequência Relativa Acumulada:** - É a versão
+> acumulada da frequência relativa, expressa em porcentagens ou
+> proporções.
+
+```{r}
+# Exemplo de frequência relativa acumulada
+frequencia_relativa_acumulada <- cumsum(frequencia_relativa)
+tabela_frequencia_relativa_acumulada <- data.frame(Notas = notas, 
+            Frequência = frequencia, 
+           `Frequência Relativa (%)` = frequencia_relativa, 
+           `Frequência Relativa Acumulada (%)` = frequencia_relativa_acumulada)
+tabela_frequencia_relativa_acumulada
+
+```
+
+> **Exemplo:** Suponha que temos um conjunto de dados com as notas de 30
+> alunos em uma prova. Podemos organizar essas notas em classes e
+> construir uma distribuição de frequências.
+
+```{r}
+notas <- c(2, 4, 6, 8, 10)
+frequencia <- c(3, 5, 10, 7, 5)
+frequencia_relativa <- frequencia / sum(frequencia) * 100
+frequencia_acumulada <- cumsum(frequencia)
+frequencia_relativa_acumulada <- cumsum(frequencia_relativa)
+
+tabela_notas <- data.frame(`IN` = c('0-2', '2-4', '4-6', '6-8', '8-10'),
+                     `F` = frequencia,
+                     `FR. (%)` = frequencia_relativa,
+                     `FA` = frequencia_acumulada,
+                     `FRA (%)` = frequencia_relativa_acumulada)
+
+tabela_notas
+```
+
+## Medidas de Tendência Central
+
+### Conjunto de dados
+
+```{r}
+# Exemplo de dataset
+dados <- c(10, 20, 20, 40, 50, 60, 70, 75, 90, 100)
+dados
+```
+
+### Média (Aritmética): A soma de todos os valores dividida pelo número de valores.
+
+- A média é a soma de todos os valores de um conjunto de dados dividida
+  pelo número total de valores. Ela é a medida mais comum e é
+  influenciada por todos os valores, incluindo valores extremos.
+
+$$X=\{x_1,x_2,\ldots,x_m\}, M=\dfrac{\displaystyle\sum_{i=1}^{m}x_i}{m}.$$
+
+```{r}
+# Média
+media <- mean(dados)
+media
+```
+
+### Mediana:
+
+- A mediana é o valor que separa a metade superior da metade inferior de
+  um conjunto de dados quando os valores estão ordenados. Se o número de
+  observações for ímpar, a mediana é o valor central. Se for par, a
+  mediana é a média dos dois valores centrais.
+
+```{r}
+# Mediana
+mediana <- median(dados)
+mediana
+```
+
+### Moda:
+
+- A moda é o valor que ocorre com mais frequência em um conjunto de
+  dados. Um conjunto de dados pode ter mais de uma moda (bimodal,
+  multimodal) ou pode não ter nenhuma moda se todos os valores forem
+  únicos.
+
+```{r}
+# Moda
+moda <- function(x) {
+  ux <- unique(x)
+  ux[which.max(tabulate(match(x, ux)))]
+}
+moda(dados)
+
+```
+
+As **medidas de tendência central** são essenciais para sumarizar dados e
+entender a localização central de um conjunto de observações.
+Dependendo da distribuição dos dados e da presença de valores
+extremos, pode ser mais apropriado usar uma medida em vez de outra.
+
+```{r}
+# Gráfico com média, mediana e moda (Histograma - dados quantitativos)
+hist(dados, breaks = 5, main = "Histograma com Medidas de Tendência Central", xlab = "Valores", col = "lightblue")
+abline(v = mean(dados), col = "red", lwd = 2, lty = 2)
+abline(v = median(dados), col = "blue", lwd = 2, lty = 2)
+legend("topright", legend = c("Média", "Mediana"), col = c("red", "blue"), lty = 2, lwd = 2)
+
+```
+
+## Medidas de Dispersão
+
+- As medidas de dispersão fornecem informações sobre o quanto os dados
+  se afastam da média ou de outros pontos centrais de um conjunto de
+  dados. Elas complementam as medidas de tendência central ao mostrar a
+  variabilidade ou consistência dos dados. As principais medidas de
+  dispersão são:
+
+### Amplitude:
+
+- A amplitude é a diferença entre o maior e o menor valor em um conjunto
+  de dados. Ela é a medida de dispersão mais simples, mas pode ser
+  afetada por valores extremos (outliers).
+
+$$Amp = x_{max}-x_{min}.$$
+
+```{r}
+# Amplitude
+amplitude <- max(dados) - min(dados)
+amplitude
+```
+
+### Desvio Padrão:
+
+- O desvio padrão mede a dispersão dos dados em relação à média. Ele
+  mostra o quão concentrados ou espalhados os valores estão ao redor da
+  média. Quanto maior o desvio padrão, maior é a variabilidade dos
+  dados.
+
+$$s = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}}.$$
+
+```{r}
+# Desvio padrão
+desvio_padrao <- sd(dados)
+desvio_padrao
+```
+
+### Variância:
+
+- A variância é o quadrado do desvio padrão. Ela também mede a dispersão
+  dos dados, mas ao elevar as diferenças ao quadrado, dá maior peso a
+  valores que estão longe da média. Como resultado, a variância tem a
+  mesma unidade dos dados elevados ao quadrado.
+
+$$s^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}.$$
+
+```{r}
+# Variância
+variancia <- var(dados)
+variancia
+```
+
+### Quartis: Dividem o conjunto de dados em quatro partes iguais.
+
+- Quartis são medidas de posição que dividem um conjunto de dados
+  ordenados em quatro partes iguais, onde cada parte contém 25% dos
+  dados. Existem três quartis principais:
+
+  - **Primeiro Quartil (Q1):** Também chamado de quartil inferior, é o
+    valor que separa os 25% menores dos dados. Isso significa que 25%
+    dos valores no conjunto de dados são menores que ou iguais a Q1.
+
+  - **Segundo Quartil (Q2):** É a mediana do conjunto de dados, ou seja,
+    o valor que divide os dados em duas metades, com 50% dos valores
+    sendo menores que ou iguais a Q2. Assim, 50% dos dados ficam abaixo
+    deste valor.
+
+  - **Terceiro Quartil (Q3):** Chamado de quartil superior, é o valor
+    que separa os 25% maiores dos dados. Isso quer dizer que 75% dos
+    valores no conjunto de dados são menores que ou iguais a Q3.
+
+> A fórmula geral para calcular os quartis é baseada na posição dos
+> dados quando ordenados:
+
+$$Q_1 = \left( \frac{n + 1}{4} \right)\text{-ésimo valor}.$$
+
+$$Q_2 = \left( \frac{n + 1}{2} \right)\text{-ésimo valor} \quad (\text{Mediana}).$$
+
+$$Q_3 = \left( \frac{3(n + 1)}{4} \right)\text{-ésimo valor}.$$ Onde *n*
+é o número total de observações no conjunto de dados.
+
+- **Intervalo interquartil} (IQR)** é definido como a diferença entre o
+  terceiro e o primeiro quartil, e representa a dispersão dos 50%
+  centrais dos dados:
+
+$$IQR = Q_3 - Q_1.$$
+
+```{r}
+# Quartis
+quartis <- quantile(alturas)
+quartis
+```
+
+- Isso significa que:
+
+  - O menor valor (mínimo) é 151 cm.
+  - O primeiro quartil (Q1) é 162 cm, ou seja, 25% das alturas são
+    menores ou iguais a 162 cm.
+  - A mediana (Q2) é 178 cm.
+  - O terceiro quartil (Q3) é 187 cm, ou seja, 75% das alturas são
+    menores ou iguais a 187 cm.
+  - O maior valor (máximo) é 199 cm.
+
+## Gráficos
+
+- Gráficos estatísticos são ferramentas visuais essenciais para a
+  representação e análise de dados. Eles ajudam a resumir grandes
+  quantidades de informações de forma clara, facilitando a interpretação
+  e a identificação de padrões, tendências e relações nos dados. Existem
+  diversos tipos de gráficos que são usados com diferentes propósitos,
+  dependendo da natureza dos dados e das questões que se deseja
+  responder.
+
+## Principais Tipos de Gráficos Estatísticos
+
+### Gráfico de Barras:
+
+- O gráfico de barras é utilizado para comparar quantidades entre
+  diferentes categorias. Cada barra representa uma categoria, e o
+  comprimento da barra é proporcional à frequência ou valor
+  correspondente àquela categoria.
+
+> **Exemplo:** comparação da frequência de respostas em uma pesquisa.
+
+```{r}
+# Exemplo em R
+categorias <- c("Categoria A", "Categoria B", "Categoria C")
+valores <- c(10, 20, 30)
+barplot(valores, names.arg = categorias, col = "blue", main = "Gráfico de Barras")
+```
+
+### Gráfico de Setores (Pizza)
+
+- Utilizado para mostrar a proporção de cada categoria em relação ao
+  todo. Cada "fatia" do gráfico representa uma parte proporcional do
+  conjunto total de dados.
+
+> **Exemplo:** distribuição percentual de vendas por produto.
+
+```{r}
+# Exemplo em R
+valores <- c(40, 30, 20, 10)
+labels <- c("Produto A", "Produto B", "Produto C", "Produto D")
+pie(valores, labels = labels, main = "Gráfico de Pizza")
+```
+
+### Histograma:
+
+- O histograma é utilizado para representar a distribuição de uma
+  variável numérica contínua, dividindo os dados em intervalos (bins) e
+  exibindo a frequência de observações dentro de cada intervalo.
+
+> **Exemplo:** Análise da distribuição de alturas de uma população.
+
+```{r}
+# Exemplo em R
+alturas <- c(160, 165,170, 172, 172, 180, 180, 180, 182, 185)
+hist(alturas, main = "Histograma das Alturas", xlab = "Altura (cm)", col = "green")
+
+```
+
+### Boxplot:
+
+- Utilizado para mostrar a distribuição de uma variável, destacando a
+  mediana, quartis e possíveis outliers. O boxplot é útil para
+  identificar a dispersão e a assimetria dos dados.
+
+> **Exemplo:** análise da distribuição de salários em uma empresa.
+
+```{r}
+# Boxplot
+
+# Exemplo em R
+salarios <- c(2000, 3000, 4000, 5000, 6000, 7000, 10000)
+boxplot(salarios, main = "Boxplot de Salários", ylab = "Salário", col="red")
+
+```
+
+### Gráfico de Dispersão:
+
+- Mostra a relação entre duas variáveis numéricas. Cada ponto no gráfico
+  representa uma observação, com suas coordenadas definidas pelos
+  valores das duas variáveis.
+
+> **Exemplo:** relação entre peso e altura de indivíduos.
+
+```{r}
+# Gráfico de Dispersão (exemplo com pares de dados)
+# Exemplo em R
+altura <- c(150, 160,165, 170, 180, 190,200)
+peso <- c(50, 60,70, 70, 80, 90,120)
+plot(altura, peso, main = "Gráfico de Dispersão", xlab = "Altura", ylab = "Peso", col="blue", pch=19)
+```
+
+### Gráfico de Linhas (Ideal para séries temporais):
+
+- Usado para mostrar a variação de uma variável ao longo do tempo ou de
+  outra variável contínua. Ele é particularmente útil para visualizar
+  tendências.
+
+> **Exemplo:** evolução das vendas mensais de uma empresa.
+
+```{r}
+# Dados
+meses <- c("Jan", "Fev", "Mar", "Abr", "Mai")
+vendas <- c(200, 300, 250, 400, 350)
+
+# Gerar gráfico de linhas
+plot(1:5, vendas, type = "o", xaxt = "n", main = "Gráfico de Linhas", xlab = "Meses", ylab = "Vendas")
+axis(1, at = 1:5, labels = meses)
+
+
+```
+
+## Importância dos Gráficos Estatísticos:
+
+- Facilidade de Interpretação: Gráficos transformam dados complexos em
+  representações visuais fáceis de interpretar.
+
+- Identificação de Tendências e Padrões: Tendências e padrões que podem
+  não ser claros em tabelas de dados podem se tornar evidentes em um
+  gráfico.
+
+- Tomada de Decisão: Gráficos permitem que tomadores de decisão analisem
+  informações rapidamente e tomem decisões baseadas em evidências
+  visuais.
+
+- Comparações: Gráficos facilitam a comparação de diferentes conjuntos
+  de dados, como categorias, períodos ou populações.
+
+------------------------------------------------------------------------
+
+
+
+Em se tratando de variável qualitativa, para a variável 'sexo', qual é a frequência absoluta de cada categoria? Qual é a frequência relativa? Qual porcentagem dos indivíduos pertence a cada categoria?
+
+```{r}
+table(dados$sexo)
+prop.table(table(dados$sexo))
+100 * prop.table(table(dados$sexo))
+```
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+
+# Exercícios de Fixação
+
+## Estatística Descritiva no R
+
+Considere o objeto `dados`, utilizado durante a aula, contendo as variáveis `Altura` e `sexo`. Resolva os exercícios utilizando o RStudio.
+
+Sempre que solicitado, apresente o resultado obtido pelo R e faça uma breve interpretação no contexto dos dados.
+
+### Exercício 1 -- Conhecendo o conjunto de dados
+
+a) Exiba o conjunto de dados `dados`.
+
+
+b) Determine o número de indivíduos presentes no conjunto de dados.
+
+
+c) Determine o número de variáveis presentes no conjunto de dados.
+
+
+d) Verifique a estrutura do objeto `dados`.
+
+e) Classifique as variáveis `Altura` e `sexo` quanto ao seu tipo.
+
+f) Exiba somente as 10 primeiras observações do conjunto de dados.
+
+
+### Exercício 2 -- Trabalhando com a variável sexo
+
+a) Construa uma tabela contendo as frequências absolutas da variável `sexo`.
+
+b) Determine as frequências relativas.
+
+c) Apresente as frequências relativas em porcentagem.
+
+d) Qual categoria apresenta a maior frequência?
+
+e) Quantos indivíduos pertencem a cada categoria?
+
+f) Escreva uma frase interpretando os resultados obtidos.
+
+
+### Exercício 3 -- Trabalhando com a variável Altura
+
+a) Determine a menor e a maior altura observadas.
+
+b) Calcule a amplitude total das alturas.
+
+A amplitude total é definida por
+
+\[
+A = x_{\max} - x_{\min}.
+\]
+
+c) Calcule a altura média.
+
+d) Determine a mediana das alturas.
+
+e) Construa uma tabela de frequências das alturas e, a partir dela, identifique a moda.
+
+Para localizar o valor de maior frequência, utilize:
+
+f) Compare média, mediana e moda. Esses valores são iguais? O que você observa?
+
+
+### Exercício 4 -- Medidas de dispersão
+
+Considere novamente a variável `Altura`.
+
+a) Calcule a variância das alturas.
+
+b) Calcule o desvio-padrão.
+
+c) Calcule o coeficiente de variação, definido por
+
+\[
+CV = \frac{s}{\bar{x}}\times 100.
+\]
+
+d) Interprete o valor encontrado para o coeficiente de variação.
+
+
+### Exercício 5 -- Quartis
+
+Utilize o comando `quantile()` para determinar os quartis das alturas.
+
+a) Identifique os valores de \(Q_1\), \(Q_2\) e \(Q_3\).
+
+b) Compare \(Q_2\) com a mediana obtida no Exercício 3.
+
+c) Aproximadamente qual porcentagem dos indivíduos possui altura menor ou igual a \(Q_1\)?
+
+d) Aproximadamente qual porcentagem dos indivíduos possui altura entre \(Q_1\) e \(Q_3\)?
+
+
+### Exercício 6 -- Selecionando informações no banco de dados
+
+a) Selecione os indivíduos com altura maior que 1,70 m.
+
+b) Determine quantos indivíduos possuem altura maior que 1,70 m.
+
+c) Determine a proporção de indivíduos com altura maior que 1,70 m.
+
+d) Selecione os indivíduos com altura entre 1,60 m e 1,80 m.
+
+e) Determine quantos indivíduos pertencem a esse intervalo.
+
+
+### Exercício 7 -- Representações gráficas
+
+a) Construa um gráfico de barras para representar a distribuição da variável `sexo`.
+
+b) Construa um histograma para representar a distribuição das alturas.
+
+c) Construa um boxplot para a variável `Altura`.
+
+d) Explique por que o gráfico de barras é adequado para representar a variável `sexo`, enquanto o histograma é adequado para representar a variável `Altura`.
+
+e) Observando o histograma e o boxplot, escreva duas características que você identifica na distribuição das alturas.
+
+
+### Exercício 8 -- Síntese da análise descritiva
+
+Imagine que você precise apresentar uma descrição resumida desse conjunto de dados para uma pessoa que não conhece a base.
+
+Utilizando os resultados obtidos nos exercícios anteriores, escreva um pequeno parágrafo contendo:
+
+- o número de indivíduos analisados;
+- a distribuição dos indivíduos segundo a variável `sexo`;
+- a altura média e a altura mediana;
+- uma medida da variabilidade das alturas;
+- uma característica observada nos gráficos.
+
+O texto deve apresentar uma **interpretação estatística** dos resultados, e não apenas reproduzir os valores fornecidos pelo R.
+
+
+### Exercício 9 -- Relatório no R Markdown
+
+Organize os resultados desta atividade em um documento R Markdown.
+
+O relatório deverá conter:
+
+1. título;
+2. nome do(s) aluno(s);
+3. identificação de cada exercício;
+4. comandos utilizados no R;
+5. resultados obtidos;
+6. tabelas e gráficos solicitados;
+7. interpretação dos principais resultados.
+
+Ao finalizar a atividade, gere o documento em formato PDF utilizando o botão **Knit**.
+
+Entregue os dois arquivos:
+
+- arquivo-fonte `.Rmd`;
+- relatório final `.pdf`.
+
+===== FIM!!!===================================================

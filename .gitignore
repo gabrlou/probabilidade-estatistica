@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Temporários de compilação R Markdown / LaTeX
+*.knit.md
+*.utf8.md
+*.tex
+*.log
+*.aux
+*.toc
+*.out
+*_files/
