@@ -2,7 +2,7 @@
 
 ## a) e b) Calcule o escore $Z$ de cada salário, usando média e desvio-padrão amostral. Acrescente uma coluna com os escores ao `data.frame`.
 
-O escore padronizado mede quantos desvios-padrão cada observação se afasta da média amostral:
+O escore $Z$ mostra quantos desvios-padrão cada salário está acima ou abaixo da média:
 
 $$Z_i = \frac{x_i - \bar{x}}{s}$$
 
@@ -25,8 +25,8 @@ maior_z
 menor_z
 ```
 
-- **Maior escore $Z$:** Funcionário **36** (casado, ensino superior, salário de `23,30` SM), com **$Z = +2,6546$** (isto é, 2,65 desvios-padrão acima da média).
-- **Menor escore $Z$:** Funcionário **1** (solteiro, 1º grau, salário de `4,00` SM), com **$Z = -1,5525$** (isto é, 1,55 desvio-padrão abaixo da média).
+- **Maior $Z$:** Funcionário **36** (casado, Ensino Superior, salário de `23,30` SM), com **$Z = +2,6546$**, ou seja, 2,65 desvios-padrão acima da média.
+- **Menor $Z$:** Funcionário **1** (solteiro, 1º Grau, salário de `4,00` SM), com **$Z = -1,5525$**, ficando 1,55 desvio-padrão abaixo da média.
 
 ## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
@@ -41,12 +41,12 @@ cat("Funcionarios entre -1 <= Z <= 1:", 36 - qtd_z_maior_1 - qtd_z_menor_menos1,
 cat("Funcionarios com Z exatamente igual a 0:", qtd_z_nulo, "\n")
 ```
 
-Há **7 funcionários com $Z > 1$** (salários acima de `15,71` SM) e **5 funcionários com $Z < -1$** (salários abaixo de `6,53` SM), enquanto os outros 24 empregados (66,67%) situam-se a menos de 1 desvio-padrão de distância da média.
+Temos **7 funcionários com $Z > 1$** (salários acima de `15,71` SM) e **5 funcionários com $Z < -1$** (salários abaixo de `6,53` SM). Os outros 24 empregados (66,67%) ficam dentro da faixa entre $-1$ e $1$, ou seja, a menos de 1 desvio-padrão de distância da média.
 
 ## e) Interprete os valores positivos, negativos e nulos.
 
-- **Valores positivos ($Z > 0$):** indicam funcionários cujo salário é **superior à média da seção** (`11,12` SM); quanto maior o valor positivo de $Z$, mais distante acima da média está sua remuneração em unidades de desvio-padrão (são 15 funcionários nessa condição).
-- **Valores negativos ($Z < 0$):** indicam funcionários com salário **inferior à média do grupo** (21 funcionários na base).
-- **Valores nulos ($Z = 0$):** representam observações **exatamente iguais à média amostral** (`11,1222` SM). Nesta amostra específica, nenhum funcionário possui $Z$ exatamente nulo, sendo o caso mais próximo o do **funcionário 21** (`Salario = 11,06` SM e $Z = -0,0136$, praticamente sobre a média).
+- **Valores positivos ($Z > 0$):** são os funcionários que ganham **acima da média** (`11,12` SM). Quanto maior esse valor, mais longe acima da média o salário está (ao todo são 15 pessoas nessa situação).
+- **Valores negativos ($Z < 0$):** são os funcionários que ganham **abaixo da média** do grupo, o que acontece com 21 funcionários na tabela.
+- **Valores nulos ($Z = 0$):** representam quem ganha **exatamente igual à média** (`11,1222` SM). Nos nossos dados não tem ninguém com $Z$ igual a zero, sendo o **funcionário 21** o que mais chega perto, com salário de `11,06` SM e $Z = -0,0136$ (quase em cima da média).
 
 ---

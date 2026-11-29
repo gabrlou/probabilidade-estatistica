@@ -72,13 +72,13 @@ boxplot(
 
 ## Interpretação dos gráficos e diferença entre barras e histograma
 
-- **Gráfico de barras (4a):** evidencia visualmente a concentração na categoria intermediária (**2º Grau**, com 18 empregados), seguida pelo **1º Grau** (12) e pelo **Superior** (6).
-- **Gráfico de setores (4b):** destaca a divisão quase equilibrada do estado civil, com fatia ligeiramente maior para os **casados (55,56%)** frente aos **solteiros (44,44%)**.
-- **Histograma de Salário (4c):** mostra pico de frequência na classe `8 |- 12` SM (12 funcionários) e cauda mais longa estendendo-se para a direita até a faixa `20 |- 24` SM, caracterizando **assimetria positiva (à direita)**.
-- **Boxplot de Salário (4d):** confirma a mediana próxima de 10 SM, os 50% centrais entre aproximadamente 7,55 e 14,06 SM, haste superior mais comprida do que a inferior (reforçando a assimetria à direita) e ausência de pontos discrepantes (*outliers*) além dos limites das hastes.
-- **Boxplots comparativos (4e):** revelam uma clara elevação do patamar salarial conforme cresce o grau de instrução. A mediana do grupo **Superior** supera o 3º quartil do grupo **2º Grau**, e o menor salário do grupo Superior (`10,53` SM) já está acima do 3º quartil do grupo **1º Grau** (`9,38` SM).
+- **Gráfico de barras (4a):** mostra bem claro que o **2º Grau** é o maior grupo, com 18 empregados, seguido pelo **1º Grau** (12) e por último o **Superior** com só 6 pessoas.
+- **Gráfico de setores (4b):** como só existem duas categorias, o gráfico de pizza fica bem fácil de ler e mostra a divisão quase meio a meio, com os **casados (55,56%)** um pouco na frente dos **solteiros (44,44%)**.
+- **Histograma de Salário (4c):** a barra mais alta fica na faixa de `8 |- 12` SM (com 12 funcionários) e depois vai diminuindo até sobrar só 1 funcionário entre `20 |- 24` SM. Como a cauda estica mais para a direita, isso indica uma **assimetria positiva (à direita)**.
+- **Boxplot de Salário (4d):** dá para ver a mediana perto de 10 SM e os 50% do meio concentrados mais ou menos entre 7,55 e 14,06 SM. A linha de cima (haste superior) é mais longa que a de baixo, o que bate com a assimetria à direita vista no histograma, e não aparece nenhuma bolinha solta fora das hastes (ou seja, sem *outliers*).
+- **Boxplots comparativos (4e):** comparando os três grupos lado a lado, fica bem evidente que os salários sobem conforme aumenta o grau de instrução. A mediana do pessoal com **Superior** fica acima até do 3º quartil do **2º Grau**, e o menor salário do grupo Superior (`10,53` SM) já passa do 3º quartil do **1º Grau** (`9,38` SM).
 
 **Diferença entre Gráfico de Barras e Histograma:**  
-O **gráfico de barras** é destinado a variáveis **qualitativas** (ou quantitativas discretas com poucos valores), nas quais cada barra representa uma categoria distinta e **há espaçamento entre as barras** para indicar descontinuidade entre categorias. Já o **histograma** representa variáveis **quantitativas contínuas** agrupadas em intervalos de classe numéricos adjacentes: o eixo horizontal é uma escala numérica contínua e **as barras são justapostas (sem espaço entre elas)** para demonstrar a continuidade na fronteira entre uma classe e a seguinte, sendo a área de cada retângulo proporcional à frequência da classe.
+O **gráfico de barras** é usado para variáveis **qualitativas** (ou discretas com poucos valores), onde cada barra representa uma categoria separada e **as barras ficam com espaço entre elas** justamente porque não existe continuidade entre uma categoria e outra. Já o **histograma** serve para variáveis **quantitativas contínuas** divididas em classes numéricas: o eixo horizontal é uma escala contínua e **as barras ficam coladas umas nas outras**, mostrando que os valores continuam sem pausa de uma faixa para a seguinte.
 
 ---

@@ -38,6 +38,6 @@ Probabilidade e Estatística | Profa. Dra. Renata Mendonça Rodrigues Vasconcelo
 - Luiz Pedro Pereira Mendes Saraiva
 - Yury Nogueira de Oliveira Silva
 
-Este relatório apresenta a análise estatística descritiva dos 36 empregados da Companhia MB, com base na Tabela 2.1 do Capítulo 2 do livro *Estatística Básica*, de Bussab e Morettin.
+Este relatório traz a análise de estatística descritiva feita no R com os dados dos 36 empregados da Companhia MB, tirados da Tabela 2.1 do Capítulo 2 do livro *Estatística Básica*, de Bussab e Morettin.
 
 ---

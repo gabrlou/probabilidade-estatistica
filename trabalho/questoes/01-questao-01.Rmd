@@ -2,7 +2,7 @@
 
 ## a) Importe o arquivo, apresente o comando utilizado e exiba as seis primeiras observações.
 
-O arquivo `dados-bussab.txt` não possui linha de cabeçalho (`header = FALSE`) e utiliza tabulações para separação das colunas. Por isso, utilizamos a função `read.table()` para importar os dados em um `data.frame` e `head()` para visualizar as seis primeiras observações:
+O arquivo `dados-bussab.txt` não tem cabeçalho na primeira linha (`header = FALSE`) e as colunas são separadas por espaços/tabulações. Por isso, usamos a função `read.table()` para carregar os dados em um `data.frame` e depois o `head()` para mostrar as seis primeiras linhas:
 
 ```{r q1a}
 # Importando a base de dados
@@ -12,11 +12,11 @@ dados <- read.table("../docs/diretrizes/dados-bussab.txt", header = FALSE)
 head(dados)
 ```
 
-*(Observação sobre o arquivo original: na Tabela 2.1 impressa no livro de Bussab e Morettin, o número de filhos dos funcionários solteiros aparece sem registro; no arquivo `dados-bussab.txt` disponibilizado para a atividade, esses casos estão preenchidos com o valor `0`, totalizando 36 valores numéricos preenchidos nessa coluna.)*
+*(Obs: na tabela original do livro de Bussab e Morettin, o número de filhos dos funcionários solteiros aparece em branco, sem valor. Já no arquivo `dados-bussab.txt` passado para essa atividade, esses casos vieram preenchidos como `0`, ficando os 36 valores preenchidos na coluna).*
 
 ## b) Identifique o número de observações e de variáveis.
 
-Utilizando os comandos `dim()`, `nrow()` e `ncol()` trabalhados em aula:
+Usando os comandos `dim()`, `nrow()` e `ncol()` vistos nas aulas:
 
 ```{r q1b}
 dim(dados)
@@ -27,11 +27,11 @@ cat("Numero de observacoes (funcionarios):", n_observacoes, "\n")
 cat("Numero de variaveis (colunas):", n_variaveis, "\n")
 ```
 
-O banco de dados possui **36 observações** (correspondentes aos 36 funcionários analisados) e **8 colunas** (sendo 1 identificador individual e 7 colunas com variáveis levantadas sobre os empregados).
+A tabela tem **36 observações** (que são os 36 funcionários da empresa) e **8 colunas** (sendo 1 apenas o identificador de cada funcionário e as outras 7 com as variáveis coletadas sobre eles).
 
 ## c) Atribua nomes adequados às variáveis e classifique cada uma quanto à natureza estatística. Trate o número do funcionário como identificador.
 
-Atribuímos nomes descritivos às colunas com `colnames()` e convertemos a coluna do número do funcionário para texto (`character`), tratando-a estritamente como identificador (de modo que não seja submetida a cálculos numéricos de média ou soma):
+Colocamos nomes mais claros nas colunas com `colnames()` e passamos a coluna `Funcionario` para texto (`character`), justamente para ela funcionar só como identificador e não entrar em contas de média ou soma por engano:
 
 ```{r q1c}
 colnames(dados) <- c(
@@ -51,25 +51,25 @@ dados$Funcionario <- as.character(dados$Funcionario)
 head(dados)
 ```
 
-Quanto à **natureza estatística**, cada coluna é classificada da seguinte maneira:
+Sobre a classificação estatística de cada coluna:
 
-- **`Funcionario`**: **Identificador** (rótulo sequencial de `1` a `36` que individualiza cada empregado; não é uma variável estatística de mensuração).
-- **`Estado_Civil`**: **Variável qualitativa nominal**, pois expressa um atributo categórico (`solteiro`, `casado`) sem relação de ordem entre as categorias.
-- **`Grau_Instrucao`**: **Variável qualitativa ordinal**, pois representa categorias de escolaridade (`1oGrau`, `2oGrau`, `Superior`) que possuem uma hierarquia natural crescente.
-- **`Filhos`**: **Variável quantitativa discreta**, pois resulta de uma contagem assumindo apenas valores inteiros não negativos (`0, 1, 2, 3, 5`).
-- **`Salario`**: **Variável quantitativa contínua**, pois expressa a remuneração em múltiplos/frações do salário mínimo, podendo assumir valores reais em um intervalo contínuo (ex.: `4.56`, `10.53`).
-- **`Idade_Anos` e `Idade_Meses`**: Representam conjuntamente a **idade** do funcionário, que por natureza é uma **variável quantitativa contínua** (tempo de vida), mas que foi registrada de forma truncada em duas partes inteiras: anos completos e meses completos adicionais.
-- **`Regiao`**: **Variável qualitativa nominal**, pois indica o local de procedência (`capital`, `interior`, `outro`) sem ordenação intrínseca.
+- **`Funcionario`**: **Identificador**, pois serve só para numerar cada empregado de `1` até `36`, não sendo uma variável de medida.
+- **`Estado_Civil`**: **Qualitativa nominal**, porque mostra uma categoria (`solteiro` ou `casado`) sem nenhuma ordem ou hierarquia entre elas.
+- **`Grau_Instrucao`**: **Qualitativa ordinal**, se trata de categorias de escolaridade (`1oGrau`, `2oGrau`, `Superior`) onde existe uma ordem natural, do menor para o maior grau.
+- **`Filhos`**: **Quantitativa discreta**, pois vem de uma contagem e só pode assumir números inteiros (`0, 1, 2, 3, 5`), sem valores quebrados no meio.
+- **`Salario`**: **Quantitativa contínua**, porque representa o salário em múltiplos do salário mínimo e pode ter valores quebrados dentro de um intervalo (como `4.56`, `10.53`, etc).
+- **`Idade_Anos` e `Idade_Meses`**: As duas juntas formam a **idade**, que é uma variável **quantitativa contínua** (tempo de vida), só que na tabela ela foi separada em duas partes inteiras: os anos completos e os meses que passaram do último aniversário.
+- **`Regiao`**: **Qualitativa nominal**, pois indica de onde o funcionário vem (`capital`, `interior`, `outro`) sem ter uma ordem lógica entre as categorias.
 
 ## d) Verifique a estrutura do banco e indique eventuais conversões necessárias para fatores.
 
-Verificando a estrutura do `data.frame` com o comando `str()`:
+Conferindo a estrutura da tabela com `str()`:
 
 ```{r q1d_antes}
 str(dados)
 ```
 
-Nota-se que as três variáveis qualitativas (`Estado_Civil`, `Grau_Instrucao` e `Regiao`) foram importadas inicialmente como texto simples (`chr`). Para que o R reconheça suas categorias adequadamente em tabelas, resumos e gráficos, é necessário convertê-las para **fatores (`factor`)** — sendo `Grau_Instrucao` definido como fator ordenado (`ordered = TRUE`) para respeitar a progressão *1º Grau < 2º Grau < Superior*:
+Dá para ver que as três variáveis qualitativas (`Estado_Civil`, `Grau_Instrucao` e `Regiao`) entraram inicialmente como texto comum (`chr`). Para o R tratar direito essas categorias nas tabelas e nos gráficos, precisamos converter todas elas para **fatores (`factor`)**. No caso de `Grau_Instrucao`, também colocamos `ordered = TRUE` para manter a ordem certa da escolaridade (*1o Grau < 2o Grau < Superior*):
 
 ```{r q1d_depois}
 dados$Estado_Civil <- factor(
@@ -97,12 +97,12 @@ str(dados)
 
 ## e) Explique as colunas de anos e meses de idade e crie uma variável que represente a idade em anos, com parte fracionária.
 
-As duas colunas originais de idade registram o tempo de vida de cada funcionário dividido em duas unidades complementares:
+As duas colunas de idade dividem a idade de cada empregado em duas partes:
 
-- **`Idade_Anos`**: quantidade de **anos completos** de vida até a data do levantamento (variando de 20 a 48 anos).
-- **`Idade_Meses`**: quantidade de **meses completos excedentes** transcorridos desde o último aniversário (variando de 0 a 11 meses). Assim, por exemplo, o funcionário 1 tem 26 anos e 3 meses de idade.
+- **`Idade_Anos`**: quantos **anos completos** a pessoa já tinha na época dos dados (vai de 20 até 48 anos).
+- **`Idade_Meses`**: quantos **meses completos** a mais ela tinha desde o último aniversário (vai de 0 até 11 meses). Por exemplo, o funcionário 1 tem 26 anos e 3 meses.
 
-Como 1 ano possui 12 meses, para obter uma única variável contínua representando a idade em anos com parte fracionária, basta somar `Idade_Anos` à razão `Idade_Meses / 12`:
+Como 1 ano tem 12 meses, para juntar tudo em uma única variável contínua em anos com parte decimal, é só somar os anos com os meses divididos por 12:
 
 $$\text{Idade em anos} = \text{Anos} + \frac{\text{Meses}}{12}$$
 
@@ -116,6 +116,6 @@ head(dados[, c("Funcionario", "Idade_Anos", "Idade_Meses", "Idade_Completa")])
 summary(dados$Idade_Completa)
 ```
 
-Com a transformação, o funcionário 1 (26 anos e 3 meses) passa a ter `26.25` anos, preservando toda a precisão disponível para análises quantitativas.
+Com isso, o funcionário 1 (que tinha 26 anos e 3 meses) fica com `26.25` anos, o que facilita bastante para fazer contas sem perder a informação dos meses.
 
 ---

@@ -26,11 +26,11 @@ iqr_sal <- q3_sal - q1_sal
 cat("Q1:", q1_sal, "SM | Q3:", q3_sal, "SM | IQR:", iqr_sal, "SM\n")
 ```
 
-O intervalo interquartílico é de **6,5075 SM**, indicando a amplitude dos 50% centrais dos salários.
+O intervalo interquartílico deu **6,5075 SM**, que mostra a diferença dentro dos 50% centrais dos salários.
 
 ## c) Identifique possíveis *outliers* pelo critério de $1,5 \times IQR$.
 
-Pelo critério de Tukey, são candidatos a *outliers* valores menores que $Q_1 - 1,5 \times IQR$ ou maiores que $Q_3 + 1,5 \times IQR$:
+Pela regra de $1,5 \times IQR$, um salário seria considerado *outlier* se ficasse abaixo de $Q_1 - 1,5 \times IQR$ ou acima de $Q_3 + 1,5 \times IQR$:
 
 ```{r q6c}
 lim_inf_out <- q1_sal - 1.5 * iqr_sal
@@ -43,14 +43,14 @@ outliers_sal <- dados[dados$Salario < lim_inf_out | dados$Salario > lim_sup_out,
 nrow(outliers_sal)
 ```
 
-Como todos os salários observados estão entre `4,00` SM e `23,30` SM — inteiramente contidos dentro da faixa $[-2,2088;\; 23,8213]$ —, **não há nenhum *outlier* estatístico** pelo critério de $1,5 \times IQR$ (embora o funcionário 36, com `23,30` SM, esteja próximo da fronteira superior de `23,82` SM).
+Como todos os salários da tabela ficam entre `4,00` e `23,30` SM — totalmente dentro dos limites $[-2,2088;\; 23,8213]$ —, **não existe nenhum *outlier*** por esse critério. O único caso que chega perto do limite de cima é o funcionário 36, com `23,30` SM (bem próximo de `23,82` SM, mas ainda dentro).
 
 ## d) Compare com o boxplot da Questão 4.
 
-O resultado numérico confirma exatamente o **boxplot da Questão 4d**: no R, as hastes (*whiskers*) do `boxplot()` estendem-se até os valores observados mais extremos que não ultrapassem $Q_1 - 1,5 \cdot IQR$ e $Q_3 + 1,5 \cdot IQR$, plotando pontos isolados apenas quando existem valores fora dessas cercas. Como não houve nenhum ponto além de `23,82` SM nem abaixo de `-2,21` SM, o gráfico da Questão 4d levou as hastes até `4,00` e `23,30` SM sem exibir círculos discrepantes.
+Essa conta bate certinho com o **boxplot da Questão 4d**. No R, o `boxplot()` estica as hastes até o menor e o maior valor que ainda estão dentro dos limites de $1,5 \times IQR$, e só desenha bolinhas separadas quando algum dado passa dessas bordas. Como nenhum salário passou de `23,82` SM nem ficou abaixo de `-2,21` SM, o gráfico da Questão 4d levou as linhas direto até `4,00` e `23,30` SM, sem mostrar nenhum ponto fora.
 
 ## e) Interprete a variabilidade salarial.
 
-A remuneração na seção apresenta **alta dispersão relativa**, evidenciada por um **coeficiente de variação de 41,25%** (valores acima de 30% indicam elevada heterogeneidade em relação à média). Em termos absolutos, os salários desviam-se, em média, cerca de **4,59 SM** em torno da média de `11,12` SM, e o maior salário (`23,30` SM) é quase seis vezes superior ao menor (`4,00` SM). Essa expressiva variabilidade sugere que o conjunto reúne perfis funcionais distintos (diferentes níveis de formação e tempo de carreira), e não um grupo salarialmente homogêneo.
+Os salários da empresa têm uma **variabilidade bem alta**, o que fica claro pelo **coeficiente de variação de 41,25%** (acima de 30% já mostra que os dados são bem heterogêneos em torno da média). Na prática, o desvio-padrão é de **4,59 SM** para uma média de `11,12` SM, e o maior salário (`23,30` SM) chega a ser quase 6 vezes o menor (`4,00` SM). Isso mostra que o setor não tem salários parecidos entre si, provavelmente porque mistura pessoas com diferentes escolaridades, cargos e tempo de trabalho.
 
 ---

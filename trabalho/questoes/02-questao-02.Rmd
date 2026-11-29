@@ -2,7 +2,7 @@
 
 ## a) e b) Para Estado civil, Grau de instrução e Região de procedência, construa tabelas de frequências absolutas e relativas. Apresente as frequências relativas em porcentagem.
 
-Utilizando as funções `table()`, `prop.table()` e `data.frame()` vistas em aula para **Estado civil**, **Grau de instrução** e **Região de procedência**:
+Usando `table()`, `prop.table()` e `data.frame()` que vimos em sala para montar as tabelas de **Estado civil**, **Grau de instrução** e **Região de procedência**:
 
 ```{r q2ab_estciv}
 # 1. Estado Civil
@@ -51,7 +51,7 @@ tabela_regiao
 
 ## c) Identifique a categoria modal de cada variável.
 
-A categoria modal corresponde à classe de maior frequência absoluta em cada distribuição:
+A categoria modal é simplesmente a que aparece mais vezes em cada tabela:
 
 ```{r q2c}
 moda_estciv <- names(freq_estciv)[which.max(freq_estciv)]
@@ -65,7 +65,7 @@ cat("Categoria modal - Regiao de Procedencia:", moda_reg, "(13 funcionarios - 36
 
 ## d) Para número de filhos, construa tabela com frequências absolutas, relativas e acumuladas. Comente se frequências acumuladas fazem sentido para todas as variáveis desta questão.
 
-Construímos a tabela completa para `Filhos` utilizando `cumsum()` para obter as frequências acumuladas (absoluta e relativa percentual):
+Montamos a tabela da variável `Filhos` usando `cumsum()` para gerar as frequências acumuladas (tanto em quantidade quanto em porcentagem):
 
 ```{r q2d}
 freq_filhos <- as.vector(table(dados$Filhos))
@@ -87,15 +87,15 @@ tabela_filhos <- data.frame(
 tabela_filhos
 ```
 
-**Comentário — As frequências acumuladas fazem sentido para todas as variáveis desta questão?**  
-**Não.** As frequências acumuladas só possuem significado estatístico quando os valores ou categorias da variável apresentam uma **ordem natural definida**:
+**As frequências acumuladas fazem sentido para todas as variáveis desta questão?**  
+**Não**, pois a frequência acumulada só faz sentido quando a variável tem uma ordem natural entre os valores ou categorias:
 
-- **Fazem sentido para `Filhos`** (quantitativa discreta): permite interpretar diretamente que 32 funcionários (88,89%) possuem *até 2 filhos*.
-- **Fazem sentido para `Grau_Instrucao`** (qualitativa ordinal): como existe hierarquia educacional, acumular permite afirmar que 30 funcionários (83,33%) possuem escolaridade *até o 2º Grau* (isto é, não têm ensino superior).
-- **Não fazem sentido para `Estado_Civil` nem para `Regiao`** (qualitativas nominais): como não existe ordem natural entre *Capital*, *Interior* e *Outra* (ou entre *Solteiro* e *Casado*), qualquer soma acumulada mudaria arbitrariamente se trocássemos a ordem das linhas da tabela, não tendo interpretação prática de "menor ou igual a".
+- **Em `Filhos` (quantitativa discreta) faz sentido**, porque conseguimos ver direto que 32 funcionários (88,89%) têm *até 2 filhos*, por exemplo.
+- **Em `Grau_Instrucao` (qualitativa ordinal) também faz sentido**, visto que existe uma hierarquia do 1º Grau até o Superior. Acumulando, dá para saber que 30 funcionários (83,33%) estudaram *até o 2º Grau* (ou seja, não têm ensino superior).
+- **Já em `Estado_Civil` e `Regiao` (qualitativas nominais) não faz sentido**, pois não tem ordem ou hierarquia entre *Capital*, *Interior* e *Outra* (nem entre *Solteiro* e *Casado*). Se fizéssemos frequência acumulada em Região, iria somar Capital com Interior na segunda linha, o que não quer dizer nada na prática, e se trocássemos a ordem das linhas da tabela o resultado já mudaria todo.
 
 ## e) Interprete brevemente a composição dos funcionários.
 
-A seção de orçamento da Companhia MB apresenta leve predominância de funcionários **casados (55,56%)** em relação aos solteiros (44,44%). Quanto à escolaridade, exatamente metade do quadro possui **2º Grau (50,00%)**, um terço possui **1º Grau (33,33%)** e apenas uma minoria tem **Ensino Superior (16,67%)**, evidenciando um perfil predominantemente técnico/médio. Em relação à procedência, a distribuição é bastante equilibrada entre as três origens: **Outra região (36,11%)**, **Interior (33,33%)** e **Capital (30,56%)**. Por fim, considerando os registros de `dados-bussab.txt`, **55,56% dos empregados não possuem filhos** (grupo composto pelos 16 solteiros registrados com zero no arquivo e por 4 casados sem filhos), 33,33% têm 1 ou 2 filhos e apenas 11,11% têm 3 ou mais filhos (chegando ao máximo de 5 filhos em um único caso).
+Olhando as tabelas, dá para ver que a maioria dos funcionários da empresa são **casados (55,56%, ou 20 pessoas)** contra 44,44% de solteiros (16 pessoas). Na parte de escolaridade, exatamente metade tem **2º Grau (50,00%)**, seguido pelo **1º Grau (33,33%)** e uma parcela bem menor com **Ensino Superior (16,67%, apenas 6 funcionários)**. Já a região de procedência é bem equilibrada entre as três opções, com 36,11% de **Outra** (13 pessoas), 33,33% do **Interior** (12 pessoas) e 30,56% da **Capital** (11 pessoas). Por fim, usando os dados do arquivo `dados-bussab.txt`, **55,56% aparecem com 0 filhos** (juntando os 16 solteiros que vieram zerados no arquivo com os 4 casados sem filhos), 33,33% têm 1 ou 2 filhos e só 11,11% têm 3 ou mais filhos, sendo o máximo 5 filhos em apenas um empregado.
 
 ---

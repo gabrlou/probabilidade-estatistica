@@ -2,7 +2,7 @@
 
 ## a) e b) Calcule média, mediana e desvio-padrão amostral dos salários por grau de instrução. Organize os resultados em tabela comparativa.
 
-Separando os salários de acordo com cada nível da variável `Grau_Instrucao`:
+Separando os salários para cada nível da variável `Grau_Instrucao`:
 
 ```{r q8ab}
 sal_1grau <- dados$Salario[dados$Grau_Instrucao == "1o Grau"]
@@ -22,17 +22,17 @@ tabela_comparativa
 
 ## c) Identifique o grupo com maior média e aquele com maior dispersão absoluta.
 
-- **Grupo com maior média salarial:** **Superior**, com média de **16,48 SM** (mais que o dobro da média do 1º Grau, de `7,84` SM, e 42,9% acima do 2º Grau, de `11,53` SM).
-- **Grupo com maior dispersão absoluta:** **Superior**, apresentando o maior desvio-padrão amostral (**4,50 SM**), seguido pelo 2º Grau (**3,72 SM**) e pelo 1º Grau (**2,96 SM**). *(Nota: embora a dispersão absoluta cresça com a escolaridade, em termos relativos ao nível salarial o coeficiente de variação cai de 37,8% no 1º Grau para 27,3% no Superior.)*
+- **Grupo com maior média:** **Superior**, com média de **16,48 SM** (mais que o dobro da média do 1º Grau, que é `7,84` SM, e bem acima do 2º Grau, com `11,53` SM).
+- **Grupo com maior dispersão absoluta:** também é o grupo **Superior**, pois tem o maior desvio-padrão (**4,50 SM**), seguido pelo 2º Grau (**3,72 SM**) e pelo 1º Grau (**2,96 SM**). *(Vale notar que, olhando em porcentagem da média, o CV na verdade diminui de 37,8% no 1º Grau para 27,3% no Superior).*
 
 ## d) Compare as medidas e os boxplots da Questão 4.
 
-As medidas da tabela confirmam integralmente o comportamento visual observado nos **boxplots comparativos da Questão 4e**:
+Os números da tabela confirmam tudo o que já dava para ver visualmente nos **boxplots da Questão 4e**:
 
-1. **Progressão de posição central:** o escalonamento das medianas (`7,12` SM $\rightarrow$ `10,91` SM $\rightarrow$ `16,74` SM) e das médias (`7,84` $\rightarrow$ `11,53` $\rightarrow$ `16,48` SM) reflete o deslocamento ascendente das caixas entre os três níveis de ensino.
-2. **Assimetria interna de cada grupo:** no 1º Grau e no 2º Grau, a média supera a mediana (`7,84 > 7,12` e `11,53 > 10,91`), em consonância com as hastes superiores mais alongadas nos respectivos boxplots. Já no Ensino Superior ($n = 6$), a mediana (`16,74` SM) é ligeiramente superior à média (`16,48` SM), refletindo uma posição um pouco mais alta da linha central na caixa.
-3. **Variabilidade crescente:** o aumento gradual do desvio-padrão (`2,96` $\rightarrow$ `3,72` $\rightarrow$ `4,50` SM) corresponde à ampliação da extensão vertical total (caixas e hastes) do 1º Grau até o Ensino Superior, sem presença de *outliers* individuais dentro de cada estrato.
+1. **Subida dos salários por escolaridade:** tanto as medianas (`7,12` $\rightarrow$ `10,91` $\rightarrow$ `16,74` SM) quanto as médias (`7,84` $\rightarrow$ `11,53` $\rightarrow$ `16,48` SM) sobem bastante de um nível para o outro, exatamente como as caixas vão subindo no gráfico.
+2. **Assimetria em cada grupo:** no 1º Grau e no 2º Grau a média fica um pouco acima da mediana (`7,84 > 7,12` e `11,53 > 10,91`), o que bate com as hastes de cima serem maiores nesses dois boxplots. Já no grupo Superior ($n = 6$), a mediana (`16,74` SM) é um pouco maior que a média (`16,48` SM), mostrando a linha central levemente mais para cima na caixa.
+3. **Dispersão aumentando:** o crescimento do desvio-padrão (`2,96` $\rightarrow$ `3,72` $\rightarrow$ `4,50` SM) aparece direto no tamanho das caixas e das hastes, que vão ficando mais esticadas do 1º Grau até o Superior, sem nenhum *outlier* dentro dos grupos.
 
 ## e) Escreva conclusão de 10 a 15 linhas sobre resultados e implicações possíveis para a gestão de pessoas, sem inferir causalidade a partir das comparações descritivas.
 
-A análise descritiva dos 36 funcionários da seção de orçamento da Companhia MB evidencia uma estrutura salarial com assimetria positiva global (média de 11,12 SM frente à mediana de 10,17 SM) e considerável heterogeneidade ($CV = 41,25\%$). Ao estratificar os salários por escolaridade, observa-se que parte expressiva dessa dispersão acompanha o grau de instrução, com médias subindo de 7,84 SM no 1º Grau para 11,53 SM no 2º Grau e 16,48 SM no Superior. Para a gestão de pessoas, esse panorama sugere que a empresa valoriza a qualificação formal em suas faixas remuneratórias, abrindo espaço para políticas de incentivo à capacitação dos 30 colaboradores que ainda não possuem ensino superior. Ao mesmo tempo, a maior dispersão absoluta no grupo Superior ($s = 4,50$ SM) e no 2º Grau ($s = 3,72$ SM) aponta a importância de estruturar critérios claros de progressão na carreira para preservar a equidade interna em cada nível formativo. Ressalta-se, contudo, que esses resultados retratam associações descritivas nesta seção e não permitem inferir causalidade direta da escolaridade sobre o salário, pois fatores como cargo, tempo de empresa, idade e experiência podem atuar conjuntamente nas diferenças observadas.
+Analisando os dados dos 36 funcionários da Companhia MB, percebe-se que os salários são bem desiguais no geral, com um coeficiente de variação de 41,25% e média de 11,12 SM puxada para cima em relação à mediana de 10,17 SM, visto que mais da metade do grupo (58,33%) ganha abaixo da média. Quando separamos os dados por grau de instrução, fica claro que boa parte dessa diferença acompanha o nível de escolaridade: a média sobe de 7,84 SM no 1º Grau para 11,53 SM no 2º Grau e chega em 16,48 SM no Ensino Superior. Olhando pelo lado da gestão de pessoas, esse cenário mostra que a empresa tende a pagar mais para quem tem formação mais alta, o que pode incentivar ações de capacitação e apoio aos estudos para os 30 empregados que ainda não têm graduação. Além disso, como o desvio-padrão também cresce nos grupos de 2º Grau (3,72 SM) e Superior (4,50 SM), vale a pena ter planos de carreira e critérios bem definidos de aumento salarial para evitar distorções dentro da mesma faixa de escolaridade. Por fim, é importante lembrar que essa análise é apenas descritiva e mostra uma associação entre escolaridade e salário nesse grupo, não dando para afirmar que o grau de instrução causa sozinho o aumento do salário, pois outros fatores como cargo, idade, experiência e tempo de casa também podem influenciar esses valores.
