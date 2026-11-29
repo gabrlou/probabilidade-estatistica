@@ -1,4 +1,4 @@
-# Questão 3: Distribuição de Frequências em Classes para Salário
+# Questão 3
 
 ## a) Mínimo, máximo e amplitude total de Salário
 

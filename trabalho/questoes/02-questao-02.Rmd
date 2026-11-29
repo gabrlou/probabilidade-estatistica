@@ -1,4 +1,4 @@
-# Questão 2: Tabelas de Frequências para Variáveis Qualitativas e Discretas
+# Questão 2
 
 ## a) e b) Tabelas de frequências absolutas, relativas e em porcentagem
 

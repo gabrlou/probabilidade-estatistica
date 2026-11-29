@@ -1,4 +1,4 @@
-# Questão 6: Medidas de Dispersão e Identificação de Outliers
+# Questão 6
 
 ## a) Amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação
 

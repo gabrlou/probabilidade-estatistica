@@ -1,4 +1,4 @@
-# Questão 5: Medidas de Tendência Central e Posição para Salário
+# Questão 5
 
 ## a) Média aritmética, mediana e moda
 

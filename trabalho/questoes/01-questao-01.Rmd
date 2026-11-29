@@ -1,4 +1,4 @@
-# Questão 1: Preparação e Exploração dos Dados
+# Questão 1
 
 ## a) Importação do arquivo e exibição das seis primeiras observações
 

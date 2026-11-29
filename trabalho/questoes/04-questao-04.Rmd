@@ -1,4 +1,4 @@
-# Questão 4: Representações Gráficas
+# Questão 4
 
 ## a) Gráfico de barras para Grau de instrução
 

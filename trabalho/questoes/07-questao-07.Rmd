@@ -1,4 +1,4 @@
-# Questão 7: Escore Padronizado (Z-score)
+# Questão 7
 
 ## a) e b) Cálculo do escore $Z$ e inclusão no `data.frame`
 

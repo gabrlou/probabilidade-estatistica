@@ -1,4 +1,4 @@
-# Questão 8: Análise de Salário por Grau de Instrução
+# Questão 8
 
 ## a) e b) Cálculo de média, mediana e desvio-padrão por grupo e tabela comparativa
 
