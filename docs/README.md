@@ -12,13 +12,13 @@ Esta pasta concentra **todas as conversões em Markdown (`.md`)** dos materiais 
 | [02-estatistica-descritiva-no-r.md](./aulas/markdown/02-estatistica-descritiva-no-r.md) | `docs/aulas/Estatstica_Descritiva_no_R_SIEngSoft_07-10-2026.Rmd` | Método estatístico, tipos de variáveis, amostragem, séries estatísticas, tabelas de frequência (`table`, `prop.table`, `cumsum`), tendência central, dispersão, quartis, gráficos e 9 exercícios. |
 | [03-apostila-itano-estatistica-r.md](./aulas/markdown/03-apostila-itano-estatistica-r.md) | `docs/aulas/Itano-descriptive-stats.pdf` | Apostila IME-USP com sintaxe e exemplos em R (inclusive usando a própria base de Bussab & Morettin do trabalho!): `table`, `summary`, `tapply`, `cut`, `barplot`, `hist`, `boxplot`, `pie`, `plot`, testes de hipóteses e distribuições. |
 
-### 2. Trabalho Final — Atividade Avaliativa (`docs/trabalho/`)
+### 2. Trabalho Final — Atividade Avaliativa (`docs/diretrizes/`)
 
 | Arquivo Markdown | Origem correspondente | Resumo do conteúdo |
 | :--- | :--- | :--- |
-| [01-enunciado-atividade-avaliativa.md](./trabalho/01-enunciado-atividade-avaliativa.md) | `trabalho/diretrizes/AT_Estatistica_Descritiva_RStudio_1.pdf` | Enunciado completo das 8 questões (10,0 pts, entrega até 30/11/2026), regras de avaliação e tabela cruzada Questão → Comandos das aulas. |
-| [02-base-dados-bussab-morettin.md](./trabalho/02-base-dados-bussab-morettin.md) | `trabalho/dados-bussab.txt` + `trabalho/TabelaBussabMorettin.xlsx` | Dicionário das 8 variáveis, comando correto de leitura (`read.table` sem `sep="\t"`), diferenças entre `.txt` e `.xlsx` e tabela completa das 36 linhas. |
-| [03-guia-explicativo-arguicao.md](./trabalho/03-guia-explicativo-arguicao.md) | `trabalho/AT_Estatistica_Descritiva.Rmd` | Guia passo a passo explicando cada decisão/comando do relatório final para estudo do grupo e preparação para eventual arguição oral. |
+| [01-enunciado-atividade-avaliativa.md](./diretrizes/markdown/01-enunciado-atividade-avaliativa.md) | `docs/diretrizes/AT_Estatistica_Descritiva_RStudio_1.pdf` | Enunciado completo das 8 questões (10,0 pts, entrega até 30/11/2026), regras de avaliação e tabela cruzada Questão → Comandos das aulas. |
+| [02-base-dados-bussab-morettin.md](./diretrizes/markdown/02-base-dados-bussab-morettin.md) | `docs/diretrizes/dados-bussab.txt` + `docs/diretrizes/TabelaBussabMorettin.xlsx` | Dicionário das 8 variáveis, comando correto de leitura (`read.table` sem `sep="\t"`), diferenças entre `.txt` e `.xlsx` e tabela completa das 36 linhas. |
+| [03-guia-explicativo-arguicao.md](./diretrizes/markdown/03-guia-explicativo-arguicao.md) | `trabalho/AT_Estatistica_Descritiva.Rmd` | Guia passo a passo explicando cada decisão/comando do relatório final para estudo do grupo e preparação para eventual arguição oral. |
 
 ## Diretrizes para Agentes de IA ao Auxiliar no Trabalho
 

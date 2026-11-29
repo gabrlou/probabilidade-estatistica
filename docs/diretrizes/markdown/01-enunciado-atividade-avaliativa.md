@@ -7,14 +7,14 @@ valor: "10,0 pontos"
 prazo_entrega: "30/11/2026"
 formato_entrega: "Arquivo .pdf via SIGAA (gerado via RStudio + R Markdown) + arquivos auxiliares"
 grupos: "Até 6 estudantes"
-arquivo_origem: "../../trabalho/AT_Estatistica_Descritiva_RStudio_1.pdf"
+arquivo_origem: "../AT_Estatistica_Descritiva_RStudio_1.pdf"
 tipo_origem: "PDF (3 páginas)"
-base_dados: "../../trabalho/dados-bussab.txt"
+base_dados: "../dados-bussab.txt"
 ---
 
 # Atividade Avaliativa (AT) — Estatística Descritiva no R
 
-> **Fonte original:** `trabalho/AT_Estatistica_Descritiva_RStudio_1.pdf`  
+> **Fonte original:** `docs/diretrizes/AT_Estatistica_Descritiva_RStudio_1.pdf`  
 > **Universidade Federal de Goiás (UFG)** — Instituto de Matemática e Estatística  
 > **Disciplina:** Probabilidade e Estatística | **Docente:** Profa. Renata
 

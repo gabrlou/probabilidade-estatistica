@@ -21,10 +21,14 @@ probabilidade-estatistica/
 │   │   ├── Introduo_ao_R_e_Probabilidade_no_R_05-10-2026.Rmd
 │   │   ├── Estatstica_Descritiva_no_R_SIEngSoft_07-10-2026.Rmd
 │   │   └── Itano-descriptive-stats.pdf
-│   └── trabalho/
-│       ├── 01-enunciado-atividade-avaliativa.md        # Enunciado completo da AT (.pdf -> .md) + mapa de comandos
-│       ├── 02-base-dados-bussab-morettin.md            # Dicionário, alertas de leitura e tabela completa dos 36 dados
-│       └── 03-guia-explicativo-arguicao.md             # Guia de estudo do relatório e preparação p/ arguição oral
+│   └── diretrizes/
+│       ├── AT_Estatistica_Descritiva_RStudio_1.pdf     # Enunciado original da AT
+│       ├── TabelaBussabMorettin.xlsx                   # Planilha original do livro
+│       ├── dados-bussab.txt                            # Base de dados oficial exigida no enunciado
+│       └── markdown/
+│           ├── 01-enunciado-atividade-avaliativa.md    # Enunciado completo da AT (.pdf -> .md) + mapa de comandos
+│           ├── 02-base-dados-bussab-morettin.md        # Dicionário, alertas de leitura e tabela completa dos 36 dados
+│           └── 03-guia-explicativo-arguicao.md         # Guia de estudo do relatório e preparação p/ arguição oral
 ├── scripts/                                            # Automação de montagem e compilação do relatório
 │   ├── README.md                                       # Documentação dos scripts utilitários
 │   ├── compilar.sh                                     # Monta o .Rmd e gera o PDF via scripts/compilar_pdf.py
@@ -43,10 +47,7 @@ probabilidade-estatistica/
     │   ├── 07-questao-07.Rmd                           # Questão 7
     │   └── 08-questao-08.Rmd                           # Questão 8
     ├── AT_Estatistica_Descritiva.Rmd                   # Produto final montado automaticamente (pronto p/ Knit no RStudio)
-    ├── AT_Estatistica_Descritiva.pdf                   # Relatório final compilado em PDF pronto para entrega
-    ├── dados-bussab.txt
-    └── diretrizes/
-        └── AT_Estatistica_Descritiva_RStudio_1.pdf
+    └── AT_Estatistica_Descritiva.pdf                   # Relatório final compilado em PDF pronto para entrega
 ```
 
 ---
@@ -58,8 +59,8 @@ probabilidade-estatistica/
 - **[Aula 02 — Estatística Descritiva no R](./docs/aulas/markdown/02-estatistica-descritiva-no-r.md):** Fases do método estatístico, classificação de variáveis (qualitativas e quantitativas discretas/contínuas), amostragem (`sample`), séries estatísticas, distribuição de frequências simples, relativas e acumuladas (`table`, `prop.table`, `cumsum`), medidas de tendência central (`mean`, `median`, função `moda`), medidas de dispersão (`var`, `sd`, amplitude, coeficiente de variação $CV$), quartis (`quantile`, $IQR$) e gráficos no R base (`barplot`, `pie`, `hist`, `boxplot`, `plot`).
 - **[Apostila IME-USP — Tópicos de Estatística utilizando R](./docs/aulas/markdown/03-apostila-itano-estatistica-r.md):** Guia prático de funções estatísticas e gráficas do R. **Ponto-chave:** vários exemplos desta apostila (`table`, `summary`, `tapply`, `cut`, `barplot`, `boxplot`, `pie`) utilizam **exatamente a mesma Tabela 2.1 de Bussab & Morettin** cobrada no trabalho final!
 
-### 2. O que pede o Trabalho Final (`docs/trabalho/`)
-- **Documento:** [Enunciado Completo da AT](./docs/trabalho/01-enunciado-atividade-avaliativa.md)
+### 2. O que pede o Trabalho Final (`docs/diretrizes/markdown/`)
+- **Documento:** [Enunciado Completo da AT](./docs/diretrizes/markdown/01-enunciado-atividade-avaliativa.md)
 - **Prazo e formato:** Entrega até **30/11/2026** pelo SIGAA em `.pdf` gerado via **R Markdown (`Knit`)** (sem prints de tela do console), em grupos de até 6 estudantes, valendo **10,0 pontos**.
 - **Pesos da avaliação:** **40%** comandos/procedimentos no R (priorizando funções vistas em aula) + **40%** interpretação e análise estatística + **20%** organização/apresentação do relatório.
 - **Escopo das 8 Questões sobre os 36 funcionários da Companhia MB (`dados-bussab.txt`):**
@@ -73,6 +74,6 @@ probabilidade-estatistica/
   8. **Q8 (1,0 pt):** Média, mediana e desvio-padrão de salário por grau de instrução (`tapply`), tabela comparativa e texto conclusivo de 10 a 15 linhas para gestão de pessoas (sem inferir causalidade).
 
 ### 3. Pontos de Atenção Descobertos na Base de Dados
-Consulte todos os detalhes em **[02-base-dados-bussab-morettin.md](./docs/trabalho/02-base-dados-bussab-morettin.md)**:
+Consulte todos os detalhes em **[02-base-dados-bussab-morettin.md](./docs/diretrizes/markdown/02-base-dados-bussab-morettin.md)**:
 1. **Sem cabeçalho e com tabs duplos:** `dados-bussab.txt` não tem cabeçalho e usa múltiplos `\t` seguidos para alinhar texto. Use `read.table("dados-bussab.txt", header = FALSE)` (não use `read.delim` nem `sep = "\t"`).
 2. **Diferença entre `.txt` e `.xlsx` em `n_filhos`:** Na planilha original do livro (`TabelaBussabMorettin.xlsx`), os 16 funcionários `solteiro` possuem `-` (ausente) em número de filhos; já em `dados-bussab.txt` (arquivo oficial exigido no enunciado), esses campos estão preenchidos como `0`. Mencionar essa observação na análise crítica valoriza o relatório.

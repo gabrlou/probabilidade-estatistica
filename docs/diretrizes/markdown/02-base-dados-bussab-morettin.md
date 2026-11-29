@@ -1,8 +1,8 @@
 ---
 titulo: "Base de Dados e Dicionário — Tabela 2.1 de Bussab & Morettin (Companhia MB)"
 arquivos_origem:
-  - "../../trabalho/dados-bussab.txt"
-  - "../../trabalho/TabelaBussabMorettin.xlsx"
+  - "../dados-bussab.txt"
+  - "../TabelaBussabMorettin.xlsx"
 referencia_bibliografica: "Bussab, W. de O.; Morettin, P. A. Estatística Básica (Tabela 2.1, Capítulo 2)"
 observacoes: 36
 variaveis: 8
@@ -11,7 +11,7 @@ variaveis: 8
 # Base de Dados do Trabalho — Companhia MB (Bussab & Morettin, Tabela 2.1)
 
 > **Arquivos originais em `trabalho/`:**
-> - `trabalho/dados-bussab.txt` — **Arquivo principal exigido no enunciado** (texto separado por tabulações/espaços, sem linha de cabeçalho).
+> - `docs/diretrizes/dados-bussab.txt` — **Arquivo principal exigido no enunciado** (texto separado por tabulações/espaços, sem linha de cabeçalho).
 > - `trabalho/TabelaBussabMorettin.xlsx` — Planilha Excel de referência contendo a Tabela 2.1 formatada conforme o livro *Estatística Básica* (Bussab & Morettin).
 
 **Contexto dos dados:** Informações sobre estado civil, grau de instrução, número de filhos, salários (expressos em múltiplos/frações do salário mínimo), idade (medida em anos e meses) e região de procedência de **36 empregados da seção de orçamento da Companhia MB**.

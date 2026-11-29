@@ -50,7 +50,7 @@ O arquivo de texto disponibilizado (`dados-bussab.txt`) não possui cabeçalho n
 
 ```{r q1a}
 # Importando a base de dados
-dados <- read.table("../docs/diretrizes/dados-bussab.txt", header = FALSE)
+dados <- read.table("dados-bussab.txt", header = FALSE)
 
 # Exibindo as seis primeiras observações
 head(dados)
@@ -167,101 +167,77 @@ Com isso, o funcionário 1 (que tinha 26 anos e 3 meses) fica com `26.25` anos, 
 
 ## a) e b) Para Estado civil, Grau de instrução e Região de procedência, construa tabelas de frequências absolutas e relativas. Apresente as frequências relativas em porcentagem.
 
-Usando `table()`, `prop.table()` e `data.frame()` que vimos em sala para montar as tabelas de **Estado civil**, **Grau de instrução** e **Região de procedência**:
+Para cada variável usamos `table()` para a frequência absoluta e `prop.table()` para a relativa. Multiplicando por 100 temos a porcentagem.
+
+**Estado civil**
 
 ```{r q2ab_estciv}
-# 1. Estado Civil
 freq_estciv <- table(dados$Estado_Civil)
-prop_estciv <- prop.table(freq_estciv)
-perc_estciv <- round(100 * prop_estciv, 2)
-
-tabela_estciv <- data.frame(
-  Estado_Civil = names(freq_estciv),
-  Freq_Absoluta = as.vector(freq_estciv),
-  Freq_Relativa = round(as.vector(prop_estciv), 4),
-  Porcentagem = as.vector(perc_estciv)
-)
-tabela_estciv
+freq_estciv                              # absoluta
+round(prop.table(freq_estciv), 4)        # relativa
+round(100 * prop.table(freq_estciv), 2)  # em %
 ```
+
+**Grau de instrução**
 
 ```{r q2ab_instrucao}
-# 2. Grau de Instrucao
 freq_inst <- table(dados$Grau_Instrucao)
-prop_inst <- prop.table(freq_inst)
-perc_inst <- round(100 * prop_inst, 2)
-
-tabela_instrucao <- data.frame(
-  Grau_Instrucao = names(freq_inst),
-  Freq_Absoluta = as.vector(freq_inst),
-  Freq_Relativa = round(as.vector(prop_inst), 4),
-  Porcentagem = as.vector(perc_inst)
-)
-tabela_instrucao
+freq_inst
+round(prop.table(freq_inst), 4)
+round(100 * prop.table(freq_inst), 2)
 ```
 
-```{r q2ab_regiao}
-# 3. Regiao de Procedencia
-freq_reg <- table(dados$Regiao)
-prop_reg <- prop.table(freq_reg)
-perc_reg <- round(100 * prop_reg, 2)
+**Região de procedência**
 
-tabela_regiao <- data.frame(
-  Regiao = names(freq_reg),
-  Freq_Absoluta = as.vector(freq_reg),
-  Freq_Relativa = round(as.vector(prop_reg), 4),
-  Porcentagem = as.vector(perc_reg)
-)
-tabela_regiao
+```{r q2ab_regiao}
+freq_reg <- table(dados$Regiao)
+freq_reg
+round(prop.table(freq_reg), 4)
+round(100 * prop.table(freq_reg), 2)
 ```
 
 ## c) Identifique a categoria modal de cada variável.
 
-A categoria modal é simplesmente a que aparece mais vezes em cada tabela:
+A categoria modal é a que aparece mais vezes em cada tabela:
 
 ```{r q2c}
-moda_estciv <- names(freq_estciv)[which.max(freq_estciv)]
-moda_inst   <- names(freq_inst)[which.max(freq_inst)]
-moda_reg    <- names(freq_reg)[which.max(freq_reg)]
-
-cat("Categoria modal - Estado Civil:", moda_estciv, "(20 funcionarios - 55,56%)\n")
-cat("Categoria modal - Grau de Instrucao:", moda_inst, "(18 funcionarios - 50,00%)\n")
-cat("Categoria modal - Regiao de Procedencia:", moda_reg, "(13 funcionarios - 36,11%)\n")
+names(freq_estciv)[freq_estciv == max(freq_estciv)]
+names(freq_inst)[freq_inst == max(freq_inst)]
+names(freq_reg)[freq_reg == max(freq_reg)]
 ```
+
+Sendo assim, a moda de Estado civil é **casado** (20 funcionários, 55,56%), a de Grau de instrução é **2o Grau** (18 funcionários, 50,00%) e a de Região é **outra** (13 funcionários, 36,11%).
 
 ## d) Para número de filhos, construa tabela com frequências absolutas, relativas e acumuladas. Comente se frequências acumuladas fazem sentido para todas as variáveis desta questão.
 
-Montamos a tabela da variável `Filhos` usando `cumsum()` para gerar as frequências acumuladas (tanto em quantidade quanto em porcentagem):
+Para `Filhos` usamos `cumsum()` para as frequências acumuladas, tanto em quantidade quanto em porcentagem:
 
 ```{r q2d}
-freq_filhos <- as.vector(table(dados$Filhos))
-valores_filhos <- names(table(dados$Filhos))
-prop_filhos <- freq_filhos / sum(freq_filhos)
-perc_filhos <- prop_filhos * 100
-
-freq_acum_filhos <- cumsum(freq_filhos)
-perc_acum_filhos <- cumsum(perc_filhos)
-
+F_filhos   <- table(dados$Filhos)
+FR_filhos  <- prop.table(F_filhos) * 100
 tabela_filhos <- data.frame(
-  N_Filhos = valores_filhos,
-  F = freq_filhos,
-  FR = round(prop_filhos, 4),
-  `FR_perc` = round(perc_filhos, 2),
-  FA = freq_acum_filhos,
-  `FRA_perc` = round(perc_acum_filhos, 2)
+  `N_Filhos` = names(F_filhos),
+  `F`        = as.vector(F_filhos),
+  `FR (%)`   = round(as.vector(FR_filhos), 2),
+  `FA`       = cumsum(F_filhos),
+  `FRA (%)`  = round(cumsum(FR_filhos), 2),
+  check.names = FALSE,
+  row.names = NULL
 )
 tabela_filhos
 ```
 
-**As frequências acumuladas fazem sentido para todas as variáveis desta questão?**  
-**Não**, pois a frequência acumulada só faz sentido quando a variável tem uma ordem natural entre os valores ou categorias:
+**As frequências acumuladas fazem sentido para todas as variáveis desta questão?**
 
-- **Em `Filhos` (quantitativa discreta) faz sentido**, porque conseguimos ver direto que 32 funcionários (88,89%) têm *até 2 filhos*, por exemplo.
-- **Em `Grau_Instrucao` (qualitativa ordinal) também faz sentido**, visto que existe uma hierarquia do 1º Grau até o Superior. Acumulando, dá para saber que 30 funcionários (83,33%) estudaram *até o 2º Grau* (ou seja, não têm ensino superior).
-- **Já em `Estado_Civil` e `Regiao` (qualitativas nominais) não faz sentido**, pois não tem ordem ou hierarquia entre *Capital*, *Interior* e *Outra* (nem entre *Solteiro* e *Casado*). Se fizéssemos frequência acumulada em Região, iria somar Capital com Interior na segunda linha, o que não quer dizer nada na prática, e se trocássemos a ordem das linhas da tabela o resultado já mudaria todo.
+Não. Ela só faz sentido quando os valores ou categorias têm uma ordem natural:
+
+- Em `Filhos` (quantitativa discreta) faz sentido. Dá para ver, por exemplo, que 32 funcionários (88,89%) têm até 2 filhos.
+- Em `Grau_Instrucao` (qualitativa ordinal) também faz sentido, visto que existe uma ordem do 1o Grau até o Superior. Acumulando, 30 funcionários (83,33%) têm até o 2o Grau, ou seja, não chegaram ao ensino superior.
+- Em `Estado_Civil` e `Regiao` (qualitativas nominais) não faz sentido, porque não existe ordem entre as categorias. Se somássemos Capital com Interior na segunda linha, esse valor não diria nada, e mudando a ordem das linhas o resultado mudaria.
 
 ## e) Interprete brevemente a composição dos funcionários.
 
-Olhando as tabelas, dá para ver que a maioria dos funcionários da empresa são **casados (55,56%, ou 20 pessoas)** contra 44,44% de solteiros (16 pessoas). Na parte de escolaridade, exatamente metade tem **2º Grau (50,00%)**, seguido pelo **1º Grau (33,33%)** e uma parcela bem menor com **Ensino Superior (16,67%, apenas 6 funcionários)**. Já a região de procedência é bem equilibrada entre as três opções, com 36,11% de **Outra** (13 pessoas), 33,33% do **Interior** (12 pessoas) e 30,56% da **Capital** (11 pessoas). Por fim, usando os dados do arquivo `dados-bussab.txt`, **55,56% aparecem com 0 filhos** (juntando os 16 solteiros que vieram zerados no arquivo com os 4 casados sem filhos), 33,33% têm 1 ou 2 filhos e só 11,11% têm 3 ou mais filhos, sendo o máximo 5 filhos em apenas um empregado.
+Olhando as tabelas, dá para ver que a maioria dos funcionários é casada (55,56%, ou 20 pessoas), contra 44,44% de solteiros (16 pessoas). Na escolaridade, metade tem o 2o Grau (50,00%), depois vem o 1o Grau (33,33%) e só 6 funcionários (16,67%) têm ensino superior. A região de procedência é bem equilibrada: 36,11% vêm de outra região (13 pessoas), 33,33% do interior (12 pessoas) e 30,56% da capital (11 pessoas). Por fim, 55,56% dos funcionários têm 0 filhos (os 16 solteiros, que estão com 0 no arquivo, mais 4 casados sem filhos), 33,33% têm 1 ou 2 filhos e só 11,11% têm 3 ou mais, sendo 5 o máximo, em apenas um funcionário.
 
 ---
 

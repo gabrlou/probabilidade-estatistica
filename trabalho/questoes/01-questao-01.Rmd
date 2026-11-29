@@ -6,7 +6,7 @@ O arquivo de texto disponibilizado (`dados-bussab.txt`) não possui cabeçalho n
 
 ```{r q1a}
 # Importando a base de dados
-dados <- read.table("../docs/diretrizes/dados-bussab.txt", header = FALSE)
+dados <- read.table("dados-bussab.txt", header = FALSE)
 
 # Exibindo as seis primeiras observações
 head(dados)
