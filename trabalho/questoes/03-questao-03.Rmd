@@ -5,9 +5,9 @@
 Usamos o `min()` para o menor salário e o `max()` para o maior. A amplitude total é a diferença entre os dois:
 
 ```{r}
-min(dados$Salario)                           # mínimo
-max(dados$Salario)                           # máximo
-max(dados$Salario) - min(dados$Salario)      # amplitude total
+min(dados$Salario)  # mínimo
+max(dados$Salario)  # máximo
+max(dados$Salario) - min(dados$Salario)  # amplitude total
 ```
 
 O menor salário é de 4,00 e o maior é de 23,30, então a amplitude total é de 19,30 salários mínimos.
@@ -32,7 +32,7 @@ frequencia_salario
 
 ## c) Apresente limites, pontos médios, frequências absolutas, relativas e acumuladas.
 
-O ponto médio de cada classe é a média entre o limite inferior e o superior. As frequências relativas (`FR`) e relativas acumuladas (`FRA`) estão em porcentagem. Usamos o `c()` dentro do `data.frame()` como na Questão 2d, só para as frequências entrarem como uma coluna da tabela:
+O ponto médio de cada classe é a média entre o limite inferior e o superior. A frequência relativa (`FR`) é a frequência de cada classe dividida pelo total de funcionários, que sai do `sum()`, multiplicada por 100 para ficar em porcentagem. As acumuladas (`FA` e `FRA`) vêm do `cumsum()`, que soma as frequências classe por classe. Usamos o `c()` dentro do `data.frame()` como na Questão 2d, só para as frequências entrarem como uma coluna da tabela:
 
 ```{r}
 # Frequência relativa (FR) em porcentagem
@@ -43,22 +43,23 @@ pontos_medios <- (limites[1:5] + limites[2:6]) / 2
 
 # Montando a tabela com limites, pontos médios e as frequências
 tabela_salario <- data.frame(
-  Lim_Inf = limites[1:5],                              # limite inferior
-  Lim_Sup = limites[2:6],                              # limite superior
+  Lim_Inf = limites[1:5],  # limite inferior
+  Lim_Sup = limites[2:6],  # limite superior
   Ponto_Medio = pontos_medios,
-  F = c(frequencia_salario),                           # frequência absoluta (F)
-  FR = round(c(frequencia_relativa), 2),               # frequência relativa (FR, em %)
-  FA = cumsum(frequencia_salario),                     # frequência acumulada (FA)
-  FRA = round(cumsum(frequencia_relativa), 2)          # frequência relativa acumulada (FRA, em %)
+  F = c(frequencia_salario),  # frequência absoluta (F)
+  FR = round(c(frequencia_relativa), 2),  # frequência relativa (FR, em %)
+  FA = cumsum(frequencia_salario),  # frequência acumulada (FA)
+  FRA = round(cumsum(frequencia_relativa), 2)  # frequência relativa acumulada (FRA, em %)
 )
 tabela_salario
 ```
 
 ## d) Determine a proporção de funcionários nas duas primeiras classes.
 
-As duas primeiras classes pegam quem ganha de 4,00 até menos de 12,00 salários mínimos ($4 \vdash 8$ e $8 \vdash 12$):
+As duas primeiras classes pegam quem ganha de 4,00 até menos de 12,00 salários mínimos ($4 \vdash 8$ e $8 \vdash 12$). Usamos o `sum()` de novo, somando as frequências dessas duas classes e dividindo pelo total de funcionários:
 
 ```{r}
+# Proporção de funcionários nas duas primeiras classes
 sum(frequencia_salario[1:2]) / sum(frequencia_salario)
 ```
 
@@ -66,7 +67,8 @@ A proporção é de 0,6111, ou 61,11%, o que dá 22 dos 36 funcionários.
 
 ## e) Explique as informações preservadas e perdidas pelo agrupamento.
 
-- **O que se preserva:** o agrupamento resume os dados e deixa fácil ver o padrão geral. Por exemplo, a classe $8 \vdash 12$ é a mais frequente (12 funcionários, 33,33%), mais de 60% ganha menos de 12 salários mínimos e, conforme o salário sobe, o número de pessoas cai (8, 5 e só 1 na última classe), ou seja, a distribuição é assimétrica à direita.
-- **O que se perde:** os valores exatos dos 36 salários. Olhando só a tabela, não dá para saber, por exemplo, que o único funcionário da classe $20 \vdash 24$ ganha exatamente 23,30 salários mínimos (nas contas com a tabela ele passa a valer o ponto médio, 22,00), nem qual é o menor e o maior salário, nem quanto cada pessoa da classe $4 \vdash 8$ recebe de fato.
+Ao agrupar, o que se preserva é o resumo dos dados, que deixa fácil ver o padrão geral. Por exemplo, a classe $8 \vdash 12$ é a mais frequente (12 funcionários, 33,33%), mais de 60% ganha menos de 12 salários mínimos e, conforme o salário sobe, o número de pessoas cai (8, 5 e só 1 na última classe), ou seja, a distribuição é assimétrica à direita.
+
+O que se perde são os valores exatos dos 36 salários. Olhando só a tabela, não dá para saber, por exemplo, que o único funcionário da classe $20 \vdash 24$ ganha exatamente 23,30 salários mínimos (nas contas com a tabela ele passa a valer o ponto médio, 22,00), nem qual é o menor e o maior salário, nem quanto cada pessoa da classe $4 \vdash 8$ recebe de fato.
 
 ---

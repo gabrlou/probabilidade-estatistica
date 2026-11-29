@@ -4,7 +4,7 @@ date: "01 de dezembro de 2026"
 output: pdf_document
 ---
 
-**Universidade Federal de Goiás — UFG**  
+Universidade Federal de Goiás — UFG
 Instituto de Informática — INF  
 Bacharelado em Engenharia de Software  
 Probabilidade e Estatística | Profa. Dra. Renata Mendonça Rodrigues Vasconcelos
