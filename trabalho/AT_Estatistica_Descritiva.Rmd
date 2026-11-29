@@ -340,14 +340,12 @@ barplot(
 ## b) Gráfico de setores para Estado civil.
 
 ```{r}
-rotulos_pizza <- paste0(
-  names(tab_estado_civil), " (",
-  round(100 * prop.table(tab_estado_civil), 2), "%)"
-)
+# Nomes de cada fatia
+rotulos <- c("Solteiro (44,44%)", "Casado (55,56%)")
 
 pie(
   tab_estado_civil,
-  labels = rotulos_pizza,
+  labels = rotulos,
   radius = 0.78,
   col = c("bisque", "darkseagreen"),
   main = "Proporção de Funcionários por Estado Civil"
@@ -396,14 +394,17 @@ boxplot(
 
 ## Interpretação dos gráficos e diferença entre barras e histograma
 
-- **Gráfico de barras (4a):** mostra bem claro que o **2º Grau** é o maior grupo, com 18 empregados, seguido pelo **1º Grau** (12) e por último o **Superior** com só 6 pessoas.
-- **Gráfico de setores (4b):** como só existem duas categorias, o gráfico de pizza fica bem fácil de ler e mostra a divisão quase meio a meio, com os **casados (55,56%)** um pouco na frente dos **solteiros (44,44%)**.
-- **Histograma de Salário (4c):** a barra mais alta fica na faixa de $8 \vdash 12$ SM (com 12 funcionários) e depois vai diminuindo até sobrar só 1 funcionário entre $20 \vdash 24$ SM. Como a cauda estica mais para a direita, isso indica uma **assimetria positiva (à direita)**.
-- **Boxplot de Salário (4d):** dá para ver a mediana perto de 10 SM e os 50% do meio concentrados mais ou menos entre 7,55 e 14,06 SM. A linha de cima (haste superior) é mais longa que a de baixo, o que bate com a assimetria à direita vista no histograma, e não aparece nenhuma bolinha solta fora das hastes (ou seja, sem *outliers*).
-- **Boxplots comparativos (4e):** comparando os três grupos lado a lado, fica bem evidente que os salários sobem conforme aumenta o grau de instrução. A mediana do pessoal com **Superior** fica acima até do 3º quartil do **2º Grau**, e o menor salário do grupo Superior (`10,53` SM) já passa do 3º quartil do **1º Grau** (`9,38` SM).
+No gráfico de barras (4a), o 2o Grau é o maior grupo, com 18 funcionários, seguido do 1o Grau (12) e do Superior, com só 6.
 
-**Diferença entre Gráfico de Barras e Histograma:**  
-O **gráfico de barras** é usado para variáveis **qualitativas** (ou discretas com poucos valores), onde cada barra representa uma categoria separada e **as barras ficam com espaço entre elas** justamente porque não existe continuidade entre uma categoria e outra. Já o **histograma** serve para variáveis **quantitativas contínuas** divididas em classes numéricas: o eixo horizontal é uma escala contínua e **as barras ficam coladas umas nas outras**, mostrando que os valores continuam sem pausa de uma faixa para a seguinte.
+No gráfico de setores (4b), como são só duas categorias, fica fácil de ler: a divisão é quase meio a meio, com os casados (55,56%) um pouco na frente dos solteiros (44,44%).
+
+No histograma (4c), a barra mais alta é a da classe $8 \vdash 12$ (12 funcionários) e depois as barras vão diminuindo até a última classe, $20 \vdash 24$, com só 1 funcionário. Ou seja, a maioria ganha menos e poucos ganham mais.
+
+No boxplot de salário (4d), a mediana fica perto de 10 salários mínimos e os 50% do meio dos salários ficam entre uns 7,5 e 14. A haste de cima é maior que a de baixo, o que combina com o histograma, e não aparece nenhuma bolinha fora das hastes, ou seja, não há *outliers*.
+
+Nos boxplots comparativos (4e), os salários sobem conforme aumenta o grau de instrução. A mediana do Superior fica acima até do 3o quartil do 2o Grau, e o menor salário do Superior (10,53) já passa do 3o quartil do 1o Grau (cerca de 9,4).
+
+Sobre a diferença entre gráfico de barras e histograma: o gráfico de barras é usado para variáveis qualitativas, onde cada barra é uma categoria separada, por isso as barras ficam com espaço entre elas. Já o histograma é usado para variáveis quantitativas contínuas divididas em classes: o eixo horizontal é uma escala contínua e as barras ficam coladas umas nas outras, porque uma classe começa onde a outra termina.
 
 ---
 
@@ -415,18 +416,15 @@ O **gráfico de barras** é usado para variáveis **qualitativas** (ou discretas
 media_sal <- mean(dados$Salario)
 mediana_sal <- median(dados$Salario)
 
-cat("Media aritmetica:", round(media_sal, 4), "SM\n")
-cat("Mediana:", round(mediana_sal, 4), "SM\n")
+round(media_sal, 4)    # média
+round(mediana_sal, 4)  # mediana
 
-# Verificando a existencia de moda pela tabela de frequencias dos dados brutos
+# Verificando se existe moda pela tabela de frequências dos salários
 tab_sal_bruto <- table(dados$Salario)
-maior_freq <- max(tab_sal_bruto)
-cat("Maior frequencia observada para um mesmo salario:", maior_freq, "\n")
+max(tab_sal_bruto)     # maior frequência de um mesmo salário
 ```
 
-- **Média aritmética:** `11,1222` SM (arredondando, **11,12 SM**).  
-- **Mediana:** **10,165 SM**, que vem da média dos dois valores centrais com os dados ordenados (posições 18 e 19: `9,80` e `10,53` SM).  
-- **Moda:** olhando a tabela dos salários originais, a maior frequência encontrada foi `1`, ou seja, nenhum salário se repete entre os 36 funcionários. Sendo assim, a distribuição de Salário é **amodal** (não existe moda nos dados brutos).
+A média é 11,1222 (ou 11,12 salários mínimos). A mediana é 10,165 salários mínimos, que vem da média dos dois valores do meio com os dados ordenados (posições 18 e 19: 9,80 e 10,53). Na moda, a maior frequência encontrada foi 1, ou seja, nenhum salário se repete entre os 36 funcionários. Sendo assim, a distribuição de Salário é amodal, não existe moda nos dados originais.
 
 ## b) Determine $Q_1$, $Q_3$, $P_{10}$ e $P_{90}$; informe o método utilizado para calcular os quantis.
 
@@ -439,14 +437,17 @@ quantis_sal <- quantile(
 quantis_sal
 ```
 
-Os resultados encontrados foram:
+Os resultados foram:
 
-- **$Q_1$ (Percentil 25):** `7,5525` SM — 25% dos empregados recebem até 7,55 SM;
-- **$Q_3$ (Percentil 75):** `14,0600` SM — 75% recebem até 14,06 SM;
-- **$P_{10}$ (Percentil 10):** `5,9950` SM — os 10% que ganham menos ficam abaixo de quase 6,00 SM;
-- **$P_{90}$ (Percentil 90):** `16,9350` SM — os 10% que ganham mais passam de 16,94 SM.
+$Q_1$ (percentil 25) = 7,5525: 25% dos funcionários recebem até 7,55 salários mínimos.
 
-**Método utilizado:** foi usado o método padrão da função `quantile()` do próprio R (`type = 7`), que ordena os $n$ valores e faz interpolação linear na posição $h = 1 + (n - 1)p$.
+$Q_3$ (percentil 75) = 14,0600: 75% recebem até 14,06 salários mínimos.
+
+$P_{10}$ (percentil 10) = 5,9950: os 10% que ganham menos ficam abaixo de quase 6,00 salários mínimos.
+
+$P_{90}$ (percentil 90) = 16,9350: os 10% que ganham mais passam de 16,94 salários mínimos.
+
+Método utilizado: o método padrão da função `quantile()` do R (`type = 7`), que ordena os $n$ valores e faz interpolação linear na posição $h = 1 + (n - 1)p$.
 
 ## c) Calcule o ponto médio entre o menor e o maior salário.
 
@@ -455,7 +456,7 @@ ponto_medio_extremos <- (min(dados$Salario) + max(dados$Salario)) / 2
 ponto_medio_extremos
 ```
 
-O ponto médio entre o menor (`4,00` SM) e o maior salário (`23,30` SM) dá **13,65 SM**.
+O ponto médio entre o menor (4,00) e o maior salário (23,30) dá 13,65 salários mínimos.
 
 ## d) Usando a tabela da Questão 3, calcule a média ponderada com pontos médios das classes e frequências absolutas como pesos.
 
@@ -466,28 +467,29 @@ media_ponderada_classes <- weighted.mean(pontos_medios, frequencia_salario)
 media_ponderada_classes
 ```
 
-A média ponderada calculada pela tabela agrupada é **11,2222 SM** ($\frac{404}{36} \approx 11,22\text{ SM}$).
+A média ponderada calculada pela tabela agrupada é 11,2222 salários mínimos ($\frac{404}{36} \approx 11,22$).
 
 ## e) Compare a média ponderada agrupada à média dos dados originais e explique possíveis diferenças.
 
 ```{r}
 diferenca_medias <- media_ponderada_classes - media_sal
-cat("Media dados originais:", round(media_sal, 4), "SM\n")
-cat("Media ponderada agrupada:", round(media_ponderada_classes, 4), "SM\n")
-cat("Diferenca (agrupada - original):", round(diferenca_medias, 4), "SM\n")
+
+round(media_sal, 4)               # média dos dados originais
+round(media_ponderada_classes, 4) # média ponderada pelas classes
+round(diferenca_medias, 4)        # diferença (agrupada - original)
 ```
 
-As duas médias ficaram bem parecidas (`11,2222` SM contra `11,1222` SM), dando uma diferença de só **+0,10 SM** (menos de 1%). Essa pequena diferença acontece porque, quando calculamos a média pelos dados agrupados, trocamos cada salário exato pelo ponto médio da sua faixa, assumindo que os valores estão bem espalhados no meio de cada intervalo. Como na prática alguns grupos têm vários salários um pouco abaixo do ponto médio da classe (por exemplo, na faixa $8 \vdash 12$ o ponto médio é `10`, mas vários funcionários ganham entre `8,12` e `9,80`), o cálculo aproximado acabou puxando a média um pouquinho para cima em 0,10 SM.
+As duas médias ficaram bem parecidas (11,2222 contra 11,1222), com uma diferença de só +0,10 salário mínimo (menos de 1%). Essa diferença acontece porque, na média pela tabela agrupada, trocamos cada salário exato pelo ponto médio da sua classe. Como em algumas classes vários salários ficam um pouco abaixo do ponto médio (por exemplo, na classe $8 \vdash 12$ o ponto médio é 10, mas vários funcionários ganham entre 8,12 e 9,80), o cálculo aproximado puxou a média um pouco para cima.
 
 ## f) Discuta se a média representa adequadamente o salário típico, considerando também a mediana.
 
 ```{r}
 abaixo_media <- sum(dados$Salario < media_sal)
-cat("Funcionarios com salario abaixo da media:", abaixo_media, "de 36 (",
-    round(100 * abaixo_media / 36, 2), "%)\n")
+abaixo_media                         # funcionários abaixo da média
+round(100 * abaixo_media / 36, 2)    # em %
 ```
 
-A média (`11,12` SM) acaba sendo puxada para cima pelos salários mais altos que aparecem na ponta direita (como `18,75`, `19,40` e `23,30` SM), ficando quase **1 salário mínimo acima da mediana (`10,165` SM)** — mesmo ainda sendo bem menor que o ponto médio entre os extremos (`13,65` SM), que distorce muito por olhar só o mínimo e o máximo. Tanto é que **21 dos 36 funcionários (58,33%) ganham menos que a média**. Como a diferença entre média e mediana não é gigante (já que não tem nenhum *outlier* extremo), a média não chega a ser um número ruim, porém a **mediana (`10,17` SM)** representa melhor o salário "comum" da maioria do pessoal. Por isso, o ideal é olhar a mediana junto com a média para não passar a impressão de que a maioria ganha mais do que realmente recebe.
+A média (11,12) é puxada para cima pelos salários mais altos, como 18,75, 19,40 e 23,30, e fica quase 1 salário mínimo acima da mediana (10,165). O ponto médio entre os extremos (13,65) é ainda maior, e representa pior, porque olha só o menor e o maior salário. Tanto é que 21 dos 36 funcionários (58,33%) ganham menos que a média. Como a diferença entre média e mediana não é grande, a média não chega a ser um número ruim, mas a mediana (10,17) representa melhor o salário comum da maioria. Por isso, o melhor é olhar a mediana junto com a média, para não passar a impressão de que a maioria ganha mais do que realmente recebe.
 
 ---
 
@@ -501,11 +503,13 @@ var_sal <- var(dados$Salario)
 dp_sal  <- sd(dados$Salario)
 cv_sal  <- (dp_sal / mean(dados$Salario)) * 100
 
-cat("Amplitude total:", round(amp_sal, 4), "SM\n")
-cat("Variancia amostral:", round(var_sal, 4), "SM^2\n")
-cat("Desvio-padrao amostral:", round(dp_sal, 4), "SM\n")
-cat("Coeficiente de variacao (CV):", round(cv_sal, 2), "%\n")
+round(amp_sal, 4)  # amplitude total
+round(var_sal, 4)  # variância amostral
+round(dp_sal, 4)   # desvio-padrão amostral
+round(cv_sal, 2)   # coeficiente de variação (%)
 ```
+
+A amplitude é 19,30 salários mínimos, a variância é 21,0448, o desvio-padrão é 4,5875 salários mínimos e o coeficiente de variação é 41,25%.
 
 ## b) Calcule o intervalo interquartílico ($IQR$).
 
@@ -516,10 +520,12 @@ q1_sal <- as.numeric(quantile(dados$Salario, 0.25))
 q3_sal <- as.numeric(quantile(dados$Salario, 0.75))
 iqr_sal <- q3_sal - q1_sal
 
-cat("Q1:", q1_sal, "SM | Q3:", q3_sal, "SM | IQR:", iqr_sal, "SM\n")
+q1_sal   # Q1
+q3_sal   # Q3
+iqr_sal  # IQR
 ```
 
-O intervalo interquartílico deu **6,5075 SM**, que mostra a diferença dentro dos 50% centrais dos salários.
+O intervalo interquartílico deu 6,5075 salários mínimos, que é a distância entre $Q_1$ e $Q_3$, ou seja, a amplitude dos 50% do meio dos salários.
 
 ## c) Identifique possíveis *outliers* pelo critério de $1,5 \times IQR$.
 
@@ -529,22 +535,23 @@ Pela regra de $1,5 \times IQR$, um salário seria considerado *outlier* se ficas
 lim_inf_out <- q1_sal - 1.5 * iqr_sal
 lim_sup_out <- q3_sal + 1.5 * iqr_sal
 
-cat("Limite inferior para outliers:", lim_inf_out, "SM\n")
-cat("Limite superior para outliers:", lim_sup_out, "SM\n")
+lim_inf_out  # limite inferior
+lim_sup_out  # limite superior
 
+# Funcionários com salário fora dos limites
 outliers_sal <- dados[dados$Salario < lim_inf_out | dados$Salario > lim_sup_out, ]
 nrow(outliers_sal)
 ```
 
-Como todos os salários da tabela ficam entre `4,00` e `23,30` SM — totalmente dentro dos limites $[-2,2088;\; 23,8213]$ —, **não existe nenhum *outlier*** por esse critério. O único caso que chega perto do limite de cima é o funcionário 36, com `23,30` SM (bem próximo de `23,82` SM, mas ainda dentro).
+Todos os salários ficam entre 4,00 e 23,30, dentro dos limites $[-2,2088;\; 23,8213]$, então não existe nenhum *outlier* por esse critério. O funcionário 36, com 23,30, chega perto do limite de cima (23,82), mas ainda fica dentro.
 
 ## d) Compare com o boxplot da Questão 4.
 
-Essa conta bate certinho com o **boxplot da Questão 4d**. No R, o `boxplot()` estica as hastes até o menor e o maior valor que ainda estão dentro dos limites de $1,5 \times IQR$, e só desenha bolinhas separadas quando algum dado passa dessas bordas. Como nenhum salário passou de `23,82` SM nem ficou abaixo de `-2,21` SM, o gráfico da Questão 4d levou as linhas direto até `4,00` e `23,30` SM, sem mostrar nenhum ponto fora.
+O resultado bate com o boxplot da Questão 4d. O `boxplot()` estica as hastes até o menor e o maior valor que ainda estão dentro dos limites de $1,5 \times IQR$, e só desenha bolinhas separadas quando algum dado passa desses limites. Como nenhum salário passou de 23,82 nem ficou abaixo de -2,21, o boxplot levou as hastes direto até 4,00 e 23,30, sem mostrar nenhum ponto fora.
 
 ## e) Interprete a variabilidade salarial.
 
-Os salários da empresa têm uma **variabilidade bem alta**, o que fica claro pelo **coeficiente de variação de 41,25%** (acima de 30% já mostra que os dados são bem heterogêneos em torno da média). Na prática, o desvio-padrão é de **4,59 SM** para uma média de `11,12` SM, e o maior salário (`23,30` SM) chega a ser quase 6 vezes o menor (`4,00` SM). Isso mostra que o setor não tem salários parecidos entre si, provavelmente porque mistura pessoas com diferentes escolaridades, cargos e tempo de trabalho.
+Os salários da empresa variam bastante. O coeficiente de variação é de 41,25%, ou seja, o desvio-padrão (4,59 salários mínimos) é mais de um terço da média (11,12). Além disso, o maior salário (23,30) é quase 6 vezes o menor (4,00). Isso mostra que os salários não são parecidos entre si, provavelmente porque a empresa tem funcionários com escolaridades diferentes.
 
 ---
 
@@ -575,8 +582,7 @@ maior_z
 menor_z
 ```
 
-- **Maior $Z$:** Funcionário **36** (casado, Ensino Superior, salário de `23,30` SM), com **$Z = +2,6546$**, ou seja, 2,65 desvios-padrão acima da média.
-- **Menor $Z$:** Funcionário **1** (solteiro, 1º Grau, salário de `4,00` SM), com **$Z = -1,5525$**, ficando 1,55 desvio-padrão abaixo da média.
+O maior $Z$ é do funcionário 36 (casado, Ensino Superior, salário de 23,30 salários mínimos), com $Z = 2,6546$, ou seja, 2,65 desvios-padrão acima da média. O menor $Z$ é do funcionário 1 (solteiro, 1o Grau, salário de 4,00 salários mínimos), com $Z = -1,5525$, ou seja, 1,55 desvio-padrão abaixo da média.
 
 ## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
@@ -585,19 +591,21 @@ qtd_z_maior_1 <- nrow(dados[dados$Z_Salario > 1, ])
 qtd_z_menor_menos1 <- nrow(dados[dados$Z_Salario < -1, ])
 qtd_z_nulo <- nrow(dados[dados$Z_Salario == 0, ])
 
-cat("Funcionarios com Z > 1:", qtd_z_maior_1, "\n")
-cat("Funcionarios com Z < -1:", qtd_z_menor_menos1, "\n")
-cat("Funcionarios entre -1 <= Z <= 1:", 36 - qtd_z_maior_1 - qtd_z_menor_menos1, "\n")
-cat("Funcionarios com Z exatamente igual a 0:", qtd_z_nulo, "\n")
+qtd_z_maior_1                               # Z > 1
+qtd_z_menor_menos1                          # Z < -1
+36 - qtd_z_maior_1 - qtd_z_menor_menos1     # entre -1 e 1
+qtd_z_nulo                                  # Z exatamente igual a 0
 ```
 
-Temos **7 funcionários com $Z > 1$** (salários acima de `15,71` SM) e **5 funcionários com $Z < -1$** (salários abaixo de `6,53` SM). Os outros 24 empregados (66,67%) ficam dentro da faixa entre $-1$ e $1$, ou seja, a menos de 1 desvio-padrão de distância da média.
+Temos 7 funcionários com $Z > 1$ (salários acima de 15,71) e 5 com $Z < -1$ (salários abaixo de 6,53). Os outros 24 funcionários (66,67%) ficam entre $-1$ e $1$, ou seja, a menos de 1 desvio-padrão da média.
 
 ## e) Interprete os valores positivos, negativos e nulos.
 
-- **Valores positivos ($Z > 0$):** são os funcionários que ganham **acima da média** (`11,12` SM). Quanto maior esse valor, mais longe acima da média o salário está (ao todo são 15 pessoas nessa situação).
-- **Valores negativos ($Z < 0$):** são os funcionários que ganham **abaixo da média** do grupo, o que acontece com 21 funcionários na tabela.
-- **Valores nulos ($Z = 0$):** representam quem ganha **exatamente igual à média** (`11,1222` SM). Nos nossos dados não tem ninguém com $Z$ igual a zero, sendo o **funcionário 21** o que mais chega perto, com salário de `11,06` SM e $Z = -0,0136$ (quase em cima da média).
+Os valores positivos ($Z > 0$) são dos funcionários que ganham acima da média (11,12 salários mínimos): quanto maior o valor, mais acima da média o salário está. Ao todo são 15 funcionários.
+
+Os valores negativos ($Z < 0$) são dos funcionários que ganham abaixo da média, o que acontece com 21 funcionários.
+
+O valor nulo ($Z = 0$) seria de quem ganha exatamente a média (11,1222). Nos nossos dados ninguém tem $Z$ igual a zero, e o funcionário que chega mais perto é o 21, com salário de 11,06 e $Z = -0,0136$.
 
 ---
 
@@ -625,17 +633,18 @@ tabela_comparativa
 
 ## c) Identifique o grupo com maior média e aquele com maior dispersão absoluta.
 
-- **Grupo com maior média:** **Superior**, com média de **16,48 SM** (mais que o dobro da média do 1º Grau, que é `7,84` SM, e bem acima do 2º Grau, com `11,53` SM).
-- **Grupo com maior dispersão absoluta:** também é o grupo **Superior**, pois tem o maior desvio-padrão (**4,50 SM**), seguido pelo 2º Grau (**3,72 SM**) e pelo 1º Grau (**2,96 SM**). *(Vale notar que, olhando em porcentagem da média, o CV na verdade diminui de 37,8% no 1º Grau para 27,3% no Superior).*
+O grupo com maior média é o Superior, com 16,48 salários mínimos, mais que o dobro da média do 1o Grau (7,84) e bem acima do 2o Grau (11,53). O grupo com maior dispersão absoluta também é o Superior, que tem o maior desvio-padrão (4,50), seguido do 2o Grau (3,72) e do 1o Grau (2,96). Vale notar que, em porcentagem da média, o coeficiente de variação diminui de 37,7% no 1o Grau para 27,3% no Superior.
 
 ## d) Compare as medidas e os boxplots da Questão 4.
 
-Os números da tabela confirmam tudo o que já dava para ver visualmente nos **boxplots da Questão 4e**:
+Os números da tabela confirmam o que aparece nos boxplots da Questão 4e.
 
-1. **Subida dos salários por escolaridade:** tanto as medianas (`7,12` $\rightarrow$ `10,91` $\rightarrow$ `16,74` SM) quanto as médias (`7,84` $\rightarrow$ `11,53` $\rightarrow$ `16,48` SM) sobem bastante de um nível para o outro, exatamente como as caixas vão subindo no gráfico.
-2. **Assimetria em cada grupo:** no 1º Grau e no 2º Grau a média fica um pouco acima da mediana (`7,84 > 7,12` e `11,53 > 10,91`), o que bate com as hastes de cima serem maiores nesses dois boxplots. Já no grupo Superior ($n = 6$), a mediana (`16,74` SM) é um pouco maior que a média (`16,48` SM), mostrando a linha central levemente mais para cima na caixa.
-3. **Dispersão aumentando:** o crescimento do desvio-padrão (`2,96` $\rightarrow$ `3,72` $\rightarrow$ `4,50` SM) aparece direto no tamanho das caixas e das hastes, que vão ficando mais esticadas do 1º Grau até o Superior, sem nenhum *outlier* dentro dos grupos.
+Os salários sobem com a escolaridade: as medianas (7,12, 10,91 e 16,74) e as médias (7,84, 11,53 e 16,48) aumentam de um grau para o outro, como as caixas vão subindo no gráfico.
+
+No 1o Grau e no 2o Grau a média fica um pouco acima da mediana (7,84 contra 7,12 e 11,53 contra 10,91), o que combina com as hastes de cima serem maiores nesses dois boxplots. No Superior (6 funcionários) a mediana (16,74) é um pouco maior que a média (16,48).
+
+A dispersão também aumenta: o desvio-padrão cresce (2,96, 3,72 e 4,50), o que aparece no tamanho das caixas e das hastes, que ficam mais esticadas do 1o Grau até o Superior. Nenhum dos grupos tem *outliers*.
 
 ## e) Escreva conclusão de 10 a 15 linhas sobre resultados e implicações possíveis para a gestão de pessoas, sem inferir causalidade a partir das comparações descritivas.
 
-Analisando os dados dos 36 funcionários da Companhia MB, percebe-se que os salários são bem desiguais no geral, com um coeficiente de variação de 41,25% e média de 11,12 SM puxada para cima em relação à mediana de 10,17 SM, visto que mais da metade do grupo (58,33%) ganha abaixo da média. Quando separamos os dados por grau de instrução, fica claro que boa parte dessa diferença acompanha o nível de escolaridade: a média sobe de 7,84 SM no 1º Grau para 11,53 SM no 2º Grau e chega em 16,48 SM no Ensino Superior. Olhando pelo lado da gestão de pessoas, esse cenário mostra que a empresa tende a pagar mais para quem tem formação mais alta, o que pode incentivar ações de capacitação e apoio aos estudos para os 30 empregados que ainda não têm graduação. Além disso, como o desvio-padrão também cresce nos grupos de 2º Grau (3,72 SM) e Superior (4,50 SM), vale a pena ter planos de carreira e critérios bem definidos de aumento salarial para evitar distorções dentro da mesma faixa de escolaridade. Por fim, é importante lembrar que essa análise é apenas descritiva e mostra uma associação entre escolaridade e salário nesse grupo, não dando para afirmar que o grau de instrução causa sozinho o aumento do salário, pois outros fatores como cargo, idade, experiência e tempo de casa também podem influenciar esses valores.
+Os salários dos 36 funcionários da Companhia MB são bem desiguais: o coeficiente de variação é de 41,25% e a média (11,12 salários mínimos) fica acima da mediana (10,17), com 58,33% dos funcionários ganhando menos que a média. Quando separamos por grau de instrução, parte dessa diferença acompanha a escolaridade: a média sobe de 7,84 no 1o Grau para 11,53 no 2o Grau e chega a 16,48 no Ensino Superior. Para a gestão de pessoas, isso mostra que, nesse grupo, quem tem formação mais alta tende a ganhar mais, o que pode ajudar a pensar em ações de capacitação e apoio aos estudos para os 30 funcionários que ainda não têm graduação. Como o desvio-padrão também é maior no 2o Grau (3,72) e no Superior (4,50), vale ter planos de carreira e critérios claros de aumento salarial, para evitar grandes diferenças dentro de um mesmo nível de escolaridade. Por fim, essa análise é só descritiva e mostra uma associação entre escolaridade e salário nesse grupo. Não dá para afirmar que o grau de instrução causa o aumento do salário, pois outros fatores, como cargo, idade, experiência e tempo de casa, também podem influenciar.

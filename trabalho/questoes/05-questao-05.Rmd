@@ -6,18 +6,15 @@
 media_sal <- mean(dados$Salario)
 mediana_sal <- median(dados$Salario)
 
-cat("Media aritmetica:", round(media_sal, 4), "SM\n")
-cat("Mediana:", round(mediana_sal, 4), "SM\n")
+round(media_sal, 4)    # média
+round(mediana_sal, 4)  # mediana
 
-# Verificando a existencia de moda pela tabela de frequencias dos dados brutos
+# Verificando se existe moda pela tabela de frequências dos salários
 tab_sal_bruto <- table(dados$Salario)
-maior_freq <- max(tab_sal_bruto)
-cat("Maior frequencia observada para um mesmo salario:", maior_freq, "\n")
+max(tab_sal_bruto)     # maior frequência de um mesmo salário
 ```
 
-- **Média aritmética:** `11,1222` SM (arredondando, **11,12 SM**).  
-- **Mediana:** **10,165 SM**, que vem da média dos dois valores centrais com os dados ordenados (posições 18 e 19: `9,80` e `10,53` SM).  
-- **Moda:** olhando a tabela dos salários originais, a maior frequência encontrada foi `1`, ou seja, nenhum salário se repete entre os 36 funcionários. Sendo assim, a distribuição de Salário é **amodal** (não existe moda nos dados brutos).
+A média é 11,1222 (ou 11,12 salários mínimos). A mediana é 10,165 salários mínimos, que vem da média dos dois valores do meio com os dados ordenados (posições 18 e 19: 9,80 e 10,53). Na moda, a maior frequência encontrada foi 1, ou seja, nenhum salário se repete entre os 36 funcionários. Sendo assim, a distribuição de Salário é amodal, não existe moda nos dados originais.
 
 ## b) Determine $Q_1$, $Q_3$, $P_{10}$ e $P_{90}$; informe o método utilizado para calcular os quantis.
 
@@ -30,14 +27,17 @@ quantis_sal <- quantile(
 quantis_sal
 ```
 
-Os resultados encontrados foram:
+Os resultados foram:
 
-- **$Q_1$ (Percentil 25):** `7,5525` SM — 25% dos empregados recebem até 7,55 SM;
-- **$Q_3$ (Percentil 75):** `14,0600` SM — 75% recebem até 14,06 SM;
-- **$P_{10}$ (Percentil 10):** `5,9950` SM — os 10% que ganham menos ficam abaixo de quase 6,00 SM;
-- **$P_{90}$ (Percentil 90):** `16,9350` SM — os 10% que ganham mais passam de 16,94 SM.
+$Q_1$ (percentil 25) = 7,5525: 25% dos funcionários recebem até 7,55 salários mínimos.
 
-**Método utilizado:** foi usado o método padrão da função `quantile()` do próprio R (`type = 7`), que ordena os $n$ valores e faz interpolação linear na posição $h = 1 + (n - 1)p$.
+$Q_3$ (percentil 75) = 14,0600: 75% recebem até 14,06 salários mínimos.
+
+$P_{10}$ (percentil 10) = 5,9950: os 10% que ganham menos ficam abaixo de quase 6,00 salários mínimos.
+
+$P_{90}$ (percentil 90) = 16,9350: os 10% que ganham mais passam de 16,94 salários mínimos.
+
+Método utilizado: o método padrão da função `quantile()` do R (`type = 7`), que ordena os $n$ valores e faz interpolação linear na posição $h = 1 + (n - 1)p$.
 
 ## c) Calcule o ponto médio entre o menor e o maior salário.
 
@@ -46,7 +46,7 @@ ponto_medio_extremos <- (min(dados$Salario) + max(dados$Salario)) / 2
 ponto_medio_extremos
 ```
 
-O ponto médio entre o menor (`4,00` SM) e o maior salário (`23,30` SM) dá **13,65 SM**.
+O ponto médio entre o menor (4,00) e o maior salário (23,30) dá 13,65 salários mínimos.
 
 ## d) Usando a tabela da Questão 3, calcule a média ponderada com pontos médios das classes e frequências absolutas como pesos.
 
@@ -57,27 +57,28 @@ media_ponderada_classes <- weighted.mean(pontos_medios, frequencia_salario)
 media_ponderada_classes
 ```
 
-A média ponderada calculada pela tabela agrupada é **11,2222 SM** ($\frac{404}{36} \approx 11,22\text{ SM}$).
+A média ponderada calculada pela tabela agrupada é 11,2222 salários mínimos ($\frac{404}{36} \approx 11,22$).
 
 ## e) Compare a média ponderada agrupada à média dos dados originais e explique possíveis diferenças.
 
 ```{r}
 diferenca_medias <- media_ponderada_classes - media_sal
-cat("Media dados originais:", round(media_sal, 4), "SM\n")
-cat("Media ponderada agrupada:", round(media_ponderada_classes, 4), "SM\n")
-cat("Diferenca (agrupada - original):", round(diferenca_medias, 4), "SM\n")
+
+round(media_sal, 4)               # média dos dados originais
+round(media_ponderada_classes, 4) # média ponderada pelas classes
+round(diferenca_medias, 4)        # diferença (agrupada - original)
 ```
 
-As duas médias ficaram bem parecidas (`11,2222` SM contra `11,1222` SM), dando uma diferença de só **+0,10 SM** (menos de 1%). Essa pequena diferença acontece porque, quando calculamos a média pelos dados agrupados, trocamos cada salário exato pelo ponto médio da sua faixa, assumindo que os valores estão bem espalhados no meio de cada intervalo. Como na prática alguns grupos têm vários salários um pouco abaixo do ponto médio da classe (por exemplo, na faixa $8 \vdash 12$ o ponto médio é `10`, mas vários funcionários ganham entre `8,12` e `9,80`), o cálculo aproximado acabou puxando a média um pouquinho para cima em 0,10 SM.
+As duas médias ficaram bem parecidas (11,2222 contra 11,1222), com uma diferença de só +0,10 salário mínimo (menos de 1%). Essa diferença acontece porque, na média pela tabela agrupada, trocamos cada salário exato pelo ponto médio da sua classe. Como em algumas classes vários salários ficam um pouco abaixo do ponto médio (por exemplo, na classe $8 \vdash 12$ o ponto médio é 10, mas vários funcionários ganham entre 8,12 e 9,80), o cálculo aproximado puxou a média um pouco para cima.
 
 ## f) Discuta se a média representa adequadamente o salário típico, considerando também a mediana.
 
 ```{r}
 abaixo_media <- sum(dados$Salario < media_sal)
-cat("Funcionarios com salario abaixo da media:", abaixo_media, "de 36 (",
-    round(100 * abaixo_media / 36, 2), "%)\n")
+abaixo_media                         # funcionários abaixo da média
+round(100 * abaixo_media / 36, 2)    # em %
 ```
 
-A média (`11,12` SM) acaba sendo puxada para cima pelos salários mais altos que aparecem na ponta direita (como `18,75`, `19,40` e `23,30` SM), ficando quase **1 salário mínimo acima da mediana (`10,165` SM)** — mesmo ainda sendo bem menor que o ponto médio entre os extremos (`13,65` SM), que distorce muito por olhar só o mínimo e o máximo. Tanto é que **21 dos 36 funcionários (58,33%) ganham menos que a média**. Como a diferença entre média e mediana não é gigante (já que não tem nenhum *outlier* extremo), a média não chega a ser um número ruim, porém a **mediana (`10,17` SM)** representa melhor o salário "comum" da maioria do pessoal. Por isso, o ideal é olhar a mediana junto com a média para não passar a impressão de que a maioria ganha mais do que realmente recebe.
+A média (11,12) é puxada para cima pelos salários mais altos, como 18,75, 19,40 e 23,30, e fica quase 1 salário mínimo acima da mediana (10,165). O ponto médio entre os extremos (13,65) é ainda maior, e representa pior, porque olha só o menor e o maior salário. Tanto é que 21 dos 36 funcionários (58,33%) ganham menos que a média. Como a diferença entre média e mediana não é grande, a média não chega a ser um número ruim, mas a mediana (10,17) representa melhor o salário comum da maioria. Por isso, o melhor é olhar a mediana junto com a média, para não passar a impressão de que a maioria ganha mais do que realmente recebe.
 
 ---

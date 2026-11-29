@@ -25,8 +25,7 @@ maior_z
 menor_z
 ```
 
-- **Maior $Z$:** Funcionário **36** (casado, Ensino Superior, salário de `23,30` SM), com **$Z = +2,6546$**, ou seja, 2,65 desvios-padrão acima da média.
-- **Menor $Z$:** Funcionário **1** (solteiro, 1º Grau, salário de `4,00` SM), com **$Z = -1,5525$**, ficando 1,55 desvio-padrão abaixo da média.
+O maior $Z$ é do funcionário 36 (casado, Ensino Superior, salário de 23,30 salários mínimos), com $Z = 2,6546$, ou seja, 2,65 desvios-padrão acima da média. O menor $Z$ é do funcionário 1 (solteiro, 1o Grau, salário de 4,00 salários mínimos), com $Z = -1,5525$, ou seja, 1,55 desvio-padrão abaixo da média.
 
 ## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
@@ -35,18 +34,20 @@ qtd_z_maior_1 <- nrow(dados[dados$Z_Salario > 1, ])
 qtd_z_menor_menos1 <- nrow(dados[dados$Z_Salario < -1, ])
 qtd_z_nulo <- nrow(dados[dados$Z_Salario == 0, ])
 
-cat("Funcionarios com Z > 1:", qtd_z_maior_1, "\n")
-cat("Funcionarios com Z < -1:", qtd_z_menor_menos1, "\n")
-cat("Funcionarios entre -1 <= Z <= 1:", 36 - qtd_z_maior_1 - qtd_z_menor_menos1, "\n")
-cat("Funcionarios com Z exatamente igual a 0:", qtd_z_nulo, "\n")
+qtd_z_maior_1                               # Z > 1
+qtd_z_menor_menos1                          # Z < -1
+36 - qtd_z_maior_1 - qtd_z_menor_menos1     # entre -1 e 1
+qtd_z_nulo                                  # Z exatamente igual a 0
 ```
 
-Temos **7 funcionários com $Z > 1$** (salários acima de `15,71` SM) e **5 funcionários com $Z < -1$** (salários abaixo de `6,53` SM). Os outros 24 empregados (66,67%) ficam dentro da faixa entre $-1$ e $1$, ou seja, a menos de 1 desvio-padrão de distância da média.
+Temos 7 funcionários com $Z > 1$ (salários acima de 15,71) e 5 com $Z < -1$ (salários abaixo de 6,53). Os outros 24 funcionários (66,67%) ficam entre $-1$ e $1$, ou seja, a menos de 1 desvio-padrão da média.
 
 ## e) Interprete os valores positivos, negativos e nulos.
 
-- **Valores positivos ($Z > 0$):** são os funcionários que ganham **acima da média** (`11,12` SM). Quanto maior esse valor, mais longe acima da média o salário está (ao todo são 15 pessoas nessa situação).
-- **Valores negativos ($Z < 0$):** são os funcionários que ganham **abaixo da média** do grupo, o que acontece com 21 funcionários na tabela.
-- **Valores nulos ($Z = 0$):** representam quem ganha **exatamente igual à média** (`11,1222` SM). Nos nossos dados não tem ninguém com $Z$ igual a zero, sendo o **funcionário 21** o que mais chega perto, com salário de `11,06` SM e $Z = -0,0136$ (quase em cima da média).
+Os valores positivos ($Z > 0$) são dos funcionários que ganham acima da média (11,12 salários mínimos): quanto maior o valor, mais acima da média o salário está. Ao todo são 15 funcionários.
+
+Os valores negativos ($Z < 0$) são dos funcionários que ganham abaixo da média, o que acontece com 21 funcionários.
+
+O valor nulo ($Z = 0$) seria de quem ganha exatamente a média (11,1222). Nos nossos dados ninguém tem $Z$ igual a zero, e o funcionário que chega mais perto é o 21, com salário de 11,06 e $Z = -0,0136$.
 
 ---

@@ -8,11 +8,13 @@ var_sal <- var(dados$Salario)
 dp_sal  <- sd(dados$Salario)
 cv_sal  <- (dp_sal / mean(dados$Salario)) * 100
 
-cat("Amplitude total:", round(amp_sal, 4), "SM\n")
-cat("Variancia amostral:", round(var_sal, 4), "SM^2\n")
-cat("Desvio-padrao amostral:", round(dp_sal, 4), "SM\n")
-cat("Coeficiente de variacao (CV):", round(cv_sal, 2), "%\n")
+round(amp_sal, 4)  # amplitude total
+round(var_sal, 4)  # variância amostral
+round(dp_sal, 4)   # desvio-padrão amostral
+round(cv_sal, 2)   # coeficiente de variação (%)
 ```
+
+A amplitude é 19,30 salários mínimos, a variância é 21,0448, o desvio-padrão é 4,5875 salários mínimos e o coeficiente de variação é 41,25%.
 
 ## b) Calcule o intervalo interquartílico ($IQR$).
 
@@ -23,10 +25,12 @@ q1_sal <- as.numeric(quantile(dados$Salario, 0.25))
 q3_sal <- as.numeric(quantile(dados$Salario, 0.75))
 iqr_sal <- q3_sal - q1_sal
 
-cat("Q1:", q1_sal, "SM | Q3:", q3_sal, "SM | IQR:", iqr_sal, "SM\n")
+q1_sal   # Q1
+q3_sal   # Q3
+iqr_sal  # IQR
 ```
 
-O intervalo interquartílico deu **6,5075 SM**, que mostra a diferença dentro dos 50% centrais dos salários.
+O intervalo interquartílico deu 6,5075 salários mínimos, que é a distância entre $Q_1$ e $Q_3$, ou seja, a amplitude dos 50% do meio dos salários.
 
 ## c) Identifique possíveis *outliers* pelo critério de $1,5 \times IQR$.
 
@@ -36,21 +40,22 @@ Pela regra de $1,5 \times IQR$, um salário seria considerado *outlier* se ficas
 lim_inf_out <- q1_sal - 1.5 * iqr_sal
 lim_sup_out <- q3_sal + 1.5 * iqr_sal
 
-cat("Limite inferior para outliers:", lim_inf_out, "SM\n")
-cat("Limite superior para outliers:", lim_sup_out, "SM\n")
+lim_inf_out  # limite inferior
+lim_sup_out  # limite superior
 
+# Funcionários com salário fora dos limites
 outliers_sal <- dados[dados$Salario < lim_inf_out | dados$Salario > lim_sup_out, ]
 nrow(outliers_sal)
 ```
 
-Como todos os salários da tabela ficam entre `4,00` e `23,30` SM — totalmente dentro dos limites $[-2,2088;\; 23,8213]$ —, **não existe nenhum *outlier*** por esse critério. O único caso que chega perto do limite de cima é o funcionário 36, com `23,30` SM (bem próximo de `23,82` SM, mas ainda dentro).
+Todos os salários ficam entre 4,00 e 23,30, dentro dos limites $[-2,2088;\; 23,8213]$, então não existe nenhum *outlier* por esse critério. O funcionário 36, com 23,30, chega perto do limite de cima (23,82), mas ainda fica dentro.
 
 ## d) Compare com o boxplot da Questão 4.
 
-Essa conta bate certinho com o **boxplot da Questão 4d**. No R, o `boxplot()` estica as hastes até o menor e o maior valor que ainda estão dentro dos limites de $1,5 \times IQR$, e só desenha bolinhas separadas quando algum dado passa dessas bordas. Como nenhum salário passou de `23,82` SM nem ficou abaixo de `-2,21` SM, o gráfico da Questão 4d levou as linhas direto até `4,00` e `23,30` SM, sem mostrar nenhum ponto fora.
+O resultado bate com o boxplot da Questão 4d. O `boxplot()` estica as hastes até o menor e o maior valor que ainda estão dentro dos limites de $1,5 \times IQR$, e só desenha bolinhas separadas quando algum dado passa desses limites. Como nenhum salário passou de 23,82 nem ficou abaixo de -2,21, o boxplot levou as hastes direto até 4,00 e 23,30, sem mostrar nenhum ponto fora.
 
 ## e) Interprete a variabilidade salarial.
 
-Os salários da empresa têm uma **variabilidade bem alta**, o que fica claro pelo **coeficiente de variação de 41,25%** (acima de 30% já mostra que os dados são bem heterogêneos em torno da média). Na prática, o desvio-padrão é de **4,59 SM** para uma média de `11,12` SM, e o maior salário (`23,30` SM) chega a ser quase 6 vezes o menor (`4,00` SM). Isso mostra que o setor não tem salários parecidos entre si, provavelmente porque mistura pessoas com diferentes escolaridades, cargos e tempo de trabalho.
+Os salários da empresa variam bastante. O coeficiente de variação é de 41,25%, ou seja, o desvio-padrão (4,59 salários mínimos) é mais de um terço da média (11,12). Além disso, o maior salário (23,30) é quase 6 vezes o menor (4,00). Isso mostra que os salários não são parecidos entre si, provavelmente porque a empresa tem funcionários com escolaridades diferentes.
 
 ---
