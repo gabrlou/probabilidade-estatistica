@@ -53,7 +53,7 @@ O ponto médio entre o menor (`4,00` SM) e o maior salário (`23,30` SM) dá **1
 Usando `weighted.mean()` vista em sala, passando os pontos médios das classes (`6, 10, 14, 18, 22`) como valores e as frequências absolutas (`10, 12, 8, 5, 1`) como pesos:
 
 ```{r}
-media_ponderada_classes <- weighted.mean(pontos_medios, f_sal)
+media_ponderada_classes <- weighted.mean(pontos_medios, frequencia_salario)
 media_ponderada_classes
 ```
 
@@ -68,7 +68,7 @@ cat("Media ponderada agrupada:", round(media_ponderada_classes, 4), "SM\n")
 cat("Diferenca (agrupada - original):", round(diferenca_medias, 4), "SM\n")
 ```
 
-As duas médias ficaram bem parecidas (`11,2222` SM contra `11,1222` SM), dando uma diferença de só **+0,10 SM** (menos de 1%). Essa pequena diferença acontece porque, quando calculamos a média pelos dados agrupados, trocamos cada salário exato pelo ponto médio da sua faixa, assumindo que os valores estão bem espalhados no meio de cada intervalo. Como na prática alguns grupos têm vários salários um pouco abaixo do ponto médio da classe (por exemplo, na faixa `8 |- 12` o ponto médio é `10`, mas vários funcionários ganham entre `8,12` e `9,80`), o cálculo aproximado acabou puxando a média um pouquinho para cima em 0,10 SM.
+As duas médias ficaram bem parecidas (`11,2222` SM contra `11,1222` SM), dando uma diferença de só **+0,10 SM** (menos de 1%). Essa pequena diferença acontece porque, quando calculamos a média pelos dados agrupados, trocamos cada salário exato pelo ponto médio da sua faixa, assumindo que os valores estão bem espalhados no meio de cada intervalo. Como na prática alguns grupos têm vários salários um pouco abaixo do ponto médio da classe (por exemplo, na faixa $8 \vdash 12$ o ponto médio é `10`, mas vários funcionários ganham entre `8,12` e `9,80`), o cálculo aproximado acabou puxando a média um pouquinho para cima em 0,10 SM.
 
 ## f) Discuta se a média representa adequadamente o salário típico, considerando também a mediana.
 

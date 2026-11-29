@@ -16,12 +16,12 @@ head(dados)
 
 ## b) Identifique o número de observações e de variáveis.
 
-Usando os comandos `dim()`, `nrow()` e `ncol()` vistos nas aulas:
+Usamos o `dim()`, que mostra as dimensões da tabela (primeiro o número de linhas e depois o de colunas), e também o `nrow()` e o `ncol()`, que mostram separadamente o número de linhas (observações) e de colunas (variáveis). Os três foram vistos nas aulas:
 
 ```{r}
-dim(dados)
-n_observacoes <- nrow(dados)
-n_variaveis <- ncol(dados)
+dim(dados)                    # linhas e colunas
+n_observacoes <- nrow(dados)  # número de observações
+n_variaveis <- ncol(dados)    # número de variáveis
 
 n_observacoes
 n_variaveis
@@ -34,6 +34,7 @@ A tabela tem 36 observações (os 36 funcionários da empresa) e 8 colunas, send
 Colocamos nomes mais claros nas colunas com `colnames()`. A coluna `Funcionario` passou para texto (`character`) para funcionar só como identificador e não entrar em contas de média ou soma por engano:
 
 ```{r}
+# Dando nomes para as colunas
 colnames(dados) <- c(
   "Funcionario",
   "Estado_Civil",
@@ -48,6 +49,7 @@ colnames(dados) <- c(
 # Numero do funcionario tratado apenas como identificador
 dados$Funcionario <- as.character(dados$Funcionario)
 
+# Exibindo as seis primeiras observações
 head(dados)
 ```
 

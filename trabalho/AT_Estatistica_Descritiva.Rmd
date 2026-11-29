@@ -39,12 +39,12 @@ head(dados)
 
 ## b) Identifique o número de observações e de variáveis.
 
-Usando os comandos `dim()`, `nrow()` e `ncol()` vistos nas aulas:
+Usamos o `dim()`, que mostra as dimensões da tabela (primeiro o número de linhas e depois o de colunas), e também o `nrow()` e o `ncol()`, que mostram separadamente o número de linhas (observações) e de colunas (variáveis). Os três foram vistos nas aulas:
 
 ```{r}
-dim(dados)
-n_observacoes <- nrow(dados)
-n_variaveis <- ncol(dados)
+dim(dados)                    # linhas e colunas
+n_observacoes <- nrow(dados)  # número de observações
+n_variaveis <- ncol(dados)    # número de variáveis
 
 n_observacoes
 n_variaveis
@@ -57,6 +57,7 @@ A tabela tem 36 observações (os 36 funcionários da empresa) e 8 colunas, send
 Colocamos nomes mais claros nas colunas com `colnames()`. A coluna `Funcionario` passou para texto (`character`) para funcionar só como identificador e não entrar em contas de média ou soma por engano:
 
 ```{r}
+# Dando nomes para as colunas
 colnames(dados) <- c(
   "Funcionario",
   "Estado_Civil",
@@ -71,6 +72,7 @@ colnames(dados) <- c(
 # Numero do funcionario tratado apenas como identificador
 dados$Funcionario <- as.character(dados$Funcionario)
 
+# Exibindo as seis primeiras observações
 head(dados)
 ```
 
@@ -150,52 +152,45 @@ Com isso, o funcionário 1 (26 anos e 3 meses) fica com `26.25` anos, o que faci
 
 Para cada variável usamos `table()` para a frequência absoluta e `prop.table()` para a relativa. Também usamos o `round()` para arredondar a frequência relativa em 4 casas decimais, só para a tabela ficar mais fácil de ler.
 
-**Estado civil**
-
 ```{r}
+# Estado civil
 tab_estado_civil <- table(dados$Estado_Civil)
-tab_estado_civil  # absoluta
-round(prop.table(tab_estado_civil), 4)  # relativa
+tab_estado_civil  # frequência absoluta (F)
+round(prop.table(tab_estado_civil), 4)  # frequência relativa (FR)
 ```
 
-**Grau de instrução**
-
 ```{r}
+# Grau de instrução
 tab_instrucao <- table(dados$Grau_Instrucao)
-tab_instrucao  # absoluta
-round(prop.table(tab_instrucao), 4)  # relativa
+tab_instrucao  # frequência absoluta (F)
+round(prop.table(tab_instrucao), 4)  # frequência relativa (FR)
 ```
 
-**Região de procedência**
-
 ```{r}
+# Região de procedência
 tab_regiao <- table(dados$Regiao)
-tab_regiao  # absoluta
-round(prop.table(tab_regiao), 4)  # relativa
+tab_regiao  # frequência absoluta (F)
+round(prop.table(tab_regiao), 4)  # frequência relativa (FR)
 ```
 
 ## b) Apresente as frequências relativas em porcentagem.
 
 Para isso, multiplicamos a frequência relativa por 100 e usamos o `round()` para arredondar em 2 casas decimais:
 
-**Estado civil**
-
 ```{r}
+# Estado civil
 round(100 * prop.table(tab_estado_civil), 2)
 ```
 
-**Grau de instrução**
-
 ```{r}
+# Grau de instrução
 round(100 * prop.table(tab_instrucao), 2)
 ```
 
-**Região de procedência**
-
 ```{r}
+# Região de procedência
 round(100 * prop.table(tab_regiao), 2)
 ```
-
 
 ## c) Identifique a categoria modal de cada variável.
 
@@ -207,6 +202,42 @@ max(tab_instrucao)
 max(tab_regiao)
 ```
 
+Olhando as tabelas, a maior frequência de Estado civil é 20, que é da categoria Casado (55,56%). Em Grau de instrução é 18, do 2o Grau (50,00%), e em Região é 13, da categoria Outra (36,11%). Sendo assim, essas são as categorias modais de cada variável.
+
+## d) Para número de filhos, construa tabela com frequências absolutas, relativas e acumuladas. Comente se frequências acumuladas fazem sentido para todas as variáveis desta questão.
+
+Para `Filhos` usamos `table()` para a frequência absoluta, `prop.table()` para a relativa e `cumsum()` para as acumuladas. As frequências relativas estão em porcentagem (multiplicadas por 100) e usamos o `round()` para arredondar em 2 casas decimais:
+
+```{r}
+# Frequência absoluta (F)
+frequencia <- table(dados$Filhos)
+
+# Frequência relativa (FR, em %)
+frequencia_relativa <- prop.table(frequencia) * 100
+
+# Frequências acumuladas (FA e FRA)
+frequencia_acumulada <- cumsum(frequencia)
+frequencia_relativa_acumulada <- cumsum(frequencia_relativa)
+
+# Resultados
+frequencia                                # frequência absoluta (F)
+round(frequencia_relativa, 2)             # frequência relativa (FR, em %)
+frequencia_acumulada                      # frequência acumulada (FA)
+round(frequencia_relativa_acumulada, 2)   # frequência relativa acumulada (FRA, em %)
+```
+
+**As frequências acumuladas fazem sentido para todas as variáveis desta questão?**
+
+Não. Ela só faz sentido quando os valores ou categorias têm uma ordem natural:
+
+Em `Filhos` (quantitativa discreta) faz sentido. Por exemplo, dá para ver que 32 funcionários (88,89%) têm até 2 filhos.
+
+Em `Grau_Instrucao` (qualitativa ordinal) também faz sentido, visto que existe uma ordem do 1o Grau até o Superior. Assim, ao acumular, vemos que 30 funcionários (83,33%) têm até o 2o Grau, ou seja, não chegaram ao ensino superior.
+
+Em `Estado_Civil` e `Regiao` (qualitativas nominais) não faz sentido, porque não existe ordem entre as categorias. Se somarmos Capital com Interior na segunda linha, esse valor não diria nada.
+
+## e) Interprete brevemente a composição dos funcionários.
+
 Olhando as tabelas, percebe-se que um pouco mais da metade dos funcionários é casada (55,56% ou 20 pessoas), contra 44,44% de solteiros (16 pessoas). Na escolaridade, metade tem o 2o Grau (50,00%), depois vem o 1o Grau (33,33%) e só 6 funcionários (16,67%) têm ensino superior, ou seja, a maior parte da empresa não chegou à faculdade. A região de procedência já está mais homogênea, pois 36,11% vêm de outra região (13 pessoas), 33,33% do interior (12 pessoas) e 30,56% da capital (11 pessoas), então nenhuma região é predominante. Por fim, 55,56% dos funcionários não têm filhos. Os outros têm 1 filho (13,89%), 2 filhos (19,44%) ou 3 filhos (8,33%), e ninguém tem 4. Só 1 funcionário (2,78%) tem 5 filhos, que é o máximo, então ter muitos filhos é bem raro na empresa. Sendo assim, o funcionário mais comum da empresa é casado e tem o 2o Grau.
 
 ---
@@ -215,82 +246,72 @@ Olhando as tabelas, percebe-se que um pouco mais da metade dos funcionários é 
 
 ## a) Para Salário (em salários mínimos), determine mínimo, máximo e amplitude total.
 
-```{r}
-sal_min <- min(dados$Salario)
-sal_max <- max(dados$Salario)
-amplitude_total <- sal_max - sal_min
+Usamos o `min()` para o menor salário e o `max()` para o maior. A amplitude total é a diferença entre os dois:
 
-cat("Salario minimo:", sal_min, "salarios minimos\n")
-cat("Salario maximo:", sal_max, "salarios minimos\n")
-cat("Amplitude total:", amplitude_total, "salarios minimos\n")
+```{r}
+min(dados$Salario)                           # mínimo
+max(dados$Salario)                           # máximo
+max(dados$Salario) - min(dados$Salario)      # amplitude total
 ```
 
-Analisando os dados de salário, obtém-se o menor valor de **4,00** e o maior de **23,30 salários mínimos (SM)**, dando uma amplitude total de **19,30 SM**.
+O menor salário é de 4,00 e o maior é de 23,30, então a amplitude total é de 19,30 salários mínimos.
 
-## b) e c) Construa distribuição agrupada em classes e justifique o número de classes e a amplitude escolhidos. Apresente limites, pontos médios, frequências absolutas, relativas e acumuladas.
+## b) Construa distribuição agrupada em classes e justifique o número de classes e a amplitude escolhidos.
 
-**Justificativa do número de classes e da amplitude:**  
-Como temos $n = 36$ observações, usando a Regra da Raiz ($k = \sqrt{36} = 6$) ou a Regra de Sturges ($k = 1 + 3,322 \log_{10}(36) \approx 6,17$), o número de classes ficaria em torno de 5 ou 6. Testando a amplitude com $h = \frac{19,30}{6} = 3,22$ (ou $\frac{19,30}{5} = 3,86$) e arredondando para cima para ficar um número inteiro fácil de ler, chegamos em **amplitude $h = 4$**. Partindo do menor salário (`4,00`) e somando de 4 em 4, **5 classes** já são suficientes para pegar todos os valores (vai de 4 até 24, e o maior salário é 23,30), sem precisar criar uma sexta classe vazia. Adotamos intervalos fechados na esquerda e abertos na direita (`[a, b)`, ou `a |- b`), que inclui o primeiro valor e exclui o último de cada faixa, deixando os limites e os pontos médios todos inteiros.
+Como referência, usamos a regra da raiz quadrada: $\sqrt{36} = 6$ classes. Mesmo assim, escolhemos 5 classes de amplitude 4, porque 19,30 dividido por 5 dá 3,86, que arredondamos para 4, e assim os limites ficam em números inteiros (4, 8, 12, 16, 20 e 24) e cobrem o maior salário (23,30). 
+
+As classes são ($4 \vdash 8$), ($8 \vdash 12$), ($12 \vdash 16$), ($16 \vdash 20$) e ($20 \vdash 24$). Os intervalos são fechados à esquerda e abertos à direita, ou seja, o valor 8,00, por exemplo, entra na classe ($8 \vdash 12$).
+
+Para agrupar usamos o `cut()`, junto com o `table()`. Essa função não foi vista em sala, mas pesquisamos e vimos o uso dela no material **Tópicos de Estatística utilizando R**. Nela, `breaks` são os limites das classes, `labels` são os nomes e `right = FALSE` deixa o intervalo fechado à esquerda:
 
 ```{r}
-# Definindo os limites das 5 classes de amplitude 4
+# Limites das classes e os nomes de cada uma
 limites <- c(4, 8, 12, 16, 20, 24)
-rotulos_classes <- c("4 |- 8", "8 |- 12", "12 |- 16", "16 |- 20", "20 |- 24")
+classes <- c("4|-8", "8|-12", "12|-16", "16|-20", "20|-24")
 
-# Agrupando os salarios (fechado a esquerda e aberto a direita: right = FALSE)
-classes_salario <- cut(
-  dados$Salario,
-  breaks = limites,
-  labels = rotulos_classes,
-  right = FALSE
-)
+# cut() separa os salários nas classes e table() conta quantos há em cada uma
+frequencia_salario <- table(cut(dados$Salario, breaks = limites, labels = classes, right = FALSE))
+frequencia_salario
+```
 
-# Calculando pontos medios e frequencias
-lim_inf <- limites[1:5]
-lim_sup <- limites[2:6]
-pontos_medios <- (lim_inf + lim_sup) / 2
+## c) Apresente limites, pontos médios, frequências absolutas, relativas e acumuladas.
 
-f_sal <- as.vector(table(classes_salario))
-fr_sal <- f_sal / sum(f_sal)
-fr_sal_perc <- fr_sal * 100
-fa_sal <- cumsum(f_sal)
-fra_sal <- cumsum(fr_sal)
-fra_sal_perc <- cumsum(fr_sal_perc)
+O ponto médio de cada classe é a média entre o limite inferior e o superior. As frequências relativas (`FR`) e relativas acumuladas (`FRA`) estão em porcentagem. O `c()` dentro do `data.frame()` serve só para as frequências entrarem como uma coluna da tabela:
 
-tabela_classes_salario <- data.frame(
-  Classe = rotulos_classes,
-  Lim_Inf = lim_inf,
-  Lim_Sup = lim_sup,
+```{r}
+# Frequência relativa (FR) em porcentagem
+frequencia_relativa <- frequencia_salario / sum(frequencia_salario) * 100
+
+# Ponto médio = (limite inferior + limite superior) / 2
+pontos_medios <- (limites[1:5] + limites[2:6]) / 2
+
+# Montando a tabela com limites, pontos médios e as frequências
+tabela_salario <- data.frame(
+  Lim_Inf = limites[1:5],                              # limite inferior
+  Lim_Sup = limites[2:6],                              # limite superior
   Ponto_Medio = pontos_medios,
-  F = f_sal,
-  FR = round(fr_sal, 4),
-  `FR_perc` = round(fr_sal_perc, 2),
-  FA = fa_sal,
-  `FRA_perc` = round(fra_sal_perc, 2)
+  F = c(frequencia_salario),                           # frequência absoluta (F)
+  FR = round(c(frequencia_relativa), 2),               # frequência relativa (FR, em %)
+  FA = cumsum(frequencia_salario),                     # frequência acumulada (FA)
+  FRA = round(cumsum(frequencia_relativa), 2)          # frequência relativa acumulada (FRA, em %)
 )
-
-tabela_classes_salario
+tabela_salario
 ```
 
 ## d) Determine a proporção de funcionários nas duas primeiras classes.
 
-As duas primeiras classes pegam quem ganha de $4,00$ até menos de $12,00$ salários mínimos (`4 |- 8` e `8 |- 12`):
+As duas primeiras classes pegam quem ganha de 4,00 até menos de 12,00 salários mínimos ($4 \vdash 8$ e $8 \vdash 12$):
 
 ```{r}
-n_duas_primeiras <- sum(f_sal[1:2])
-prop_duas_primeiras <- n_duas_primeiras / sum(f_sal)
-
-cat("Funcionarios nas duas primeiras classes:", n_duas_primeiras, "de", sum(f_sal), "\n")
-cat("Proporcao:", round(prop_duas_primeiras, 4),
-    "(", round(prop_duas_primeiras * 100, 2), "% )\n")
+sum(frequencia_salario[1:2]) / sum(frequencia_salario)
 ```
 
-A proporção de funcionários nas duas primeiras classes é de **0,6111 (ou 61,11%)**, o que dá 22 dos 36 empregados.
+A proporção é de 0,6111, ou 61,11%, o que dá 22 dos 36 funcionários.
 
 ## e) Explique as informações preservadas e perdidas pelo agrupamento.
 
-- **O que é preservado:** a maior vantagem de agrupar em classes é o resumo dos dados, que facilita bastante a visualização e ajuda a ver rápido os padrões gerais. Mesmo agrupado, dá para perceber onde estão a maioria dos salários (a faixa `8 |- 12` SM é a mais frequente, com 12 funcionários ou 33,33%), que mais de 60% ganha abaixo de 12 SM e que conforme o salário sobe a quantidade de pessoas vai caindo (8, 5 e só 1 pessoa na última faixa), mostrando uma distribuição assimétrica para a direita.
-- **O que é perdido:** depois de colocar os dados em classes, perdemos os valores exatos de cada um dos 36 salários individuais, ficando visível só quantas pessoas tem em cada faixa. Por exemplo, olhando apenas a tabela, não dá para saber que o único funcionário da faixa `20 |- 24` ganha exatamente `23,30` SM (para contas ele acaba virando o ponto médio `22,00`), nem saber exatamente o mínimo, o máximo ou quanto cada pessoa da faixa `4 |- 8` recebe de fato.
+- **O que se preserva:** o agrupamento resume os dados e deixa fácil ver o padrão geral. Dá para ver, por exemplo, que a classe $8 \vdash 12$ é a mais frequente (12 funcionários, 33,33%), que mais de 60% ganha menos de 12 salários mínimos e que, conforme o salário sobe, o número de pessoas cai (8, 5 e só 1 na última classe), ou seja, a distribuição é assimétrica à direita.
+- **O que se perde:** os valores exatos dos 36 salários. Olhando só a tabela, não dá para saber, por exemplo, que o único funcionário da classe $20 \vdash 24$ ganha exatamente 23,30 salários mínimos (nas contas com a tabela ele passa a valer o ponto médio, 22,00), nem qual é o menor e o maior salário, nem quanto cada pessoa da classe $4 \vdash 8$ recebe de fato.
 
 ---
 
@@ -370,7 +391,7 @@ boxplot(
 
 - **Gráfico de barras (4a):** mostra bem claro que o **2º Grau** é o maior grupo, com 18 empregados, seguido pelo **1º Grau** (12) e por último o **Superior** com só 6 pessoas.
 - **Gráfico de setores (4b):** como só existem duas categorias, o gráfico de pizza fica bem fácil de ler e mostra a divisão quase meio a meio, com os **casados (55,56%)** um pouco na frente dos **solteiros (44,44%)**.
-- **Histograma de Salário (4c):** a barra mais alta fica na faixa de `8 |- 12` SM (com 12 funcionários) e depois vai diminuindo até sobrar só 1 funcionário entre `20 |- 24` SM. Como a cauda estica mais para a direita, isso indica uma **assimetria positiva (à direita)**.
+- **Histograma de Salário (4c):** a barra mais alta fica na faixa de $8 \vdash 12$ SM (com 12 funcionários) e depois vai diminuindo até sobrar só 1 funcionário entre $20 \vdash 24$ SM. Como a cauda estica mais para a direita, isso indica uma **assimetria positiva (à direita)**.
 - **Boxplot de Salário (4d):** dá para ver a mediana perto de 10 SM e os 50% do meio concentrados mais ou menos entre 7,55 e 14,06 SM. A linha de cima (haste superior) é mais longa que a de baixo, o que bate com a assimetria à direita vista no histograma, e não aparece nenhuma bolinha solta fora das hastes (ou seja, sem *outliers*).
 - **Boxplots comparativos (4e):** comparando os três grupos lado a lado, fica bem evidente que os salários sobem conforme aumenta o grau de instrução. A mediana do pessoal com **Superior** fica acima até do 3º quartil do **2º Grau**, e o menor salário do grupo Superior (`10,53` SM) já passa do 3º quartil do **1º Grau** (`9,38` SM).
 
@@ -434,7 +455,7 @@ O ponto médio entre o menor (`4,00` SM) e o maior salário (`23,30` SM) dá **1
 Usando `weighted.mean()` vista em sala, passando os pontos médios das classes (`6, 10, 14, 18, 22`) como valores e as frequências absolutas (`10, 12, 8, 5, 1`) como pesos:
 
 ```{r}
-media_ponderada_classes <- weighted.mean(pontos_medios, f_sal)
+media_ponderada_classes <- weighted.mean(pontos_medios, frequencia_salario)
 media_ponderada_classes
 ```
 
@@ -449,7 +470,7 @@ cat("Media ponderada agrupada:", round(media_ponderada_classes, 4), "SM\n")
 cat("Diferenca (agrupada - original):", round(diferenca_medias, 4), "SM\n")
 ```
 
-As duas médias ficaram bem parecidas (`11,2222` SM contra `11,1222` SM), dando uma diferença de só **+0,10 SM** (menos de 1%). Essa pequena diferença acontece porque, quando calculamos a média pelos dados agrupados, trocamos cada salário exato pelo ponto médio da sua faixa, assumindo que os valores estão bem espalhados no meio de cada intervalo. Como na prática alguns grupos têm vários salários um pouco abaixo do ponto médio da classe (por exemplo, na faixa `8 |- 12` o ponto médio é `10`, mas vários funcionários ganham entre `8,12` e `9,80`), o cálculo aproximado acabou puxando a média um pouquinho para cima em 0,10 SM.
+As duas médias ficaram bem parecidas (`11,2222` SM contra `11,1222` SM), dando uma diferença de só **+0,10 SM** (menos de 1%). Essa pequena diferença acontece porque, quando calculamos a média pelos dados agrupados, trocamos cada salário exato pelo ponto médio da sua faixa, assumindo que os valores estão bem espalhados no meio de cada intervalo. Como na prática alguns grupos têm vários salários um pouco abaixo do ponto médio da classe (por exemplo, na faixa $8 \vdash 12$ o ponto médio é `10`, mas vários funcionários ganham entre `8,12` e `9,80`), o cálculo aproximado acabou puxando a média um pouquinho para cima em 0,10 SM.
 
 ## f) Discuta se a média representa adequadamente o salário típico, considerando também a mediana.
 

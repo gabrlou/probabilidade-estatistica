@@ -4,52 +4,45 @@
 
 Para cada variável usamos `table()` para a frequência absoluta e `prop.table()` para a relativa. Também usamos o `round()` para arredondar a frequência relativa em 4 casas decimais, só para a tabela ficar mais fácil de ler.
 
-**Estado civil**
-
 ```{r}
+# Estado civil
 tab_estado_civil <- table(dados$Estado_Civil)
-tab_estado_civil  # absoluta
-round(prop.table(tab_estado_civil), 4)  # relativa
+tab_estado_civil  # frequência absoluta (F)
+round(prop.table(tab_estado_civil), 4)  # frequência relativa (FR)
 ```
 
-**Grau de instrução**
-
 ```{r}
+# Grau de instrução
 tab_instrucao <- table(dados$Grau_Instrucao)
-tab_instrucao  # absoluta
-round(prop.table(tab_instrucao), 4)  # relativa
+tab_instrucao  # frequência absoluta (F)
+round(prop.table(tab_instrucao), 4)  # frequência relativa (FR)
 ```
 
-**Região de procedência**
-
 ```{r}
+# Região de procedência
 tab_regiao <- table(dados$Regiao)
-tab_regiao  # absoluta
-round(prop.table(tab_regiao), 4)  # relativa
+tab_regiao  # frequência absoluta (F)
+round(prop.table(tab_regiao), 4)  # frequência relativa (FR)
 ```
 
 ## b) Apresente as frequências relativas em porcentagem.
 
 Para isso, multiplicamos a frequência relativa por 100 e usamos o `round()` para arredondar em 2 casas decimais:
 
-**Estado civil**
-
 ```{r}
+# Estado civil
 round(100 * prop.table(tab_estado_civil), 2)
 ```
 
-**Grau de instrução**
-
 ```{r}
+# Grau de instrução
 round(100 * prop.table(tab_instrucao), 2)
 ```
 
-**Região de procedência**
-
 ```{r}
+# Região de procedência
 round(100 * prop.table(tab_regiao), 2)
 ```
-
 
 ## c) Identifique a categoria modal de cada variável.
 
@@ -60,6 +53,42 @@ max(tab_estado_civil)
 max(tab_instrucao)
 max(tab_regiao)
 ```
+
+Olhando as tabelas, a maior frequência de Estado civil é 20, que é da categoria Casado (55,56%). Em Grau de instrução é 18, do 2o Grau (50,00%), e em Região é 13, da categoria Outra (36,11%). Sendo assim, essas são as categorias modais de cada variável.
+
+## d) Para número de filhos, construa tabela com frequências absolutas, relativas e acumuladas. Comente se frequências acumuladas fazem sentido para todas as variáveis desta questão.
+
+Para `Filhos` usamos `table()` para a frequência absoluta, `prop.table()` para a relativa e `cumsum()` para as acumuladas. As frequências relativas estão em porcentagem (multiplicadas por 100) e usamos o `round()` para arredondar em 2 casas decimais:
+
+```{r}
+# Frequência absoluta (F)
+frequencia <- table(dados$Filhos)
+
+# Frequência relativa (FR, em %)
+frequencia_relativa <- prop.table(frequencia) * 100
+
+# Frequências acumuladas (FA e FRA)
+frequencia_acumulada <- cumsum(frequencia)
+frequencia_relativa_acumulada <- cumsum(frequencia_relativa)
+
+# Resultados
+frequencia                                # frequência absoluta (F)
+round(frequencia_relativa, 2)             # frequência relativa (FR, em %)
+frequencia_acumulada                      # frequência acumulada (FA)
+round(frequencia_relativa_acumulada, 2)   # frequência relativa acumulada (FRA, em %)
+```
+
+**As frequências acumuladas fazem sentido para todas as variáveis desta questão?**
+
+Não. Ela só faz sentido quando os valores ou categorias têm uma ordem natural:
+
+Em `Filhos` (quantitativa discreta) faz sentido. Por exemplo, dá para ver que 32 funcionários (88,89%) têm até 2 filhos.
+
+Em `Grau_Instrucao` (qualitativa ordinal) também faz sentido, visto que existe uma ordem do 1o Grau até o Superior. Assim, ao acumular, vemos que 30 funcionários (83,33%) têm até o 2o Grau, ou seja, não chegaram ao ensino superior.
+
+Em `Estado_Civil` e `Regiao` (qualitativas nominais) não faz sentido, porque não existe ordem entre as categorias. Se somarmos Capital com Interior na segunda linha, esse valor não diria nada.
+
+## e) Interprete brevemente a composição dos funcionários.
 
 Olhando as tabelas, percebe-se que um pouco mais da metade dos funcionários é casada (55,56% ou 20 pessoas), contra 44,44% de solteiros (16 pessoas). Na escolaridade, metade tem o 2o Grau (50,00%), depois vem o 1o Grau (33,33%) e só 6 funcionários (16,67%) têm ensino superior, ou seja, a maior parte da empresa não chegou à faculdade. A região de procedência já está mais homogênea, pois 36,11% vêm de outra região (13 pessoas), 33,33% do interior (12 pessoas) e 30,56% da capital (11 pessoas), então nenhuma região é predominante. Por fim, 55,56% dos funcionários não têm filhos. Os outros têm 1 filho (13,89%), 2 filhos (19,44%) ou 3 filhos (8,33%), e ninguém tem 4. Só 1 funcionário (2,78%) tem 5 filhos, que é o máximo, então ter muitos filhos é bem raro na empresa. Sendo assim, o funcionário mais comum da empresa é casado e tem o 2o Grau.
 

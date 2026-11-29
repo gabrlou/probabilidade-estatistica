@@ -74,7 +74,7 @@ boxplot(
 
 - **Gráfico de barras (4a):** mostra bem claro que o **2º Grau** é o maior grupo, com 18 empregados, seguido pelo **1º Grau** (12) e por último o **Superior** com só 6 pessoas.
 - **Gráfico de setores (4b):** como só existem duas categorias, o gráfico de pizza fica bem fácil de ler e mostra a divisão quase meio a meio, com os **casados (55,56%)** um pouco na frente dos **solteiros (44,44%)**.
-- **Histograma de Salário (4c):** a barra mais alta fica na faixa de `8 |- 12` SM (com 12 funcionários) e depois vai diminuindo até sobrar só 1 funcionário entre `20 |- 24` SM. Como a cauda estica mais para a direita, isso indica uma **assimetria positiva (à direita)**.
+- **Histograma de Salário (4c):** a barra mais alta fica na faixa de $8 \vdash 12$ SM (com 12 funcionários) e depois vai diminuindo até sobrar só 1 funcionário entre $20 \vdash 24$ SM. Como a cauda estica mais para a direita, isso indica uma **assimetria positiva (à direita)**.
 - **Boxplot de Salário (4d):** dá para ver a mediana perto de 10 SM e os 50% do meio concentrados mais ou menos entre 7,55 e 14,06 SM. A linha de cima (haste superior) é mais longa que a de baixo, o que bate com a assimetria à direita vista no histograma, e não aparece nenhuma bolinha solta fora das hastes (ou seja, sem *outliers*).
 - **Boxplots comparativos (4e):** comparando os três grupos lado a lado, fica bem evidente que os salários sobem conforme aumenta o grau de instrução. A mediana do pessoal com **Superior** fica acima até do 3º quartil do **2º Grau**, e o menor salário do grupo Superior (`10,53` SM) já passa do 3º quartil do **1º Grau** (`9,38` SM).
 
