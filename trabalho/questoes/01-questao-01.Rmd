@@ -27,7 +27,7 @@ cat("Numero de observacoes (funcionarios):", n_observacoes, "\n")
 cat("Numero de variaveis (colunas):", n_variaveis, "\n")
 ```
 
-A tabela tem **36 observações** (que são os 36 funcionários da empresa) e **8 colunas** (sendo 1 apenas o identificador de cada funcionário e as outras 7 com as variáveis coletadas sobre eles).
+A tabela tem **36 observações** (que são os 36 funcionários da empresa) e **8 colunas** (sendo 1 delas apenas o identificador de cada funcionário e as outras 7, variáveis coletadas sobre eles).
 
 ## c) Atribua nomes adequados às variáveis e classifique cada uma quanto à natureza estatística. Trate o número do funcionário como identificador.
 
@@ -51,19 +51,19 @@ dados$Funcionario <- as.character(dados$Funcionario)
 head(dados)
 ```
 
-Sobre a classificação estatística de cada coluna:
+Sobre a natureza estatística de cada variável:
 
-- **`Funcionario`**: **Identificador**, pois serve só para numerar cada empregado de `1` até `36`, não sendo uma variável de medida.
-- **`Estado_Civil`**: **Qualitativa nominal**, porque mostra uma categoria (`solteiro` ou `casado`) sem nenhuma ordem ou hierarquia entre elas.
-- **`Grau_Instrucao`**: **Qualitativa ordinal**, se trata de categorias de escolaridade (`1oGrau`, `2oGrau`, `Superior`) onde existe uma ordem natural, do menor para o maior grau.
-- **`Filhos`**: **Quantitativa discreta**, pois vem de uma contagem e só pode assumir números inteiros (`0, 1, 2, 3, 5`), sem valores quebrados no meio.
-- **`Salario`**: **Quantitativa contínua**, porque representa o salário em múltiplos do salário mínimo e pode ter valores quebrados dentro de um intervalo (como `4.56`, `10.53`, etc).
-- **`Idade_Anos` e `Idade_Meses`**: As duas juntas formam a **idade**, que é uma variável **quantitativa contínua** (tempo de vida), só que na tabela ela foi separada em duas partes inteiras: os anos completos e os meses que passaram do último aniversário.
-- **`Regiao`**: **Qualitativa nominal**, pois indica de onde o funcionário vem (`capital`, `interior`, `outro`) sem ter uma ordem lógica entre as categorias.
+- **Funcionario**: Identificador, pois serve só para numerar cada empregado de `1` até `36`, não sendo uma variável de medida.
+- **Estado_Civil**: Qualitativa nominal, porque mostra uma categoria (`solteiro` ou `casado`) sem nenhuma ordem ou hierarquia entre elas.
+- **Grau_Instrucao**: Qualitativa ordinal, pois trata de categorias de escolaridade (`1oGrau`, `2oGrau`, `Superior`) onde existe uma ordem natural, do menor para o maior grau.
+- **Filhos**: Quantitativa discreta, pois vem de uma contagem e só pode assumir números inteiros (`0, 1, 2, 3, 5`), sem valores quebrados no meio.
+- **Salario**: Quantitativa contínua, pois pode ter valores quebrados dentro de um intervalo (como `4.56`, `10.53`, etc).
+- **Idade_Anos e Idade_Meses**: As duas juntas formam a idade, que é uma variável quantitativa contínua (tempo de vida), só que na tabela ela foi separada em duas partes: os anos completos e os meses que passaram do último aniversário.
+- **Regiao**: Qualitativa nominal, pois indica de onde o funcionário vem (`capital`, `interior`, `outro`), sem ter uma ordem entre as categorias.
 
 ## d) Verifique a estrutura do banco e indique eventuais conversões necessárias para fatores.
 
-Conferindo a estrutura da tabela com `str()`:
+Para conferir a estrutura da tabela, usamos a função `str()`:
 
 ```{r q1d_antes}
 str(dados)
@@ -106,14 +106,13 @@ Como 1 ano tem 12 meses, para juntar tudo em uma única variável contínua em a
 
 $$\text{Idade em anos} = \text{Anos} + \frac{\text{Meses}}{12}$$
 
+Para conferir o resultado sem poluir a saída com todas as 9 colunas da tabela, usamos o `head()` selecionando só o identificador e as colunas de idade lado a lado:
+
 ```{r q1e}
 dados$Idade_Completa <- dados$Idade_Anos + (dados$Idade_Meses / 12)
 
 # Visualizando as seis primeiras observacoes das colunas de idade
 head(dados[, c("Funcionario", "Idade_Anos", "Idade_Meses", "Idade_Completa")])
-
-# Resumo descritivo da nova variavel
-summary(dados$Idade_Completa)
 ```
 
 Com isso, o funcionário 1 (que tinha 26 anos e 3 meses) fica com `26.25` anos, o que facilita bastante para fazer contas sem perder a informação dos meses.
