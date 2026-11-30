@@ -527,63 +527,66 @@ Por isso, o melhor é olhar a mediana junto com a média, para não passar a imp
 ## a) Para Salário, calcule amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação.
 
 ```{r}
-amp_sal <- max(dados$Salario) - min(dados$Salario)
-var_sal <- var(dados$Salario)
-dp_sal  <- sd(dados$Salario)
-cv_sal  <- (dp_sal / mean(dados$Salario)) * 100
+amp_sal <- max(dados$Salario) - min(dados$Salario) # amplitude
+var_sal <- var(dados$Salario) # variância amostral (s²)
+dp_sal  <- sd(dados$Salario) # desvio-padrão amostral (s)
+cv_sal  <- (dp_sal / mean(dados$Salario)) * 100 # coeficiente de variação (CV, em %)
 
-round(amp_sal, 4)  # amplitude total
-round(var_sal, 4)  # variância amostral
-round(dp_sal, 4)   # desvio-padrão amostral
-round(cv_sal, 2)   # coeficiente de variação (%)
+round(amp_sal, 4)
+round(var_sal, 4)
+round(dp_sal, 4)
+round(cv_sal, 2)
 ```
 
-A amplitude é 19,30 salários mínimos, a variância é 21,0448, o desvio-padrão é 4,5875 salários mínimos e o coeficiente de variação é 41,25%.
+A amplitude foi de 19,30 salários mínimos. A variância amostral foi de 21,0448. O desvio-padrão amostral foi de 4,5875 salários mínimos. O coeficiente de variação foi de 41,25%.
 
 ## b) Calcule o intervalo interquartílico ($IQR$).
 
 $$IQR = Q_3 - Q_1$$
 
 ```{r}
-q1_sal <- as.numeric(quantile(dados$Salario, 0.25))
-q3_sal <- as.numeric(quantile(dados$Salario, 0.75))
-iqr_sal <- q3_sal - q1_sal
+q1_sal  <- quantile(dados$Salario, 0.25) # primeiro quartil (Q1)
+q3_sal  <- quantile(dados$Salario, 0.75) # terceiro quartil (Q3)
+iqr_sal <- q3_sal - q1_sal # intervalo interquartílico (IQR)
 
-q1_sal   # Q1
-q3_sal   # Q3
-iqr_sal  # IQR
+q1_sal
+q3_sal
+iqr_sal
 ```
 
-O intervalo interquartílico deu 6,5075 salários mínimos, que é a distância entre $Q_1$ e $Q_3$, ou seja, a amplitude dos 50% do meio dos salários.
+O $Q_1$ foi 7,5525 e o $Q_3$ foi 14,0600. O $IQR$ foi 6,5075 salários mínimos. Esse valor mostra a distância entre $Q_1$ e $Q_3$, ou seja, a faixa onde ficam os 50% salários do meio.
 
 ## c) Identifique possíveis *outliers* pelo critério de $1,5 \times IQR$.
 
-Pela regra de $1,5 \times IQR$, um salário seria considerado *outlier* se ficasse abaixo de $Q_1 - 1,5 \times IQR$ ou acima de $Q_3 + 1,5 \times IQR$:
+Pela regra de $1,5 \times IQR$, um valor é considerado *outlier* se ficar abaixo de $Q_1 - 1,5 \times IQR$ ou acima de $Q_3 + 1,5 \times IQR$.
 
 ```{r}
-lim_inf_out <- q1_sal - 1.5 * iqr_sal
-lim_sup_out <- q3_sal + 1.5 * iqr_sal
+lim_inf_out <- q1_sal - 1.5 * iqr_sal # limite inferior
+lim_sup_out <- q3_sal + 1.5 * iqr_sal # limite superior
 
-lim_inf_out  # limite inferior
-lim_sup_out  # limite superior
+lim_inf_out
+lim_sup_out
 
-# Funcionários com salário fora dos limites
+# funcionários com salário fora dos limites
 outliers_sal <- dados[dados$Salario < lim_inf_out | dados$Salario > lim_sup_out, ]
-nrow(outliers_sal)
+nrow(outliers_sal) # quantidade de outliers
 ```
 
-Todos os salários ficam entre 4,00 e 23,30, dentro dos limites $[-2,2088;\; 23,8213]$, então não existe nenhum *outlier* por esse critério. O funcionário 36, com 23,30, chega perto do limite de cima (23,82), mas ainda fica dentro.
+O limite inferior foi -2,20875 e o limite superior foi 23,82125. Como os salários vão de 4,00 a 23,30, nenhum valor ficou fora desses limites. Então não existe nenhum *outlier* por esse critério. O maior salário (23,30) fica perto do limite superior, mas ainda está dentro.
 
 ## d) Compare com o boxplot da Questão 4.
 
-O resultado bate com o boxplot da Questão 4d. O `boxplot()` estica as hastes até o menor e o maior valor que ainda estão dentro dos limites de $1,5 \times IQR$, e só desenha bolinhas separadas quando algum dado passa desses limites. Como nenhum salário passou de 23,82 nem ficou abaixo de -2,21, o boxplot levou as hastes direto até 4,00 e 23,30, sem mostrar nenhum ponto fora.
+```{r}
+boxplot(dados$Salario,
+        main = "Boxplot de Salário",
+        ylab = "Salário (salários mínimos)")
+```
+
+O resultado combina com o boxplot da Questão 4d. No boxplot, as hastes vão até os valores que ainda estão dentro dos limites de $1,5 \times IQR$. Como não apareceu nenhum salário fora desses limites, o gráfico não mostra pontos separados e as hastes vão até 4,00 e 23,30.
 
 ## e) Interprete a variabilidade salarial.
 
-Os salários da empresa variam bastante. O coeficiente de variação é de 41,25%, ou seja, o desvio-padrão (4,59 salários mínimos) é mais de um terço da média (11,12). Além disso, o maior salário (23,30) é quase 6 vezes o menor (4,00). Isso mostra que os salários não são parecidos entre si, provavelmente porque a empresa tem funcionários com escolaridades diferentes.
-
----
-
+Os salários variam bastante. O desvio-padrão foi de 4,59 salários mínimos, e o coeficiente de variação foi de 41,25%. Isso quer dizer que o desvio-padrão é um pouco mais de um terço da média (11,12). A amplitude também é grande: o maior salário (23,30) é quase 6 vezes o menor (4,00). Esses resultados mostram que os salários da empresa não são próximos uns dos outros.
 # Questão 7
 
 ## a) e b) Calcule o escore $Z$ de cada salário, usando média e desvio-padrão amostral. Acrescente uma coluna com os escores ao `data.frame`.
@@ -640,40 +643,83 @@ O valor nulo ($Z = 0$) seria de quem ganha exatamente a média (11,1222). Nos no
 
 # Questão 8
 
-## a) e b) Calcule média, mediana e desvio-padrão amostral dos salários por grau de instrução. Organize os resultados em tabela comparativa.
-
-Separando os salários para cada nível da variável `Grau_Instrucao`:
+## a) Calcule média, mediana e desvio-padrão amostral dos salários por grau de instrução.
 
 ```{r}
+# separando os salários por grau de instrução
 sal_1grau <- dados$Salario[dados$Grau_Instrucao == "1o Grau"]
 sal_2grau <- dados$Salario[dados$Grau_Instrucao == "2o Grau"]
 sal_sup   <- dados$Salario[dados$Grau_Instrucao == "Superior"]
 
+# média (x barra)
+mean(sal_1grau)
+mean(sal_2grau)
+mean(sal_sup)
+
+# mediana (Md)
+median(sal_1grau)
+median(sal_2grau)
+median(sal_sup)
+
+# desvio-padrão amostral (s)
+sd(sal_1grau)
+sd(sal_2grau)
+sd(sal_sup)
+```
+
+As médias foram 7,8367 (1o Grau), 11,5283 (2o Grau) e 16,4750 (Superior). As medianas foram 7,115 (1o Grau), 10,165 (2o Grau) e 16,740 (Superior). Os desvios-padrão amostrais foram 2,9563 (1o Grau), 3,7151 (2o Grau) e 4,5028 (Superior).
+
+## b) Organize os resultados em tabela comparativa.
+
+```{r}
+# tabela comparativa por grau de instrução
 tabela_comparativa <- data.frame(
   Grau_Instrucao = c("1o Grau", "2o Grau", "Superior"),
-  Quantidade = c(length(sal_1grau), length(sal_2grau), length(sal_sup)),
-  Media = round(c(mean(sal_1grau), mean(sal_2grau), mean(sal_sup)), 2),
-  Mediana = round(c(median(sal_1grau), median(sal_2grau), median(sal_sup)), 2),
-  Desvio_Padrao = round(c(sd(sal_1grau), sd(sal_2grau), sd(sal_sup)), 2)
+  Quantidade = c(length(sal_1grau), length(sal_2grau), length(sal_sup)), # n
+  Media = round(c(mean(sal_1grau), mean(sal_2grau), mean(sal_sup)), 2), # media
+  Mediana = round(c(median(sal_1grau), median(sal_2grau), median(sal_sup)), 2), # Md
+  Desvio_Padrao = round(c(sd(sal_1grau), sd(sal_2grau), sd(sal_sup)), 2) # s
 )
 
 tabela_comparativa
 ```
 
+A tabela mostra a quantidade de funcionários, a média, a mediana e o desvio-padrão amostral de cada grupo.
+
 ## c) Identifique o grupo com maior média e aquele com maior dispersão absoluta.
 
-O grupo com maior média é o Superior, com 16,48 salários mínimos, mais que o dobro da média do 1o Grau (7,84) e bem acima do 2o Grau (11,53). O grupo com maior dispersão absoluta também é o Superior, que tem o maior desvio-padrão (4,50), seguido do 2o Grau (3,72) e do 1o Grau (2,96). Vale notar que, em porcentagem da média, o coeficiente de variação diminui de 37,7% no 1o Grau para 27,3% no Superior.
+```{r}
+# maior média
+tabela_comparativa[tabela_comparativa$Media == max(tabela_comparativa$Media), ]
+
+# maior dispersão absoluta (maior desvio-padrão)
+tabela_comparativa[tabela_comparativa$Desvio_Padrao == max(tabela_comparativa$Desvio_Padrao), ]
+```
+
+O grupo com maior média é o Superior, com 16,48 salários mínimos. Esse grupo também tem a maior dispersão absoluta, com desvio-padrão de 4,50 salários mínimos. O 2o Grau vem depois, com desvio-padrão de 3,72, e o 1o Grau tem o menor, com 2,96.
 
 ## d) Compare as medidas e os boxplots da Questão 4.
 
-Os números da tabela confirmam o que aparece nos boxplots da Questão 4e.
+```{r}
+boxplot(Salario ~ Grau_Instrucao, data = dados,
+        main = "Salário por Grau de Instrução",
+        xlab = "Grau de Instrução",
+        ylab = "Salário (salários mínimos)")
+```
 
-Os salários sobem com a escolaridade: as medianas (7,12, 10,91 e 16,74) e as médias (7,84, 11,53 e 16,48) aumentam de um grau para o outro, como as caixas vão subindo no gráfico.
-
-No 1o Grau e no 2o Grau a média fica um pouco acima da mediana (7,84 contra 7,12 e 11,53 contra 10,91), o que combina com as hastes de cima serem maiores nesses dois boxplots. No Superior (6 funcionários) a mediana (16,74) é um pouco maior que a média (16,48).
-
-A dispersão também aumenta: o desvio-padrão cresce (2,96, 3,72 e 4,50), o que aparece no tamanho das caixas e das hastes, que ficam mais esticadas do 1o Grau até o Superior. Nenhum dos grupos tem *outliers*.
+Os valores da tabela aparecem também nos boxplots da Questão 4e. A mediana sobe de um grupo para outro: 7,12 no 1o Grau, 10,91 no 2o Grau e 16,74 no Superior. As caixas também ficam mais altas conforme o grau de instrução aumenta. No 1o Grau e no 2o Grau, a média fica um pouco acima da mediana (7,84 contra 7,12 e 11,53 contra 10,91), o que combina com a parte de cima do boxplot mais esticada nesses grupos. No Superior, a mediana (16,74) fica um pouco acima da média (16,48). A dispersão também cresce do 1o Grau até o Superior, e isso aparece nas caixas e nas hastes maiores. Não aparecem pontos fora das hastes, então não há *outliers* nesses grupos.
 
 ## e) Escreva conclusão de 10 a 15 linhas sobre resultados e implicações possíveis para a gestão de pessoas, sem inferir causalidade a partir das comparações descritivas.
 
-Os salários dos 36 funcionários da Companhia MB são bem desiguais: o coeficiente de variação é de 41,25% e a média (11,12 salários mínimos) fica acima da mediana (10,17), com 58,33% dos funcionários ganhando menos que a média. Quando separamos por grau de instrução, parte dessa diferença acompanha a escolaridade: a média sobe de 7,84 no 1o Grau para 11,53 no 2o Grau e chega a 16,48 no Ensino Superior. Para a gestão de pessoas, isso mostra que, nesse grupo, quem tem formação mais alta tende a ganhar mais, o que pode ajudar a pensar em ações de capacitação e apoio aos estudos para os 30 funcionários que ainda não têm graduação. Como o desvio-padrão também é maior no 2o Grau (3,72) e no Superior (4,50), vale ter planos de carreira e critérios claros de aumento salarial, para evitar grandes diferenças dentro de um mesmo nível de escolaridade. Por fim, essa análise é só descritiva e mostra uma associação entre escolaridade e salário nesse grupo. Não dá para afirmar que o grau de instrução causa o aumento do salário, pois outros fatores, como cargo, idade, experiência e tempo de casa, também podem influenciar.
+Os dados mostram que os salários dos 36 funcionários da Companhia MB não são iguais entre si.
+A média geral do salário é 11,12 salários mínimos e a mediana é 10,17.
+O desvio-padrão geral é 4,59 e o coeficiente de variação é 41,25%, o que indica bastante diferença entre os salários.
+Quando os salários são separados por grau de instrução, as médias sobem de 7,84 no 1o Grau para 11,53 no 2o Grau e 16,48 no Superior.
+As medianas também sobem na mesma ordem: 7,12, 10,91 e 16,74.
+Isso mostra que, nesse grupo, os funcionários com maior escolaridade têm salários maiores.
+A dispersão também muda entre os grupos: o desvio-padrão vai de 2,96 no 1o Grau para 4,50 no Superior.
+Na gestão de pessoas, esses números podem ajudar a revisar faixas salariais e critérios de remuneração.
+Também pode ser útil pensar em planos de carreira e em ações de capacitação para quem tem menor escolaridade.
+Mesmo assim, os resultados são só descritivos e valem para esse conjunto de dados.
+Não dá para dizer que o grau de instrução é a causa direta do salário.
+Outras variáveis, como cargo, tempo de empresa e experiência, também podem estar relacionadas com essas diferenças.

@@ -3,59 +3,63 @@
 ## a) Para Salário, calcule amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação.
 
 ```{r}
-amp_sal <- max(dados$Salario) - min(dados$Salario)
-var_sal <- var(dados$Salario)
-dp_sal  <- sd(dados$Salario)
-cv_sal  <- (dp_sal / mean(dados$Salario)) * 100
+amp_sal <- max(dados$Salario) - min(dados$Salario) # amplitude
+var_sal <- var(dados$Salario) # variância amostral (s²)
+dp_sal  <- sd(dados$Salario) # desvio-padrão amostral (s)
+cv_sal  <- (dp_sal / mean(dados$Salario)) * 100 # coeficiente de variação (CV, em %)
 
-round(amp_sal, 4)  # amplitude total
-round(var_sal, 4)  # variância amostral
-round(dp_sal, 4)   # desvio-padrão amostral
-round(cv_sal, 2)   # coeficiente de variação (%)
+round(amp_sal, 4)
+round(var_sal, 4)
+round(dp_sal, 4)
+round(cv_sal, 2)
 ```
 
-A amplitude é 19,30 salários mínimos, a variância é 21,0448, o desvio-padrão é 4,5875 salários mínimos e o coeficiente de variação é 41,25%.
+A amplitude foi de 19,30 salários mínimos. A variância amostral foi de 21,0448. O desvio-padrão amostral foi de 4,5875 salários mínimos. O coeficiente de variação foi de 41,25%.
 
 ## b) Calcule o intervalo interquartílico ($IQR$).
 
 $$IQR = Q_3 - Q_1$$
 
 ```{r}
-q1_sal <- as.numeric(quantile(dados$Salario, 0.25))
-q3_sal <- as.numeric(quantile(dados$Salario, 0.75))
-iqr_sal <- q3_sal - q1_sal
+q1_sal  <- quantile(dados$Salario, 0.25) # primeiro quartil (Q1)
+q3_sal  <- quantile(dados$Salario, 0.75) # terceiro quartil (Q3)
+iqr_sal <- q3_sal - q1_sal # intervalo interquartílico (IQR)
 
-q1_sal   # Q1
-q3_sal   # Q3
-iqr_sal  # IQR
+q1_sal
+q3_sal
+iqr_sal
 ```
 
-O intervalo interquartílico deu 6,5075 salários mínimos, que é a distância entre $Q_1$ e $Q_3$, ou seja, a amplitude dos 50% do meio dos salários.
+O $Q_1$ foi 7,5525 e o $Q_3$ foi 14,0600. O $IQR$ foi 6,5075 salários mínimos. Esse valor mostra a distância entre $Q_1$ e $Q_3$, ou seja, a faixa onde ficam os 50% salários do meio.
 
 ## c) Identifique possíveis *outliers* pelo critério de $1,5 \times IQR$.
 
-Pela regra de $1,5 \times IQR$, um salário seria considerado *outlier* se ficasse abaixo de $Q_1 - 1,5 \times IQR$ ou acima de $Q_3 + 1,5 \times IQR$:
+Pela regra de $1,5 \times IQR$, um valor é considerado *outlier* se ficar abaixo de $Q_1 - 1,5 \times IQR$ ou acima de $Q_3 + 1,5 \times IQR$.
 
 ```{r}
-lim_inf_out <- q1_sal - 1.5 * iqr_sal
-lim_sup_out <- q3_sal + 1.5 * iqr_sal
+lim_inf_out <- q1_sal - 1.5 * iqr_sal # limite inferior
+lim_sup_out <- q3_sal + 1.5 * iqr_sal # limite superior
 
-lim_inf_out  # limite inferior
-lim_sup_out  # limite superior
+lim_inf_out
+lim_sup_out
 
-# Funcionários com salário fora dos limites
+# funcionários com salário fora dos limites
 outliers_sal <- dados[dados$Salario < lim_inf_out | dados$Salario > lim_sup_out, ]
-nrow(outliers_sal)
+nrow(outliers_sal) # quantidade de outliers
 ```
 
-Todos os salários ficam entre 4,00 e 23,30, dentro dos limites $[-2,2088;\; 23,8213]$, então não existe nenhum *outlier* por esse critério. O funcionário 36, com 23,30, chega perto do limite de cima (23,82), mas ainda fica dentro.
+O limite inferior foi -2,20875 e o limite superior foi 23,82125. Como os salários vão de 4,00 a 23,30, nenhum valor ficou fora desses limites. Então não existe nenhum *outlier* por esse critério. O maior salário (23,30) fica perto do limite superior, mas ainda está dentro.
 
 ## d) Compare com o boxplot da Questão 4.
 
-O resultado bate com o boxplot da Questão 4d. O `boxplot()` estica as hastes até o menor e o maior valor que ainda estão dentro dos limites de $1,5 \times IQR$, e só desenha bolinhas separadas quando algum dado passa desses limites. Como nenhum salário passou de 23,82 nem ficou abaixo de -2,21, o boxplot levou as hastes direto até 4,00 e 23,30, sem mostrar nenhum ponto fora.
+```{r}
+boxplot(dados$Salario,
+        main = "Boxplot de Salário",
+        ylab = "Salário (salários mínimos)")
+```
+
+O resultado combina com o boxplot da Questão 4d. No boxplot, as hastes vão até os valores que ainda estão dentro dos limites de $1,5 \times IQR$. Como não apareceu nenhum salário fora desses limites, o gráfico não mostra pontos separados e as hastes vão até 4,00 e 23,30.
 
 ## e) Interprete a variabilidade salarial.
 
-Os salários da empresa variam bastante. O coeficiente de variação é de 41,25%, ou seja, o desvio-padrão (4,59 salários mínimos) é mais de um terço da média (11,12). Além disso, o maior salário (23,30) é quase 6 vezes o menor (4,00). Isso mostra que os salários não são parecidos entre si, provavelmente porque a empresa tem funcionários com escolaridades diferentes.
-
----
+Os salários variam bastante. O desvio-padrão foi de 4,59 salários mínimos, e o coeficiente de variação foi de 41,25%. Isso quer dizer que o desvio-padrão é um pouco mais de um terço da média (11,12). A amplitude também é grande: o maior salário (23,30) é quase 6 vezes o menor (4,00). Esses resultados mostram que os salários da empresa não são próximos uns dos outros.
