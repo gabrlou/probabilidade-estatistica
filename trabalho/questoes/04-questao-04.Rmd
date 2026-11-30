@@ -2,9 +2,11 @@
 
 ## a) Gráfico de barras para Grau de instrução.
 
+Usamos o `barplot()` com a tabela de frequências feita pelo `table()`, como na aula. O `main` é o título, `xlab` e `ylab` são os nomes dos eixos, `col` são as cores das barras e `ylim` define até onde vai o eixo vertical (esse último aparece na apostila **Tópicos de Estatística utilizando R**):
+
 ```{r}
 barplot(
-  table(dados$Grau_Instrucao),
+  table(dados$Grau_Instrucao),  # frequência absoluta (F) de cada grau
   main = "Distribuição dos Funcionários por Grau de Instrução",
   xlab = "Grau de Instrução",
   ylab = "Frequência Absoluta (Nº de Funcionários)",
@@ -13,28 +15,35 @@ barplot(
 )
 ```
 
+O 2o Grau é o maior grupo, com 18 funcionários, seguido do 1o Grau, com 12, e do Superior, com só 6. Ou seja, a barra do 2o Grau é o triplo da barra do Superior.
+
 ## b) Gráfico de setores para Estado civil.
 
+Usamos o `pie()` com a tabela `tab_estado_civil` da Questão 2. Em `labels` colocamos o nome de cada fatia junto com a porcentagem que calculamos na letra b) da Questão 2:
+
 ```{r}
-# Nomes de cada fatia
+# Nome de cada fatia com a frequência relativa (FR, em %)
 rotulos <- c("Solteiro (44,44%)", "Casado (55,56%)")
 
 pie(
-  tab_estado_civil,
+  tab_estado_civil,  # frequência absoluta (F) de cada estado civil
   labels = rotulos,
-  radius = 0.78,
   col = c("bisque", "darkseagreen"),
   main = "Proporção de Funcionários por Estado Civil"
 )
 ```
 
+Como são só duas categorias, o gráfico é fácil de ler: a divisão é quase meio a meio, com os casados (55,56%) um pouco na frente dos solteiros (44,44%).
+
 ## c) Histograma de Salário com as classes da Questão 3.
+
+Usamos o `hist()` com `breaks = limites`, que são os mesmos limites das classes da Questão 3 (4, 8, 12, 16, 20 e 24). O `right = FALSE` funciona igual ao do `cut()` na Questão 3 e deixa as classes fechadas à esquerda. Isso importa aqui porque um funcionário ganha exatamente 12,00, e ele precisa entrar na classe $12 \vdash 16$, como na tabela da Questão 3. Por fim, o `xaxt = "n"` tira os números automáticos do eixo horizontal e o `axis()` coloca no lugar os limites das classes, do mesmo jeito que foi feito no gráfico de linhas da aula:
 
 ```{r}
 hist(
   dados$Salario,
-  breaks = limites,
-  right = FALSE,
+  breaks = limites,  # limites das classes da Questão 3
+  right = FALSE,     # classes fechadas à esquerda (a |- b)
   main = "Histograma de Salários dos Funcionários",
   xlab = "Salário (em salários mínimos)",
   ylab = "Frequência Absoluta",
@@ -42,10 +51,14 @@ hist(
   ylim = c(0, 14),
   xaxt = "n"
 )
-axis(1, at = limites)
+axis(1, at = limites)  # mostra os limites das classes no eixo X
 ```
 
+As alturas das barras são as mesmas frequências da tabela da Questão 3 (10, 12, 8, 5 e 1). A barra mais alta é a da classe $8 \vdash 12$, com 12 funcionários, e depois as barras vão diminuindo até a última classe, $20 \vdash 24$, com só 1 funcionário. Ou seja, a maioria ganha menos e poucos ganham salários mais altos, o que deixa a cauda do histograma mais comprida para a direita.
+
 ## d) Boxplot de Salário.
+
+Usamos o `boxplot()` com a coluna `Salario`, como no exemplo de salários da aula:
 
 ```{r}
 boxplot(
@@ -56,11 +69,17 @@ boxplot(
 )
 ```
 
+A linha do meio da caixa é a mediana, que fica perto de 10 salários mínimos (10,165). A caixa vai de cerca de 7,5 até cerca de 14,3 e mostra onde estão os 50% do meio dos salários. A haste de cima é maior que a de baixo, o que combina com o histograma, e não aparece nenhuma bolinha fora das hastes, ou seja, não há *outliers*.
+
+*Obs: o `boxplot()` calcula os limites da caixa de um jeito um pouco diferente do `quantile()`, por isso eles não batem exatamente com o $Q_1$ (7,55) e o $Q_3$ (14,06) da Questão 5.*
+
 ## e) Boxplots comparativos de Salário por Grau de instrução.
+
+Para comparar os grupos, usamos o `~` dentro do `boxplot()`, que faz um boxplot de `Salario` para cada categoria de `Grau_Instrucao`. Esse jeito de usar aparece na mesma apostila citada na letra a):
 
 ```{r}
 boxplot(
-  dados$Salario ~ dados$Grau_Instrucao,
+  dados$Salario ~ dados$Grau_Instrucao,  # salário separado por grau de instrução
   main = "Boxplots Comparativos de Salário por Grau de Instrução",
   xlab = "Grau de Instrução",
   ylab = "Salário (em salários mínimos)",
@@ -68,18 +87,12 @@ boxplot(
 )
 ```
 
-## Interpretação dos gráficos e diferença entre barras e histograma
+Os salários sobem conforme aumenta o grau de instrução, já que as caixas vão subindo do 1o Grau até o Superior. A mediana do Superior (16,74) fica acima até do topo da caixa do 2o Grau (cerca de 14,7), e o menor salário do Superior (10,53) já passa do topo da caixa do 1o Grau (cerca de 9,4). As caixas também ficam maiores do 1o Grau para os outros dois grupos, mostrando que os salários variam mais entre quem tem mais escolaridade. Nenhum dos três grupos tem *outliers*.
 
-No gráfico de barras (4a), o 2o Grau é o maior grupo, com 18 funcionários, seguido do 1o Grau (12) e do Superior, com só 6.
+## Diferença entre gráfico de barras e histograma
 
-No gráfico de setores (4b), como são só duas categorias, fica fácil de ler: a divisão é quase meio a meio, com os casados (55,56%) um pouco na frente dos solteiros (44,44%).
+O gráfico de barras é usado para variáveis qualitativas, como o Grau de instrução da letra a). Cada barra é uma categoria separada, por isso existe espaço entre as barras, e a largura delas não tem significado.
 
-No histograma (4c), a barra mais alta é a da classe $8 \vdash 12$ (12 funcionários) e depois as barras vão diminuindo até a última classe, $20 \vdash 24$, com só 1 funcionário. Ou seja, a maioria ganha menos e poucos ganham mais.
-
-No boxplot de salário (4d), a mediana fica perto de 10 salários mínimos e os 50% do meio dos salários ficam entre uns 7,5 e 14. A haste de cima é maior que a de baixo, o que combina com o histograma, e não aparece nenhuma bolinha fora das hastes, ou seja, não há *outliers*.
-
-Nos boxplots comparativos (4e), os salários sobem conforme aumenta o grau de instrução. A mediana do Superior fica acima até do 3o quartil do 2o Grau, e o menor salário do Superior (10,53) já passa do 3o quartil do 1o Grau (cerca de 9,4).
-
-Sobre a diferença entre gráfico de barras e histograma: o gráfico de barras é usado para variáveis qualitativas, onde cada barra é uma categoria separada, por isso as barras ficam com espaço entre elas. Já o histograma é usado para variáveis quantitativas contínuas divididas em classes: o eixo horizontal é uma escala contínua e as barras ficam coladas umas nas outras, porque uma classe começa onde a outra termina.
+O histograma é usado para variáveis quantitativas contínuas divididas em classes, como o Salário da letra c). O eixo horizontal é uma escala de números, cada barra ocupa a largura da sua classe e as barras ficam coladas umas nas outras, porque uma classe começa exatamente onde a outra termina.
 
 ---
