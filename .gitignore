@@ -16,3 +16,6 @@
 *.toc
 *.out
 *_files/
+
+# Pasta de entrega (gerada localmente)
+entrega/
