@@ -492,7 +492,7 @@ round(media_ponderada_classes, 4)  # média ponderada pelas classes
 round(diferenca_medias, 4)  # diferença (agrupada - original)
 ```
 
-As duas médias ficaram bem parecidas (11,2222 contra 11,1222), com uma diferença de só 0,10 salário mínimo (menos de 1%). Isso acontece porque, na tabela agrupada, cada salário é trocado pelo ponto médio da sua classe, então a média fica só aproximada. Por exemplo, na classe $8 \vdash 12$ o ponto médio é 10, mas vários funcionários ganham menos (entre 8,12 e 9,80), e isso puxa a média agrupada um pouco para cima. Já nas classes $4 \vdash 8$ e $20 \vdash 24$ acontece o contrário: o ponto médio é menor que o salário real dos funcionários, o que puxa a média para baixo. No total, essas diferenças quase se compensam.
+As duas médias ficaram bem parecidas (11,2222 contra 11,1222), com uma diferença de só 0,10 salário mínimo (menos de 1%). Isso acontece porque, na tabela agrupada, cada salário é trocado pelo ponto médio da sua classe, então a média fica só aproximada. Em algumas classes o ponto médio é maior que a média dos salários da classe e isso puxa a média agrupada para cima. Por exemplo, na classe $8 \vdash 12$ o ponto médio é 10, mas a média dos salários dela é 9,69. O mesmo acontece nas classes $12 \vdash 16$ e $16 \vdash 20$. Já nas classes $4 \vdash 8$ (ponto médio 6 e média 6,17) e $20 \vdash 24$ (ponto médio 22 e salário de 23,30) o ponto médio é menor, o que puxa para baixo. No total, os efeitos para cima ficam um pouco maiores, e por isso a média agrupada é um pouco maior que a original.
 
 ## f) Discuta se a média representa adequadamente o salário típico, considerando também a mediana.
 
