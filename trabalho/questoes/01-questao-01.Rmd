@@ -46,7 +46,7 @@ colnames(dados) <- c(
   "Regiao"
 )
 
-# Numero do funcionario tratado apenas como identificador
+# Número do funcionário tratado apenas como identificador
 dados$Funcionario <- as.character(dados$Funcionario)
 
 # Exibindo as seis primeiras observações
@@ -93,7 +93,7 @@ dados$Regiao <- factor(
   labels = c("Capital", "Interior", "Outra")
 )
 
-# Conferindo a estrutura depois das conversoes
+# Conferindo a estrutura depois das conversões
 str(dados)
 ```
 
@@ -115,7 +115,7 @@ Para conferir, mostramos com o `head()` só o identificador e as colunas de idad
 ```{r}
 dados$Idade_Completa <- dados$Idade_Anos + (dados$Idade_Meses / 12)
 
-# Visualizando as seis primeiras observacoes das colunas de idade
+# Visualizando as seis primeiras observações das colunas de idade
 head(dados[, c("Funcionario", "Idade_Anos", "Idade_Meses", "Idade_Completa")])
 ```
 
