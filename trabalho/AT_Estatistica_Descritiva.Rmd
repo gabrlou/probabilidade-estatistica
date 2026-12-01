@@ -343,7 +343,7 @@ O 2o Grau é o grupo com mais funcionários (18), depois vem o 1o Grau (12) e po
 
 ## b) Gráfico de setores para Estado civil.
 
-Para o gráfico de setores usamos o `pie()` com a tabela de estado civil da Questão 2. No `labels` escrevemos o nome de cada fatia com a porcentagem que achamos na letra b) da Questão 2:
+Para o gráfico de setores usamos o `pie()` com a tabela de estado civil da letra a) da Questão 2. No `labels` escrevemos o nome de cada fatia com a porcentagem que achamos na letra b) da Questão 2:
 
 ```{r}
 # Nome de cada fatia com a frequência relativa (FR, em %)
@@ -361,12 +361,12 @@ A divisão ficou quase meio a meio, com um pouco mais de casados (55,56%) do que
 
 ## c) Histograma de Salário com as classes da Questão 3.
 
-Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo `right = FALSE` que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
+Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da letra b) da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo `right = FALSE` que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
 
 ```{r}
 hist(
   dados$Salario,
-  breaks = limites,  # limites das classes da Questão 3
+  breaks = limites,  # limites das classes (letra b) da Questão 3)
   right = FALSE,
   main = "Histograma de Salários dos Funcionários",
   xlab = "Salário (em salários mínimos)",
@@ -378,7 +378,7 @@ hist(
 axis(1, at = limites)
 ```
 
-As barras têm as mesmas frequências da tabela da Questão 3 (10, 12, 8, 5 e 1). A barra mais alta é a da classe $8 \vdash 12$ e depois elas vão diminuindo até a classe $20 \vdash 24$, que tem só 1 funcionário. Ou seja, a maioria ganha menos e poucos ganham salários altos.
+As barras têm as mesmas frequências da tabela da letra c) da Questão 3 (10, 12, 8, 5 e 1). A barra mais alta é a da classe $8 \vdash 12$ e depois elas vão diminuindo até a classe $20 \vdash 24$, que tem só 1 funcionário. Ou seja, a maioria ganha menos e poucos ganham salários altos.
 
 ## d) Boxplot de Salário.
 
@@ -478,7 +478,7 @@ media_ponderada_classes <- weighted.mean(pontos_medios, frequencia_salario)
 media_ponderada_classes  # média ponderada pelas classes
 ```
 
-A média ponderada calculada pela tabela agrupada é 11,2222 salários mínimos ($\frac{404}{36} \approx 11,22$).
+A média ponderada calculada pela tabela agrupada é 11,2222 salários mínimos ($\frac{404}{36} \approx 11{,}22$).
 
 ## e) Compare a média ponderada agrupada com a média dos dados originais e explique possíveis diferenças.
 
@@ -512,53 +512,57 @@ A média (11,1222) é puxada para cima pelos salários mais altos, como 18,75, 1
 
 ## a) Para Salário, calcule amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação.
 
-```{r}
-amplitude <- max(dados$Salario) - min(dados$Salario) # amplitude
-variancia <- var(dados$Salario) # variância amostral (s²)
-desvio_padrao  <- sd(dados$Salario) # desvio-padrão amostral (s)
-coeficiente_variacao  <- (desvio_padrao / mean(dados$Salario)) * 100 # coeficiente de variação (CV, em %)
+A amplitude é a diferença entre o maior e o menor salário, com `max()` e `min()`. Usamos o `var()` para a variância amostral e o `sd()` para o desvio-padrão amostral. O coeficiente de variação é o desvio-padrão dividido pela média, vezes 100. O `round()` arredonda os resultados:
 
-round(amplitude, 4)
-round(variancia, 4)
-round(desvio_padrao, 4)
-round(coeficiente_variacao, 2)
+```{r}
+amplitude <- max(dados$Salario) - min(dados$Salario)
+variancia <- var(dados$Salario)
+desvio_padrao <- sd(dados$Salario)
+coeficiente_variacao <- (desvio_padrao / mean(dados$Salario)) * 100
+
+round(amplitude, 4)  # amplitude
+round(variancia, 4)  # variância amostral (s²)
+round(desvio_padrao, 4)  # desvio-padrão amostral (s)
+round(coeficiente_variacao, 2)  # coeficiente de variação (CV, em %)
 ```
 
 A amplitude foi de 19,30 salários mínimos. A variância amostral foi de 21,0448. O desvio-padrão amostral foi de 4,5875 salários mínimos. O coeficiente de variação foi de 41,25%.
 
 ## b) Calcule o intervalo interquartílico ($IQR$).
 
+O $IQR$ é a diferença entre o terceiro e o primeiro quartil. Usamos o `quantile()` com 0.25 e 0.75, como na letra b) da Questão 5, e o `as.numeric()` só para tirar o nome (`25%`, `75%`) do resultado:
+
 $$IQR = Q_3 - Q_1$$
 
 ```{r}
-q1  <- quantile(dados$Salario, 0.25) # primeiro quartil (Q1)
-q3  <- quantile(dados$Salario, 0.75) # terceiro quartil (Q3)
-iqr <- q3 - q1 # intervalo interquartílico (IQR)
+q1 <- as.numeric(quantile(dados$Salario, 0.25))
+q3 <- as.numeric(quantile(dados$Salario, 0.75))
+iqr <- q3 - q1
 
-q1
-q3
-iqr
+q1  # primeiro quartil (Q1)
+q3  # terceiro quartil (Q3)
+iqr  # intervalo interquartílico (IQR)
 ```
 
-O $Q_1$ foi 7,5525 e o $Q_3$ foi 14,0600. O $IQR$ foi 6,5075 salários mínimos. Esse valor mostra a distância entre $Q_1$ e $Q_3$, ou seja, a faixa onde ficam os 50% salários do meio.
+O $Q_1$ foi 7,5525 e o $Q_3$ foi 14,0600. O $IQR$ foi 6,5075 salários mínimos. Esse valor mostra a distância entre $Q_1$ e $Q_3$, ou seja, a faixa onde ficam os 50% dos salários do meio.
 
-## c) Identifique possíveis *outliers* pelo critério de $1,5 \times IQR$.
+## c) Identifique possíveis *outliers* pelo critério de $1{,}5 \times IQR$.
 
-Pela regra de $1,5 \times IQR$, um valor é considerado *outlier* se ficar abaixo de $Q_1 - 1,5 \times IQR$ ou acima de $Q_3 + 1,5 \times IQR$.
+Pela regra de $1{,}5 \times IQR$, um valor é considerado *outlier* se ficar abaixo de $Q_1 - 1{,}5 \times IQR$ ou acima de $Q_3 + 1{,}5 \times IQR$. Para achar os funcionários fora dos limites, filtramos as linhas do `dados` com salário abaixo do limite inferior ou (`|`) acima do superior, como nos filtros da aula, e contamos com o `nrow()`:
 
 ```{r}
-limite_inferior <- q1 - 1.5 * iqr # limite inferior
-limite_superior <- q3 + 1.5 * iqr # limite superior
+limite_inferior <- q1 - 1.5 * iqr
+limite_superior <- q3 + 1.5 * iqr
 
-limite_inferior
-limite_superior
+limite_inferior  # limite inferior
+limite_superior  # limite superior
 
-# funcionários com salário fora dos limites
+# Funcionários com salário fora dos limites
 outliers <- dados[dados$Salario < limite_inferior | dados$Salario > limite_superior, ]
-nrow(outliers) # quantidade de outliers
+nrow(outliers)  # quantidade de outliers
 ```
 
-O limite inferior foi -2,20875 e o limite superior foi 23,82125. Como os salários vão de 4,00 a 23,30, nenhum valor ficou fora desses limites. Então não existe nenhum *outlier* por esse critério. O maior salário (23,30) fica perto do limite superior, mas ainda está dentro.
+O limite inferior foi -2,20875 e o limite superior foi 23,82125. Como os salários vão de 4,00 a 23,30, nenhum valor ficou fora desses limites. Então não existe nenhum *outlier* por esse critério.
 
 ## d) Compare com o boxplot da Questão 4.
 
@@ -568,11 +572,14 @@ boxplot(dados$Salario,
         ylab = "Salário (salários mínimos)")
 ```
 
-O resultado combina com o boxplot da Questão 4d. No boxplot, as hastes vão até os valores que ainda estão dentro dos limites de $1,5 \times IQR$. Como não apareceu nenhum salário fora desses limites, o gráfico não mostra pontos separados e as hastes vão até 4,00 e 23,30.
+O resultado combina com o boxplot da letra d) da Questão 4. No boxplot, as hastes vão até os valores que ainda estão dentro dos limites de $1{,}5 \times IQR$. Como não apareceu nenhum salário fora desses limites, o gráfico não mostra pontos separados e as hastes vão até 4,00 e 23,30.
 
 ## e) Interprete a variabilidade salarial.
 
-Os salários variam bastante. O desvio-padrão foi de 4,59 salários mínimos, e o coeficiente de variação foi de 41,25%. Isso quer dizer que o desvio-padrão é um pouco mais de um terço da média (11,12). A amplitude também é grande: o maior salário (23,30) é quase 6 vezes o menor (4,00). Esses resultados mostram que os salários da empresa não são próximos uns dos outros.
+O desvio-padrão foi de 4,59 salários mínimos, e o coeficiente de variação foi de 41,25%. Isso quer dizer que o desvio-padrão é um pouco mais de um terço da média (11,12). A amplitude também é grande, pois o maior salário (23,30) é quase 6 vezes o menor (4,00), por isso, esses resultados mostram que os salários da empresa não são próximos uns dos outros, variando bastante entre si. 
+
+---
+
 # Questão 7
 
 ## a) e b) Calcule o escore $Z$ de cada salário, usando média e desvio-padrão amostral. Acrescente uma coluna com os escores ao `data.frame`.
@@ -600,7 +607,7 @@ maior_z
 menor_z
 ```
 
-O maior $Z$ é do funcionário 36 (casado, Ensino Superior, salário de 23,30 salários mínimos), com $Z = 2,6546$, ou seja, 2,65 desvios-padrão acima da média. O menor $Z$ é do funcionário 1 (solteiro, 1o Grau, salário de 4,00 salários mínimos), com $Z = -1,5525$, ou seja, 1,55 desvio-padrão abaixo da média.
+O maior $Z$ é do funcionário 36 (casado, Ensino Superior, salário de 23,30 salários mínimos), com $Z = 2{,}6546$, ou seja, 2,65 desvios-padrão acima da média. O menor $Z$ é do funcionário 1 (solteiro, 1o Grau, salário de 4,00 salários mínimos), com $Z = -1{,}5525$, ou seja, 1,55 desvio-padrão abaixo da média.
 
 ## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
@@ -623,7 +630,7 @@ Os valores positivos ($Z > 0$) são dos funcionários que ganham acima da média
 
 Os valores negativos ($Z < 0$) são dos funcionários que ganham abaixo da média, o que acontece com 21 funcionários.
 
-O valor nulo ($Z = 0$) seria de quem ganha exatamente a média (11,1222). Nos nossos dados ninguém tem $Z$ igual a zero, e o funcionário que chega mais perto é o 21, com salário de 11,06 e $Z = -0,0136$.
+O valor nulo ($Z = 0$) seria de quem ganha exatamente a média (11,1222). Nos nossos dados ninguém tem $Z$ igual a zero, e o funcionário que chega mais perto é o 21, com salário de 11,06 e $Z = -0{,}0136$.
 
 ---
 
@@ -631,11 +638,13 @@ O valor nulo ($Z = 0$) seria de quem ganha exatamente a média (11,1222). Nos no
 
 ## a) Calcule média, mediana e desvio-padrão amostral dos salários por grau de instrução.
 
+Primeiro separamos os salários de cada grau de instrução, filtrando a coluna `Salario` com uma condição (`==`), como nos filtros da aula. Depois usamos o `mean()`, o `median()` e o `sd()` em cada grupo:
+
 ```{r}
 # separando os salários por grau de instrução
 salario_1grau <- dados$Salario[dados$Grau_Instrucao == "1o Grau"]
 salario_2grau <- dados$Salario[dados$Grau_Instrucao == "2o Grau"]
-salario_superior   <- dados$Salario[dados$Grau_Instrucao == "Superior"]
+salario_superior <- dados$Salario[dados$Grau_Instrucao == "Superior"]
 
 # média (x barra)
 mean(salario_1grau)
@@ -653,18 +662,24 @@ sd(salario_2grau)
 sd(salario_superior)
 ```
 
-As médias foram 7,8367 (1o Grau), 11,5283 (2o Grau) e 16,4750 (Superior). As medianas foram 7,115 (1o Grau), 10,165 (2o Grau) e 16,740 (Superior). Os desvios-padrão amostrais foram 2,9563 (1o Grau), 3,7151 (2o Grau) e 4,5028 (Superior).
+As médias foram 7,8367 (1o Grau), 11,5283 (2o Grau) e 16,4750 (Superior). As medianas foram 7,125 (1o Grau), 10,910 (2o Grau) e 16,740 (Superior). Os desvios-padrão amostrais foram 2,9565 (1o Grau), 3,7151 (2o Grau) e 4,5024 (Superior).
 
 ## b) Organize os resultados em tabela comparativa.
+
+Montamos a tabela com o `data.frame()`. O `length()` conta quantos funcionários há em cada grupo e o `round()` arredonda os valores em 2 casas decimais:
 
 ```{r}
 # tabela comparativa por grau de instrução
 tabela_comparativa <- data.frame(
   Grau_Instrucao = c("1o Grau", "2o Grau", "Superior"),
-  Quantidade = c(length(salario_1grau), length(salario_2grau), length(salario_superior)), # n
-  Media = round(c(mean(salario_1grau), mean(salario_2grau), mean(salario_superior)), 2), # media
-  Mediana = round(c(median(salario_1grau), median(salario_2grau), median(salario_superior)), 2), # Md
-  Desvio_Padrao = round(c(sd(salario_1grau), sd(salario_2grau), sd(salario_superior)), 2) # s
+  Quantidade = c(length(salario_1grau), length(salario_2grau),
+                 length(salario_superior)),  # n
+  Media = round(c(mean(salario_1grau), mean(salario_2grau),
+                  mean(salario_superior)), 2),  # média
+  Mediana = round(c(median(salario_1grau), median(salario_2grau),
+                    median(salario_superior)), 2),  # Md
+  Desvio_Padrao = round(c(sd(salario_1grau), sd(salario_2grau),
+                          sd(salario_superior)), 2)  # s
 )
 
 tabela_comparativa
@@ -673,6 +688,8 @@ tabela_comparativa
 A tabela mostra a quantidade de funcionários, a média, a mediana e o desvio-padrão amostral de cada grupo.
 
 ## c) Identifique o grupo com maior média e aquele com maior dispersão absoluta.
+
+Para achar os grupos, usamos o `max()` e filtramos as linhas da tabela em que a média (ou o desvio-padrão) é igual ao maior valor:
 
 ```{r}
 # maior média
@@ -687,13 +704,13 @@ O grupo com maior média é o Superior, com 16,48 salários mínimos. Esse grupo
 ## d) Compare as medidas e os boxplots da Questão 4.
 
 ```{r}
-boxplot(Salario ~ Grau_Instrucao, data = dados,
+boxplot(dados$Salario ~ dados$Grau_Instrucao,
         main = "Salário por Grau de Instrução",
         xlab = "Grau de Instrução",
         ylab = "Salário (salários mínimos)")
 ```
 
-Os valores da tabela aparecem também nos boxplots da Questão 4e. A mediana sobe de um grupo para outro: 7,12 no 1o Grau, 10,91 no 2o Grau e 16,74 no Superior. As caixas também ficam mais altas conforme o grau de instrução aumenta. No 1o Grau e no 2o Grau, a média fica um pouco acima da mediana (7,84 contra 7,12 e 11,53 contra 10,91), o que combina com a parte de cima do boxplot mais esticada nesses grupos. No Superior, a mediana (16,74) fica um pouco acima da média (16,48). A dispersão também cresce do 1o Grau até o Superior, e isso aparece nas caixas e nas hastes maiores. Não aparecem pontos fora das hastes, então não há *outliers* nesses grupos.
+Os valores da tabela aparecem também nos boxplots da letra e) da Questão 4. A mediana sobe de um grupo para outro: 7,12 no 1o Grau, 10,91 no 2o Grau e 16,74 no Superior. As caixas também ficam mais altas conforme o grau de instrução aumenta. No 1o Grau e no 2o Grau, a média fica um pouco acima da mediana (7,84 contra 7,12 e 11,53 contra 10,91), o que combina com a parte de cima do boxplot mais esticada nesses grupos. No Superior, a mediana (16,74) fica um pouco acima da média (16,48). O desvio-padrão também cresce do 1o Grau até o Superior (2,96, 3,72 e 4,50). No boxplot, a caixa do 1o Grau é a menor, e as caixas do 2o Grau e do Superior têm tamanho parecido. Não aparecem pontos fora das hastes, então não há *outliers* nesses grupos.
 
 ## e) Escreva conclusão de 10 a 15 linhas sobre resultados e implicações possíveis para a gestão de pessoas, sem inferir causalidade a partir das comparações descritivas.
 

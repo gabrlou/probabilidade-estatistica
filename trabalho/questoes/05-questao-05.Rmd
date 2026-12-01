@@ -57,7 +57,7 @@ media_ponderada_classes <- weighted.mean(pontos_medios, frequencia_salario)
 media_ponderada_classes  # média ponderada pelas classes
 ```
 
-A média ponderada calculada pela tabela agrupada é 11,2222 salários mínimos ($\frac{404}{36} \approx 11,22$).
+A média ponderada calculada pela tabela agrupada é 11,2222 salários mínimos ($\frac{404}{36} \approx 11{,}22$).
 
 ## e) Compare a média ponderada agrupada com a média dos dados originais e explique possíveis diferenças.
 

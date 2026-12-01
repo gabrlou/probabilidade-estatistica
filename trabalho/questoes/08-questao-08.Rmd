@@ -2,11 +2,13 @@
 
 ## a) Calcule média, mediana e desvio-padrão amostral dos salários por grau de instrução.
 
+Primeiro separamos os salários de cada grau de instrução, filtrando a coluna `Salario` com uma condição (`==`), como nos filtros da aula. Depois usamos o `mean()`, o `median()` e o `sd()` em cada grupo:
+
 ```{r}
 # separando os salários por grau de instrução
 salario_1grau <- dados$Salario[dados$Grau_Instrucao == "1o Grau"]
 salario_2grau <- dados$Salario[dados$Grau_Instrucao == "2o Grau"]
-salario_superior   <- dados$Salario[dados$Grau_Instrucao == "Superior"]
+salario_superior <- dados$Salario[dados$Grau_Instrucao == "Superior"]
 
 # média (x barra)
 mean(salario_1grau)
@@ -24,18 +26,24 @@ sd(salario_2grau)
 sd(salario_superior)
 ```
 
-As médias foram 7,8367 (1o Grau), 11,5283 (2o Grau) e 16,4750 (Superior). As medianas foram 7,115 (1o Grau), 10,165 (2o Grau) e 16,740 (Superior). Os desvios-padrão amostrais foram 2,9563 (1o Grau), 3,7151 (2o Grau) e 4,5028 (Superior).
+As médias foram 7,8367 (1o Grau), 11,5283 (2o Grau) e 16,4750 (Superior). As medianas foram 7,125 (1o Grau), 10,910 (2o Grau) e 16,740 (Superior). Os desvios-padrão amostrais foram 2,9565 (1o Grau), 3,7151 (2o Grau) e 4,5024 (Superior).
 
 ## b) Organize os resultados em tabela comparativa.
+
+Montamos a tabela com o `data.frame()`. O `length()` conta quantos funcionários há em cada grupo e o `round()` arredonda os valores em 2 casas decimais:
 
 ```{r}
 # tabela comparativa por grau de instrução
 tabela_comparativa <- data.frame(
   Grau_Instrucao = c("1o Grau", "2o Grau", "Superior"),
-  Quantidade = c(length(salario_1grau), length(salario_2grau), length(salario_superior)), # n
-  Media = round(c(mean(salario_1grau), mean(salario_2grau), mean(salario_superior)), 2), # media
-  Mediana = round(c(median(salario_1grau), median(salario_2grau), median(salario_superior)), 2), # Md
-  Desvio_Padrao = round(c(sd(salario_1grau), sd(salario_2grau), sd(salario_superior)), 2) # s
+  Quantidade = c(length(salario_1grau), length(salario_2grau),
+                 length(salario_superior)),  # n
+  Media = round(c(mean(salario_1grau), mean(salario_2grau),
+                  mean(salario_superior)), 2),  # média
+  Mediana = round(c(median(salario_1grau), median(salario_2grau),
+                    median(salario_superior)), 2),  # Md
+  Desvio_Padrao = round(c(sd(salario_1grau), sd(salario_2grau),
+                          sd(salario_superior)), 2)  # s
 )
 
 tabela_comparativa
@@ -44,6 +52,8 @@ tabela_comparativa
 A tabela mostra a quantidade de funcionários, a média, a mediana e o desvio-padrão amostral de cada grupo.
 
 ## c) Identifique o grupo com maior média e aquele com maior dispersão absoluta.
+
+Para achar os grupos, usamos o `max()` e filtramos as linhas da tabela em que a média (ou o desvio-padrão) é igual ao maior valor:
 
 ```{r}
 # maior média
@@ -58,13 +68,13 @@ O grupo com maior média é o Superior, com 16,48 salários mínimos. Esse grupo
 ## d) Compare as medidas e os boxplots da Questão 4.
 
 ```{r}
-boxplot(Salario ~ Grau_Instrucao, data = dados,
+boxplot(dados$Salario ~ dados$Grau_Instrucao,
         main = "Salário por Grau de Instrução",
         xlab = "Grau de Instrução",
         ylab = "Salário (salários mínimos)")
 ```
 
-Os valores da tabela aparecem também nos boxplots da Questão 4e. A mediana sobe de um grupo para outro: 7,12 no 1o Grau, 10,91 no 2o Grau e 16,74 no Superior. As caixas também ficam mais altas conforme o grau de instrução aumenta. No 1o Grau e no 2o Grau, a média fica um pouco acima da mediana (7,84 contra 7,12 e 11,53 contra 10,91), o que combina com a parte de cima do boxplot mais esticada nesses grupos. No Superior, a mediana (16,74) fica um pouco acima da média (16,48). A dispersão também cresce do 1o Grau até o Superior, e isso aparece nas caixas e nas hastes maiores. Não aparecem pontos fora das hastes, então não há *outliers* nesses grupos.
+Os valores da tabela aparecem também nos boxplots da letra e) da Questão 4. A mediana sobe de um grupo para outro: 7,12 no 1o Grau, 10,91 no 2o Grau e 16,74 no Superior. As caixas também ficam mais altas conforme o grau de instrução aumenta. No 1o Grau e no 2o Grau, a média fica um pouco acima da mediana (7,84 contra 7,12 e 11,53 contra 10,91), o que combina com a parte de cima do boxplot mais esticada nesses grupos. No Superior, a mediana (16,74) fica um pouco acima da média (16,48). O desvio-padrão também cresce do 1o Grau até o Superior (2,96, 3,72 e 4,50). No boxplot, a caixa do 1o Grau é a menor, e as caixas do 2o Grau e do Superior têm tamanho parecido. Não aparecem pontos fora das hastes, então não há *outliers* nesses grupos.
 
 ## e) Escreva conclusão de 10 a 15 linhas sobre resultados e implicações possíveis para a gestão de pessoas, sem inferir causalidade a partir das comparações descritivas.
 

@@ -25,7 +25,7 @@ maior_z
 menor_z
 ```
 
-O maior $Z$ é do funcionário 36 (casado, Ensino Superior, salário de 23,30 salários mínimos), com $Z = 2,6546$, ou seja, 2,65 desvios-padrão acima da média. O menor $Z$ é do funcionário 1 (solteiro, 1o Grau, salário de 4,00 salários mínimos), com $Z = -1,5525$, ou seja, 1,55 desvio-padrão abaixo da média.
+O maior $Z$ é do funcionário 36 (casado, Ensino Superior, salário de 23,30 salários mínimos), com $Z = 2{,}6546$, ou seja, 2,65 desvios-padrão acima da média. O menor $Z$ é do funcionário 1 (solteiro, 1o Grau, salário de 4,00 salários mínimos), com $Z = -1{,}5525$, ou seja, 1,55 desvio-padrão abaixo da média.
 
 ## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
@@ -48,6 +48,6 @@ Os valores positivos ($Z > 0$) são dos funcionários que ganham acima da média
 
 Os valores negativos ($Z < 0$) são dos funcionários que ganham abaixo da média, o que acontece com 21 funcionários.
 
-O valor nulo ($Z = 0$) seria de quem ganha exatamente a média (11,1222). Nos nossos dados ninguém tem $Z$ igual a zero, e o funcionário que chega mais perto é o 21, com salário de 11,06 e $Z = -0,0136$.
+O valor nulo ($Z = 0$) seria de quem ganha exatamente a média (11,1222). Nos nossos dados ninguém tem $Z$ igual a zero, e o funcionário que chega mais perto é o 21, com salário de 11,06 e $Z = -0{,}0136$.
 
 ---

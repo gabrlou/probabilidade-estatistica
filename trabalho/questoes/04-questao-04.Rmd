@@ -19,7 +19,7 @@ O 2o Grau é o grupo com mais funcionários (18), depois vem o 1o Grau (12) e po
 
 ## b) Gráfico de setores para Estado civil.
 
-Para o gráfico de setores usamos o `pie()` com a tabela de estado civil da Questão 2. No `labels` escrevemos o nome de cada fatia com a porcentagem que achamos na letra b) da Questão 2:
+Para o gráfico de setores usamos o `pie()` com a tabela de estado civil da letra a) da Questão 2. No `labels` escrevemos o nome de cada fatia com a porcentagem que achamos na letra b) da Questão 2:
 
 ```{r}
 # Nome de cada fatia com a frequência relativa (FR, em %)
@@ -37,12 +37,12 @@ A divisão ficou quase meio a meio, com um pouco mais de casados (55,56%) do que
 
 ## c) Histograma de Salário com as classes da Questão 3.
 
-Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo `right = FALSE` que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
+Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da letra b) da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo `right = FALSE` que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
 
 ```{r}
 hist(
   dados$Salario,
-  breaks = limites,  # limites das classes da Questão 3
+  breaks = limites,  # limites das classes (letra b) da Questão 3)
   right = FALSE,
   main = "Histograma de Salários dos Funcionários",
   xlab = "Salário (em salários mínimos)",
@@ -54,7 +54,7 @@ hist(
 axis(1, at = limites)
 ```
 
-As barras têm as mesmas frequências da tabela da Questão 3 (10, 12, 8, 5 e 1). A barra mais alta é a da classe $8 \vdash 12$ e depois elas vão diminuindo até a classe $20 \vdash 24$, que tem só 1 funcionário. Ou seja, a maioria ganha menos e poucos ganham salários altos.
+As barras têm as mesmas frequências da tabela da letra c) da Questão 3 (10, 12, 8, 5 e 1). A barra mais alta é a da classe $8 \vdash 12$ e depois elas vão diminuindo até a classe $20 \vdash 24$, que tem só 1 funcionário. Ou seja, a maioria ganha menos e poucos ganham salários altos.
 
 ## d) Boxplot de Salário.
 
