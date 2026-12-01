@@ -20,11 +20,11 @@ escore_z <- (dados$Salario - media_salario) / desvio_padrao
 round(escore_z, 4)
 ```
 
-A média foi de 11,1222 e o desvio-padrão amostral foi de 4,5875 salários mínimos, os mesmos valores da letra a) da Questão 5 e da letra a) da Questão 6. O `sd()` já calcula o desvio-padrão amostral, porque divide por $n - 1$, como na fórmula da aula 02. Cada um dos 36 valores mostra a distância do salário até a média, medida em desvios-padrão. Por exemplo, o primeiro funcionário tem $Z = -1{,}5525$, ou seja, ganha 1,55 desvio-padrão abaixo da média, e o último tem $Z = 2{,}6546$, ou seja, ganha 2,65 desvios-padrão acima dela.
+A média foi de 11,1222 e o desvio-padrão amostral foi de 4,5875 salários mínimos, os mesmos valores da letra a) da Questão 5 e da letra a) da Questão 6. O `sd()` já calcula o desvio-padrão amostral, porque divide por $n - 1$, como na fórmula vista em sala. Cada um dos 36 valores mostra a distância do salário até a média, medida em desvios-padrão. Por exemplo, o primeiro funcionário tem $Z = -1{,}5525$, ou seja, ganha 1,55 desvio-padrão abaixo da média, e o último tem $Z = 2{,}6546$, ou seja, ganha 2,65 desvios-padrão acima dela.
 
 ## b) Acrescente uma coluna com os escores ao `data.frame`.
 
-Criamos a coluna `Z_Salario` com `dados$Z_Salario <- ...`, do mesmo jeito que a aula 02 criou a coluna `Porcentagem` em `dadosR`. Depois usamos o `dim()` para ver que a tabela ganhou uma coluna e o `head()`, com `dados[, c(...)]` como na letra e) da Questão 1, para mostrar só as colunas que interessam:
+Criamos a coluna `Z_Salario` com `dados$Z_Salario <- ...`, do mesmo jeito que criamos uma coluna nova em um `data.frame` nas aulas. Depois usamos o `dim()` para ver que a tabela ganhou uma coluna e o `head()`, com `dados[, c(...)]` como na letra e) da Questão 1, para mostrar só as colunas que interessam:
 
 ```{r}
 dados$Z_Salario <- escore_z  # nova coluna com o escore Z
@@ -54,30 +54,21 @@ O maior $Z$ é do funcionário 36 (casado, Superior, salário de 23,30 salários
 
 ## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
-Filtramos as linhas com `Z_Salario > 1` e com `Z_Salario < -1` e contamos com o `nrow()`. O restante fica entre $-1$ e $1$, e para isso tiramos as duas contagens do total de funcionários, que também sai do `nrow()`. Também calculamos quais salários dão $Z = 1$ e $Z = -1$ (a média mais ou menos um desvio-padrão) e mostramos os funcionários de cada grupo:
+Filtramos as linhas com `Z_Salario > 1` e com `Z_Salario < -1` e contamos com o `nrow()`:
 
 ```{r}
 n_z_maior_1 <- nrow(dados[dados$Z_Salario > 1, ])  # Z > 1
 n_z_menor_menos1 <- nrow(dados[dados$Z_Salario < -1, ])  # Z < -1
-n_z_entre <- nrow(dados) - n_z_maior_1 - n_z_menor_menos1  # entre -1 e 1
 
 n_z_maior_1
 n_z_menor_menos1
-n_z_entre
-round(100 * n_z_entre / nrow(dados), 2)  # entre -1 e 1, em %
-
-round(media_salario + desvio_padrao, 2)  # salário com Z = 1 (x barra + s)
-round(media_salario - desvio_padrao, 2)  # salário com Z = -1 (x barra - s)
-
-dados[dados$Z_Salario > 1, colunas]  # funcionários com Z > 1
-dados[dados$Z_Salario < -1, colunas]  # funcionários com Z < -1
 ```
 
-Temos 7 funcionários com $Z > 1$ (do 30 ao 36), que são os que ganham acima de 15,71 salários mínimos. Do outro lado, 5 funcionários têm $Z < -1$ (do 1 ao 5), com salários abaixo de 6,53. Os outros 24 funcionários (66,67%) ficam entre $-1$ e $1$, ou seja, a menos de 1 desvio-padrão da média. Então a maior parte dos salários fica perto da média, e há mais funcionários bem acima dela (7) do que bem abaixo (5).
+Temos 7 funcionários com $Z > 1$, ou seja, que ganham mais de 1 desvio-padrão acima da média, e 5 funcionários com $Z < -1$, que ganham mais de 1 desvio-padrão abaixo dela. Os outros 24 funcionários ficam a menos de 1 desvio-padrão da média, então a maior parte dos salários fica perto da média.
 
 ## e) Interprete os valores positivos, negativos e nulos.
 
-Contamos os escores maiores, menores e iguais a zero com `nrow()` e filtros com `>`, `<` e `==`. Como ninguém tem $Z$ exatamente igual a zero, filtramos com `&` os funcionários com $Z$ entre $-0{,}1$ e $0{,}1$, para ver quem chega mais perto da média:
+Contamos os escores maiores, menores e iguais a zero com `nrow()` e filtros com `>`, `<` e `==`:
 
 ```{r}
 n_z_positivo <- nrow(dados[dados$Z_Salario > 0, ])  # Z > 0
@@ -87,18 +78,14 @@ n_z_nulo <- nrow(dados[dados$Z_Salario == 0, ])  # Z = 0
 n_z_positivo
 n_z_negativo
 n_z_nulo
-round(100 * n_z_negativo / nrow(dados), 2)  # Z < 0, em %
-
-# Funcionários com Z entre -0.1 e 0.1 (mais perto da média)
-dados[dados$Z_Salario > -0.1 & dados$Z_Salario < 0.1, colunas]
 ```
 
 Um $Z$ positivo quer dizer que o funcionário ganha acima da média (11,1222 salários mínimos), e quanto maior o $Z$, mais acima da média está o salário. Ao todo são 15 funcionários com $Z > 0$.
 
-Um $Z$ negativo quer dizer que o funcionário ganha abaixo da média. São 21 funcionários (58,33%), o mesmo resultado da letra f) da Questão 5.
+Um $Z$ negativo quer dizer que o funcionário ganha abaixo da média. São 21 funcionários, o mesmo resultado da letra f) da Questão 5.
 
-Um $Z$ nulo seria de quem ganha exatamente a média. Nos nossos dados ninguém tem $Z$ igual a zero. Quem chega mais perto é o funcionário 21, com salário de 11,06 e $Z = -0{,}0136$, e depois o funcionário 20, com 10,76 e $Z = -0{,}0790$. Os dois ganham um pouco menos que a média.
+Um $Z$ nulo seria de quem ganha exatamente a média. Nos nossos dados ninguém tem $Z$ igual a zero.
 
-Há mais escores negativos (21) do que positivos (15) porque poucos salários altos, como 18,75, 19,40 e 23,30, puxam a média para cima, como vimos na letra f) da Questão 5. Assim, a maioria ganha abaixo da média, e poucos funcionários ganham bem acima dela.
+Há mais escores negativos (21) do que positivos (15) porque poucos salários altos, como 18,75, 19,40 e 23,30, puxam a média para cima. Assim, a maioria ganha abaixo da média, e poucos funcionários ganham bem acima dela.
 
 ---

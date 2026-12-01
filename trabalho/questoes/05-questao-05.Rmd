@@ -83,6 +83,6 @@ abaixo_media  # funcionários abaixo da média
 round(100 * abaixo_media / 36, 2)  # em %
 ```
 
-A média (11,1222) é puxada para cima pelos salários mais altos, como 18,75, 19,40 e 23,30, e fica quase 1 salário mínimo acima da mediana (10,165). O ponto médio entre os extremos (13,65) fica ainda mais longe e serve menos, porque considera apenas o menor e o maior salário. Tanto é que 21 dos 36 funcionários (58,33%) ganham menos que a média. Como a diferença entre média e mediana não é grande, a média não chega a ser um número ruim, mas a mediana (10,165) representa melhor o salário comum da maioria. Por isso, o melhor é olhar a mediana junto com a média, para não passar a impressão de que a maioria ganha mais do que realmente recebe.
+A média (11,1222) é puxada para cima pelos salários mais altos, como 18,75, 19,40 e 23,30, e fica quase 1 salário mínimo acima da mediana (10,165). Tanto é que 21 dos 36 funcionários (58,33%) ganham menos que a média. O ponto médio entre os extremos (13,65) fica ainda mais longe e serve menos, porque considera apenas o menor e o maior salário. Como a diferença entre média e mediana não é grande, a média não chega a ser um número ruim, mas a mediana (10,165) representa melhor o salário comum da maioria. Por isso, o melhor é olhar a mediana junto com a média, para não passar a impressão de que a maioria ganha mais do que realmente recebe.
 
 ---

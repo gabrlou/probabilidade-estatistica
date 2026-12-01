@@ -18,7 +18,7 @@ Como referência, usamos a regra da raiz quadrada: $\sqrt{36} = 6$ classes. Mesm
 
 As classes são ($4 \vdash 8$), ($8 \vdash 12$), ($12 \vdash 16$), ($16 \vdash 20$) e ($20 \vdash 24$). Os intervalos são fechados à esquerda e abertos à direita, ou seja, o valor 8,00, por exemplo, entra na classe ($8 \vdash 12$).
 
-Para agrupar usamos o `cut()`, junto com o `table()`. Essa função não foi vista em sala, mas pesquisamos e vimos o uso dela no material *Tópicos de Estatística utilizando R*. Nela, `breaks` são os limites das classes, `labels` são os nomes e `right = FALSE` deixa o intervalo fechado à esquerda:
+Para agrupar usamos o `cut()`, junto com o `table()`. Essa função não foi vista em sala, mas aparece no material *Tópicos de Estatística utilizando R*. Nela, `breaks` são os limites das classes, `labels` são os nomes e `right = FALSE` deixa o intervalo fechado à esquerda:
 
 ```{r}
 # Limites das classes e os nomes de cada uma

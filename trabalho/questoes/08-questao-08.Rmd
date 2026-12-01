@@ -74,7 +74,7 @@ boxplot(dados$Salario ~ dados$Grau_Instrucao,
         ylab = "Salário (salários mínimos)")
 ```
 
-Os valores da tabela aparecem também nos boxplots da letra e) da Questão 4. A mediana sobe de um grupo para outro: 7,12 no 1o Grau, 10,91 no 2o Grau e 16,74 no Superior. As caixas também ficam mais altas conforme o grau de instrução aumenta. No 1o Grau e no 2o Grau, a média fica um pouco acima da mediana (7,84 contra 7,12 e 11,53 contra 10,91), o que combina com a parte de cima do boxplot mais esticada nesses grupos. No Superior, a mediana (16,74) fica um pouco acima da média (16,48). O desvio-padrão também cresce do 1o Grau até o Superior (2,96, 3,72 e 4,50). No boxplot, a caixa do 1o Grau é a menor, e as caixas do 2o Grau e do Superior têm tamanho parecido. Não aparecem pontos fora das hastes, então não há *outliers* nesses grupos.
+Os valores da tabela aparecem também nos boxplots da letra e) da Questão 4. A mediana sobe de um grupo para outro: 7,12 no 1o Grau, 10,91 no 2o Grau e 16,74 no Superior. As caixas também ficam mais acima no gráfico conforme o grau de instrução aumenta. No 1o Grau e no 2o Grau, a média fica um pouco acima da mediana (7,84 contra 7,12 e 11,53 contra 10,91), o que combina com a parte de cima do boxplot mais esticada nesses grupos. No Superior, a mediana (16,74) fica um pouco acima da média (16,48). O desvio-padrão também cresce do 1o Grau até o Superior (2,96, 3,72 e 4,50). Já no tamanho das caixas, a do 1o Grau é a menor, e as do 2o Grau e do Superior têm tamanho parecido. Não aparecem pontos fora das hastes, então não há *outliers* nesses grupos.
 
 ## e) Escreva conclusão de 10 a 15 linhas sobre resultados e implicações possíveis para a gestão de pessoas, sem inferir causalidade a partir das comparações descritivas.
 
