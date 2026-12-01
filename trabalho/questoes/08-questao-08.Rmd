@@ -4,24 +4,24 @@
 
 ```{r}
 # separando os salários por grau de instrução
-sal_1grau <- dados$Salario[dados$Grau_Instrucao == "1o Grau"]
-sal_2grau <- dados$Salario[dados$Grau_Instrucao == "2o Grau"]
-sal_sup   <- dados$Salario[dados$Grau_Instrucao == "Superior"]
+salario_1grau <- dados$Salario[dados$Grau_Instrucao == "1o Grau"]
+salario_2grau <- dados$Salario[dados$Grau_Instrucao == "2o Grau"]
+salario_superior   <- dados$Salario[dados$Grau_Instrucao == "Superior"]
 
 # média (x barra)
-mean(sal_1grau)
-mean(sal_2grau)
-mean(sal_sup)
+mean(salario_1grau)
+mean(salario_2grau)
+mean(salario_superior)
 
 # mediana (Md)
-median(sal_1grau)
-median(sal_2grau)
-median(sal_sup)
+median(salario_1grau)
+median(salario_2grau)
+median(salario_superior)
 
 # desvio-padrão amostral (s)
-sd(sal_1grau)
-sd(sal_2grau)
-sd(sal_sup)
+sd(salario_1grau)
+sd(salario_2grau)
+sd(salario_superior)
 ```
 
 As médias foram 7,8367 (1o Grau), 11,5283 (2o Grau) e 16,4750 (Superior). As medianas foram 7,115 (1o Grau), 10,165 (2o Grau) e 16,740 (Superior). Os desvios-padrão amostrais foram 2,9563 (1o Grau), 3,7151 (2o Grau) e 4,5028 (Superior).
@@ -32,10 +32,10 @@ As médias foram 7,8367 (1o Grau), 11,5283 (2o Grau) e 16,4750 (Superior). As me
 # tabela comparativa por grau de instrução
 tabela_comparativa <- data.frame(
   Grau_Instrucao = c("1o Grau", "2o Grau", "Superior"),
-  Quantidade = c(length(sal_1grau), length(sal_2grau), length(sal_sup)), # n
-  Media = round(c(mean(sal_1grau), mean(sal_2grau), mean(sal_sup)), 2), # media
-  Mediana = round(c(median(sal_1grau), median(sal_2grau), median(sal_sup)), 2), # Md
-  Desvio_Padrao = round(c(sd(sal_1grau), sd(sal_2grau), sd(sal_sup)), 2) # s
+  Quantidade = c(length(salario_1grau), length(salario_2grau), length(salario_superior)), # n
+  Media = round(c(mean(salario_1grau), mean(salario_2grau), mean(salario_superior)), 2), # media
+  Mediana = round(c(median(salario_1grau), median(salario_2grau), median(salario_superior)), 2), # Md
+  Desvio_Padrao = round(c(sd(salario_1grau), sd(salario_2grau), sd(salario_superior)), 2) # s
 )
 
 tabela_comparativa

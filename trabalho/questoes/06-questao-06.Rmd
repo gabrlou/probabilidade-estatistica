@@ -3,15 +3,15 @@
 ## a) Para Salário, calcule amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação.
 
 ```{r}
-amp_sal <- max(dados$Salario) - min(dados$Salario) # amplitude
-var_sal <- var(dados$Salario) # variância amostral (s²)
-dp_sal  <- sd(dados$Salario) # desvio-padrão amostral (s)
-cv_sal  <- (dp_sal / mean(dados$Salario)) * 100 # coeficiente de variação (CV, em %)
+amplitude <- max(dados$Salario) - min(dados$Salario) # amplitude
+variancia <- var(dados$Salario) # variância amostral (s²)
+desvio_padrao  <- sd(dados$Salario) # desvio-padrão amostral (s)
+coeficiente_variacao  <- (desvio_padrao / mean(dados$Salario)) * 100 # coeficiente de variação (CV, em %)
 
-round(amp_sal, 4)
-round(var_sal, 4)
-round(dp_sal, 4)
-round(cv_sal, 2)
+round(amplitude, 4)
+round(variancia, 4)
+round(desvio_padrao, 4)
+round(coeficiente_variacao, 2)
 ```
 
 A amplitude foi de 19,30 salários mínimos. A variância amostral foi de 21,0448. O desvio-padrão amostral foi de 4,5875 salários mínimos. O coeficiente de variação foi de 41,25%.
@@ -21,13 +21,13 @@ A amplitude foi de 19,30 salários mínimos. A variância amostral foi de 21,044
 $$IQR = Q_3 - Q_1$$
 
 ```{r}
-q1_sal  <- quantile(dados$Salario, 0.25) # primeiro quartil (Q1)
-q3_sal  <- quantile(dados$Salario, 0.75) # terceiro quartil (Q3)
-iqr_sal <- q3_sal - q1_sal # intervalo interquartílico (IQR)
+q1  <- quantile(dados$Salario, 0.25) # primeiro quartil (Q1)
+q3  <- quantile(dados$Salario, 0.75) # terceiro quartil (Q3)
+iqr <- q3 - q1 # intervalo interquartílico (IQR)
 
-q1_sal
-q3_sal
-iqr_sal
+q1
+q3
+iqr
 ```
 
 O $Q_1$ foi 7,5525 e o $Q_3$ foi 14,0600. O $IQR$ foi 6,5075 salários mínimos. Esse valor mostra a distância entre $Q_1$ e $Q_3$, ou seja, a faixa onde ficam os 50% salários do meio.
@@ -37,15 +37,15 @@ O $Q_1$ foi 7,5525 e o $Q_3$ foi 14,0600. O $IQR$ foi 6,5075 salários mínimos.
 Pela regra de $1,5 \times IQR$, um valor é considerado *outlier* se ficar abaixo de $Q_1 - 1,5 \times IQR$ ou acima de $Q_3 + 1,5 \times IQR$.
 
 ```{r}
-lim_inf_out <- q1_sal - 1.5 * iqr_sal # limite inferior
-lim_sup_out <- q3_sal + 1.5 * iqr_sal # limite superior
+limite_inferior <- q1 - 1.5 * iqr # limite inferior
+limite_superior <- q3 + 1.5 * iqr # limite superior
 
-lim_inf_out
-lim_sup_out
+limite_inferior
+limite_superior
 
 # funcionários com salário fora dos limites
-outliers_sal <- dados[dados$Salario < lim_inf_out | dados$Salario > lim_sup_out, ]
-nrow(outliers_sal) # quantidade de outliers
+outliers <- dados[dados$Salario < limite_inferior | dados$Salario > limite_superior, ]
+nrow(outliers) # quantidade de outliers
 ```
 
 O limite inferior foi -2,20875 e o limite superior foi 23,82125. Como os salários vão de 4,00 a 23,30, nenhum valor ficou fora desses limites. Então não existe nenhum *outlier* por esse critério. O maior salário (23,30) fica perto do limite superior, mas ainda está dentro.

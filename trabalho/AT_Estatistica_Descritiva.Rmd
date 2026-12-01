@@ -426,15 +426,15 @@ Já o histograma é usado para variáveis quantitativas contínuas divididas em 
 Usamos o `mean()` para a média e o `median()` para a mediana, com o `round()` para arredondar em 4 casas decimais. Para ver se existe moda, fizemos a tabela de frequências dos salários com o `table()` e usamos o `max()` para ver a maior frequência:
 
 ```{r}
-media_sal <- mean(dados$Salario)
-mediana_sal <- median(dados$Salario)
+media_salario <- mean(dados$Salario)
+mediana_salario <- median(dados$Salario)
 
-round(media_sal, 4)  # média
-round(mediana_sal, 4)  # mediana
+round(media_salario, 4)  # média
+round(mediana_salario, 4)  # mediana
 
 # Verificando se existe moda pela tabela de frequências dos salários
-tab_sal_bruto <- table(dados$Salario)
-max(tab_sal_bruto)  # maior frequência de um mesmo salário
+tab_salario <- table(dados$Salario)
+max(tab_salario)  # maior frequência de um mesmo salário
 ```
 
 A média é de 11,1222 salários mínimos (aproximadamente 11,12). A mediana é de 10,165 salários mínimos, calculada como a média dos dois valores centrais com os dados ordenados (posições 18 e 19: 9,80 e 10,53). A maior frequência foi 1, ou seja, nenhum salário se repete. Sendo assim, a distribuição salarial é amodal, não existe moda.
@@ -444,8 +444,8 @@ A média é de 11,1222 salários mínimos (aproximadamente 11,12). A mediana é 
 Usamos o `quantile()`, que nas aulas foi usado só para os quartis. Para pedir outros percentis (como o $P_{10}$ e o $P_{90}$) usamos o `probs`, onde colocamos os percentis que queremos. Ele não foi visto em sala e descobrimos com a ajuda de uma ferramenta de IA:
 
 ```{r}
-quantis_sal <- quantile(dados$Salario, probs = c(0.25, 0.75, 0.10, 0.90))
-quantis_sal  # Q1, Q3, P10 e P90
+quantis_salario <- quantile(dados$Salario, probs = c(0.25, 0.75, 0.10, 0.90))
+quantis_salario  # Q1, Q3, P10 e P90
 ```
 
 $Q_1$ (percentil 25) = 7,5525: 25% dos funcionários recebem até 7,5525 salários mínimos.
@@ -482,27 +482,29 @@ A média ponderada calculada pela tabela agrupada é 11,2222 salários mínimos 
 
 ## e) Compare a média ponderada agrupada com a média dos dados originais e explique possíveis diferenças.
 
-```{r}
-diferenca_medias <- media_ponderada_classes - media_sal
+Calculamos a diferença entre a média ponderada e a média dos dados originais:
 
-round(media_sal, 4)  # média dos dados originais
+```{r}
+diferenca_medias <- media_ponderada_classes - media_salario
+
+round(media_salario, 4)  # média dos dados originais
 round(media_ponderada_classes, 4)  # média ponderada pelas classes
 round(diferenca_medias, 4)  # diferença (agrupada - original)
 ```
 
-As duas médias ficaram bem parecidas (11,2222 contra 11,1222), com uma diferença de só +0,10 salário mínimo (menos de 1%). Essa diferença acontece porque, na média pela tabela agrupada, trocamos cada salário exato pelo ponto médio da sua classe. A diferença é pequena porque os pontos médios ficam bem próximos da média real de cada classe, e os desvios de umas classes compensam os de outras. Como em algumas classes vários salários ficam um pouco abaixo do ponto médio (por exemplo, na classe $8 \vdash 12$, o ponto médio é 10, mas vários funcionários ganham entre 8,12 e 9,80), o cálculo aproximado puxa a média um pouco para cima, enquanto as classes $4 \vdash 8$ e $20 \vdash 24$ puxam para baixo.
+As duas médias ficaram bem parecidas (11,2222 contra 11,1222), com uma diferença de só 0,10 salário mínimo (menos de 1%). Isso acontece porque, na tabela agrupada, cada salário é trocado pelo ponto médio da sua classe, então a média fica só aproximada. Por exemplo, na classe $8 \vdash 12$ o ponto médio é 10, mas vários funcionários ganham menos (entre 8,12 e 9,80), e isso puxa a média agrupada um pouco para cima. Já nas classes $4 \vdash 8$ e $20 \vdash 24$ acontece o contrário: o ponto médio é menor que o salário real dos funcionários, o que puxa a média para baixo. No total, essas diferenças quase se compensam.
 
 ## f) Discuta se a média representa adequadamente o salário típico, considerando também a mediana.
 
 Usamos o `sum()` para contar quantos salários são menores que a média (cada comparação verdadeira conta como 1):
 
 ```{r}
-abaixo_media <- sum(dados$Salario < media_sal)
+abaixo_media <- sum(dados$Salario < media_salario)
 abaixo_media  # funcionários abaixo da média
 round(100 * abaixo_media / 36, 2)  # em %
 ```
 
-A média (11,1222) é puxada para cima pelos salários mais altos, como 18,75, 19,40 e 23,30, e fica quase 1 salário mínimo acima da mediana (10,165). O ponto médio entre os extremos (13,65) é ainda maior e representa pior, porque considera apenas o menor e o maior salário. Tanto é que 21 dos 36 funcionários (58,33%) ganham menos que a média. Como a diferença entre média e mediana não é grande, a média não chega a ser um número ruim, mas a mediana (10,165) representa melhor o salário comum da maioria. Por isso, o melhor é olhar a mediana junto com a média, para não passar a impressão de que a maioria ganha mais do que realmente recebe.
+A média (11,1222) é puxada para cima pelos salários mais altos, como 18,75, 19,40 e 23,30, e fica quase 1 salário mínimo acima da mediana (10,165). O ponto médio entre os extremos (13,65) fica ainda mais longe e serve menos, porque considera apenas o menor e o maior salário. Tanto é que 21 dos 36 funcionários (58,33%) ganham menos que a média. Como a diferença entre média e mediana não é grande, a média não chega a ser um número ruim, mas a mediana (10,165) representa melhor o salário comum da maioria. Por isso, o melhor é olhar a mediana junto com a média, para não passar a impressão de que a maioria ganha mais do que realmente recebe.
 
 ---
 
@@ -511,15 +513,15 @@ A média (11,1222) é puxada para cima pelos salários mais altos, como 18,75, 1
 ## a) Para Salário, calcule amplitude, variância amostral, desvio-padrão amostral e coeficiente de variação.
 
 ```{r}
-amp_sal <- max(dados$Salario) - min(dados$Salario) # amplitude
-var_sal <- var(dados$Salario) # variância amostral (s²)
-dp_sal  <- sd(dados$Salario) # desvio-padrão amostral (s)
-cv_sal  <- (dp_sal / mean(dados$Salario)) * 100 # coeficiente de variação (CV, em %)
+amplitude <- max(dados$Salario) - min(dados$Salario) # amplitude
+variancia <- var(dados$Salario) # variância amostral (s²)
+desvio_padrao  <- sd(dados$Salario) # desvio-padrão amostral (s)
+coeficiente_variacao  <- (desvio_padrao / mean(dados$Salario)) * 100 # coeficiente de variação (CV, em %)
 
-round(amp_sal, 4)
-round(var_sal, 4)
-round(dp_sal, 4)
-round(cv_sal, 2)
+round(amplitude, 4)
+round(variancia, 4)
+round(desvio_padrao, 4)
+round(coeficiente_variacao, 2)
 ```
 
 A amplitude foi de 19,30 salários mínimos. A variância amostral foi de 21,0448. O desvio-padrão amostral foi de 4,5875 salários mínimos. O coeficiente de variação foi de 41,25%.
@@ -529,13 +531,13 @@ A amplitude foi de 19,30 salários mínimos. A variância amostral foi de 21,044
 $$IQR = Q_3 - Q_1$$
 
 ```{r}
-q1_sal  <- quantile(dados$Salario, 0.25) # primeiro quartil (Q1)
-q3_sal  <- quantile(dados$Salario, 0.75) # terceiro quartil (Q3)
-iqr_sal <- q3_sal - q1_sal # intervalo interquartílico (IQR)
+q1  <- quantile(dados$Salario, 0.25) # primeiro quartil (Q1)
+q3  <- quantile(dados$Salario, 0.75) # terceiro quartil (Q3)
+iqr <- q3 - q1 # intervalo interquartílico (IQR)
 
-q1_sal
-q3_sal
-iqr_sal
+q1
+q3
+iqr
 ```
 
 O $Q_1$ foi 7,5525 e o $Q_3$ foi 14,0600. O $IQR$ foi 6,5075 salários mínimos. Esse valor mostra a distância entre $Q_1$ e $Q_3$, ou seja, a faixa onde ficam os 50% salários do meio.
@@ -545,15 +547,15 @@ O $Q_1$ foi 7,5525 e o $Q_3$ foi 14,0600. O $IQR$ foi 6,5075 salários mínimos.
 Pela regra de $1,5 \times IQR$, um valor é considerado *outlier* se ficar abaixo de $Q_1 - 1,5 \times IQR$ ou acima de $Q_3 + 1,5 \times IQR$.
 
 ```{r}
-lim_inf_out <- q1_sal - 1.5 * iqr_sal # limite inferior
-lim_sup_out <- q3_sal + 1.5 * iqr_sal # limite superior
+limite_inferior <- q1 - 1.5 * iqr # limite inferior
+limite_superior <- q3 + 1.5 * iqr # limite superior
 
-lim_inf_out
-lim_sup_out
+limite_inferior
+limite_superior
 
 # funcionários com salário fora dos limites
-outliers_sal <- dados[dados$Salario < lim_inf_out | dados$Salario > lim_sup_out, ]
-nrow(outliers_sal) # quantidade de outliers
+outliers <- dados[dados$Salario < limite_inferior | dados$Salario > limite_superior, ]
+nrow(outliers) # quantidade de outliers
 ```
 
 O limite inferior foi -2,20875 e o limite superior foi 23,82125. Como os salários vão de 4,00 a 23,30, nenhum valor ficou fora desses limites. Então não existe nenhum *outlier* por esse critério. O maior salário (23,30) fica perto do limite superior, mas ainda está dentro.
@@ -603,14 +605,14 @@ O maior $Z$ é do funcionário 36 (casado, Ensino Superior, salário de 23,30 sa
 ## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
 ```{r}
-qtd_z_maior_1 <- nrow(dados[dados$Z_Salario > 1, ])
-qtd_z_menor_menos1 <- nrow(dados[dados$Z_Salario < -1, ])
-qtd_z_nulo <- nrow(dados[dados$Z_Salario == 0, ])
+n_z_maior_1 <- nrow(dados[dados$Z_Salario > 1, ])
+n_z_menor_menos1 <- nrow(dados[dados$Z_Salario < -1, ])
+n_z_nulo <- nrow(dados[dados$Z_Salario == 0, ])
 
-qtd_z_maior_1                               # Z > 1
-qtd_z_menor_menos1                          # Z < -1
-36 - qtd_z_maior_1 - qtd_z_menor_menos1     # entre -1 e 1
-qtd_z_nulo                                  # Z exatamente igual a 0
+n_z_maior_1                               # Z > 1
+n_z_menor_menos1                          # Z < -1
+36 - n_z_maior_1 - n_z_menor_menos1     # entre -1 e 1
+n_z_nulo                                  # Z exatamente igual a 0
 ```
 
 Temos 7 funcionários com $Z > 1$ (salários acima de 15,71) e 5 com $Z < -1$ (salários abaixo de 6,53). Os outros 24 funcionários (66,67%) ficam entre $-1$ e $1$, ou seja, a menos de 1 desvio-padrão da média.
@@ -631,24 +633,24 @@ O valor nulo ($Z = 0$) seria de quem ganha exatamente a média (11,1222). Nos no
 
 ```{r}
 # separando os salários por grau de instrução
-sal_1grau <- dados$Salario[dados$Grau_Instrucao == "1o Grau"]
-sal_2grau <- dados$Salario[dados$Grau_Instrucao == "2o Grau"]
-sal_sup   <- dados$Salario[dados$Grau_Instrucao == "Superior"]
+salario_1grau <- dados$Salario[dados$Grau_Instrucao == "1o Grau"]
+salario_2grau <- dados$Salario[dados$Grau_Instrucao == "2o Grau"]
+salario_superior   <- dados$Salario[dados$Grau_Instrucao == "Superior"]
 
 # média (x barra)
-mean(sal_1grau)
-mean(sal_2grau)
-mean(sal_sup)
+mean(salario_1grau)
+mean(salario_2grau)
+mean(salario_superior)
 
 # mediana (Md)
-median(sal_1grau)
-median(sal_2grau)
-median(sal_sup)
+median(salario_1grau)
+median(salario_2grau)
+median(salario_superior)
 
 # desvio-padrão amostral (s)
-sd(sal_1grau)
-sd(sal_2grau)
-sd(sal_sup)
+sd(salario_1grau)
+sd(salario_2grau)
+sd(salario_superior)
 ```
 
 As médias foram 7,8367 (1o Grau), 11,5283 (2o Grau) e 16,4750 (Superior). As medianas foram 7,115 (1o Grau), 10,165 (2o Grau) e 16,740 (Superior). Os desvios-padrão amostrais foram 2,9563 (1o Grau), 3,7151 (2o Grau) e 4,5028 (Superior).
@@ -659,10 +661,10 @@ As médias foram 7,8367 (1o Grau), 11,5283 (2o Grau) e 16,4750 (Superior). As me
 # tabela comparativa por grau de instrução
 tabela_comparativa <- data.frame(
   Grau_Instrucao = c("1o Grau", "2o Grau", "Superior"),
-  Quantidade = c(length(sal_1grau), length(sal_2grau), length(sal_sup)), # n
-  Media = round(c(mean(sal_1grau), mean(sal_2grau), mean(sal_sup)), 2), # media
-  Mediana = round(c(median(sal_1grau), median(sal_2grau), median(sal_sup)), 2), # Md
-  Desvio_Padrao = round(c(sd(sal_1grau), sd(sal_2grau), sd(sal_sup)), 2) # s
+  Quantidade = c(length(salario_1grau), length(salario_2grau), length(salario_superior)), # n
+  Media = round(c(mean(salario_1grau), mean(salario_2grau), mean(salario_superior)), 2), # media
+  Mediana = round(c(median(salario_1grau), median(salario_2grau), median(salario_superior)), 2), # Md
+  Desvio_Padrao = round(c(sd(salario_1grau), sd(salario_2grau), sd(salario_superior)), 2) # s
 )
 
 tabela_comparativa

@@ -30,14 +30,14 @@ O maior $Z$ é do funcionário 36 (casado, Ensino Superior, salário de 23,30 sa
 ## d) Conte quantos funcionários têm $Z > 1$ e $Z < -1$.
 
 ```{r}
-qtd_z_maior_1 <- nrow(dados[dados$Z_Salario > 1, ])
-qtd_z_menor_menos1 <- nrow(dados[dados$Z_Salario < -1, ])
-qtd_z_nulo <- nrow(dados[dados$Z_Salario == 0, ])
+n_z_maior_1 <- nrow(dados[dados$Z_Salario > 1, ])
+n_z_menor_menos1 <- nrow(dados[dados$Z_Salario < -1, ])
+n_z_nulo <- nrow(dados[dados$Z_Salario == 0, ])
 
-qtd_z_maior_1                               # Z > 1
-qtd_z_menor_menos1                          # Z < -1
-36 - qtd_z_maior_1 - qtd_z_menor_menos1     # entre -1 e 1
-qtd_z_nulo                                  # Z exatamente igual a 0
+n_z_maior_1                               # Z > 1
+n_z_menor_menos1                          # Z < -1
+36 - n_z_maior_1 - n_z_menor_menos1     # entre -1 e 1
+n_z_nulo                                  # Z exatamente igual a 0
 ```
 
 Temos 7 funcionários com $Z > 1$ (salários acima de 15,71) e 5 com $Z < -1$ (salários abaixo de 6,53). Os outros 24 funcionários (66,67%) ficam entre $-1$ e $1$, ou seja, a menos de 1 desvio-padrão da média.
