@@ -37,7 +37,7 @@ A divisão ficou quase meio a meio, com um pouco mais de casados (55,56%) do que
 
 ## c) Histograma de Salário com as classes da Questão 3.
 
-Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo argumento que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
+Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo `right = FALSE` que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
 
 ```{r}
 hist(

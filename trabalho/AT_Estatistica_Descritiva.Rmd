@@ -361,7 +361,7 @@ A divisão ficou quase meio a meio, com um pouco mais de casados (55,56%) do que
 
 ## c) Histograma de Salário com as classes da Questão 3.
 
-Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo argumento que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
+Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo `right = FALSE` que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
 
 ```{r}
 hist(
@@ -441,7 +441,7 @@ A média é de 11,1222 salários mínimos (aproximadamente 11,12). A mediana é 
 
 ## b) Determine $Q_1$, $Q_3$, $P_{10}$ e $P_{90}$; informe o método utilizado para calcular os quantis.
 
-Usamos o `quantile()`, que nas aulas foi usado só para os quartis. Para pedir outros percentis (como o $P_{10}$ e o $P_{90}$) usamos o argumento `probs`, que não foi visto em sala. Descobrimos esse argumento com a ajuda de uma ferramenta de IA, que o enunciado permite como auxílio:
+Usamos o `quantile()`, que nas aulas foi usado só para os quartis. Para pedir outros percentis (como o $P_{10}$ e o $P_{90}$) usamos o `probs`, onde colocamos os percentis que queremos. Ele não foi visto em sala e descobrimos com a ajuda de uma ferramenta de IA:
 
 ```{r}
 quantis_sal <- quantile(dados$Salario, probs = c(0.25, 0.75, 0.10, 0.90))
@@ -456,7 +456,7 @@ $P_{10}$ (percentil 10) = 5,9950: 10% recebem até 5,9950 salários mínimos.
 
 $P_{90}$ (percentil 90) = 16,9350: 90% recebem até 16,9350 salários mínimos.
 
-Método utilizado: o método padrão da função `quantile()` do R (tipo 7), que calcula os quantis por interpolação entre os valores ordenados.
+Método utilizado: o padrão do `quantile()` no R. Com os 36 salários em ordem crescente, o $Q_1$ fica na posição 9,75, entre o 9º salário (7,44) e o 10º (7,59), e o R calcula um valor no meio do caminho entre os dois, que é 7,5525. Os outros percentis são calculados do mesmo jeito.
 
 ## c) Calcule o ponto médio entre o menor e o maior salário.
 
