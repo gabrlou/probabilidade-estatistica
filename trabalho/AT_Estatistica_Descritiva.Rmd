@@ -197,9 +197,9 @@ round(100 * prop.table(tab_regiao), 2)
 A categoria modal é a que aparece mais vezes em cada tabela. Usamos o `max()` para ver a maior frequência e depois conferimos nas tabelas da letra a) a qual categoria ela pertence:
 
 ```{r}
-max(tab_estado_civil)
-max(tab_instrucao)
-max(tab_regiao)
+max(tab_estado_civil)  # maior frequência de Estado civil
+max(tab_instrucao)     # maior frequência de Grau de instrução
+max(tab_regiao)        # maior frequência de Região
 ```
 
 Olhando as tabelas, a maior frequência de Estado civil é 20, que é da categoria Casado (55,56%). Em Grau de instrução é 18, do 2o Grau (50,00%), e em Região é 13, da categoria Outra (36,11%). Sendo assim, essas são as categorias modais de cada variável.
