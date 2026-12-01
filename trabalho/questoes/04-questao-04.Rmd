@@ -2,7 +2,7 @@
 
 ## a) Gráfico de barras para Grau de instrução.
 
-Para o gráfico de barras usamos o `barplot()` com a tabela de frequências do `table()`. O `main` é o título, o `xlab` e o `ylab` são os nomes dos eixos e o `col` são as cores das barras. O `ylim`, que define até onde vai o eixo vertical, não foi visto em sala, mas aparece na apostila Tópicos de Estatística utilizando R:
+Para o gráfico de barras usamos o `barplot()` com a tabela de frequências do `table()`. O `main` é o título, o `xlab` e o `ylab` são os nomes dos eixos e o `col` define as cores das barras. O `ylim`, que define até onde vai o eixo vertical, não foi visto em sala, mas aparece na apostila *Tópicos de Estatística utilizando R*:
 
 ```{r}
 barplot(
@@ -37,7 +37,7 @@ A divisão ficou quase meio a meio, com um pouco mais de casados (55,56%) do que
 
 ## c) Histograma de Salário com as classes da Questão 3.
 
-Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, igual fizemos no `cut()`. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
+Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo argumento que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
 
 ```{r}
 hist(
@@ -85,7 +85,7 @@ boxplot(
 )
 ```
 
-Dá para ver que os salários sobem conforme aumenta o grau de instrução. A mediana do Superior (16,74) fica acima da caixa inteira do 2o Grau, e até o menor salário do Superior (10,53) é maior que a maior parte dos salários do 1o Grau. Nenhum dos grupos tem *outliers*.
+Percebe-se que os salários sobem conforme aumenta o grau de instrução. A mediana do Superior (16,74) fica acima da caixa inteira do 2o Grau, e até o menor salário do Superior (10,53) é maior que a maior parte dos salários do 1o Grau. Nenhum dos grupos tem *outliers*.
 
 ## Diferença entre gráfico de barras e histograma
 

@@ -265,7 +265,7 @@ Como referência, usamos a regra da raiz quadrada: $\sqrt{36} = 6$ classes. Mesm
 
 As classes são ($4 \vdash 8$), ($8 \vdash 12$), ($12 \vdash 16$), ($16 \vdash 20$) e ($20 \vdash 24$). Os intervalos são fechados à esquerda e abertos à direita, ou seja, o valor 8,00, por exemplo, entra na classe ($8 \vdash 12$).
 
-Para agrupar usamos o `cut()`, junto com o `table()`. Essa função não foi vista em sala, mas pesquisamos e vimos o uso dela no material **Tópicos de Estatística utilizando R**. Nela, `breaks` são os limites das classes, `labels` são os nomes e `right = FALSE` deixa o intervalo fechado à esquerda:
+Para agrupar usamos o `cut()`, junto com o `table()`. Essa função não foi vista em sala, mas pesquisamos e vimos o uso dela no material *Tópicos de Estatística utilizando R*. Nela, `breaks` são os limites das classes, `labels` são os nomes e `right = FALSE` deixa o intervalo fechado à esquerda:
 
 ```{r}
 # Limites das classes e os nomes de cada uma
@@ -326,7 +326,7 @@ O agrupamento preserva como os salários estão distribuídos: a classe $8 \vdas
 
 ## a) Gráfico de barras para Grau de instrução.
 
-Para o gráfico de barras usamos o `barplot()` com a tabela de frequências do `table()`. O `main` é o título, o `xlab` e o `ylab` são os nomes dos eixos e o `col` são as cores das barras. O `ylim`, que define até onde vai o eixo vertical, não foi visto em sala, mas aparece na apostila Tópicos de Estatística utilizando R:
+Para o gráfico de barras usamos o `barplot()` com a tabela de frequências do `table()`. O `main` é o título, o `xlab` e o `ylab` são os nomes dos eixos e o `col` define as cores das barras. O `ylim`, que define até onde vai o eixo vertical, não foi visto em sala, mas aparece na apostila *Tópicos de Estatística utilizando R*:
 
 ```{r}
 barplot(
@@ -361,7 +361,7 @@ A divisão ficou quase meio a meio, com um pouco mais de casados (55,56%) do que
 
 ## c) Histograma de Salário com as classes da Questão 3.
 
-Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, igual fizemos no `cut()`. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
+Para o histograma usamos o `hist()`. No `breaks` colocamos os mesmos limites das classes da Questão 3 e o `right = FALSE` deixa o intervalo fechado à esquerda, que é o mesmo argumento que usamos no `cut()`. Ele não aparece nas aulas nem na apostila para o histograma, mas o `hist()` também aceita. Sem ele, o funcionário que ganha exatamente 12,00 ia cair na classe errada. O `xaxt = "n"` e o `axis()` foram usados como no gráfico de linhas da aula, para aparecerem os limites das classes no eixo de baixo:
 
 ```{r}
 hist(
@@ -409,7 +409,7 @@ boxplot(
 )
 ```
 
-Dá para ver que os salários sobem conforme aumenta o grau de instrução. A mediana do Superior (16,74) fica acima da caixa inteira do 2o Grau, e até o menor salário do Superior (10,53) é maior que a maior parte dos salários do 1o Grau. Nenhum dos grupos tem *outliers*.
+Percebe-se que os salários sobem conforme aumenta o grau de instrução. A mediana do Superior (16,74) fica acima da caixa inteira do 2o Grau, e até o menor salário do Superior (10,53) é maior que a maior parte dos salários do 1o Grau. Nenhum dos grupos tem *outliers*.
 
 ## Diferença entre gráfico de barras e histograma
 
